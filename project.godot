@@ -1,0 +1,51 @@
+; Simulatore di guida FTC - Istituto Bonsignori
+; Godot 4.6+ (Jolt Physics predefinito)
+
+config_version=5
+
+[application]
+
+config/name="Simulatore FTC BIOBUZZ"
+config/description="Simulatore di guida del robot FTC (StarterBot goBILDA) sul campo BIOBUZZ 2026-2027."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.6", "Forward Plus")
+run/max_fps=0
+
+[autoload]
+
+Parametri="*res://scripts/parametri.gd"
+
+[display]
+
+window/size/viewport_width=1600
+window/size/viewport_height=900
+window/stretch/aspect="expand"
+window/vsync/vsync_mode=1
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=false
+
+[physics]
+
+common/physics_ticks_per_second=240
+common/max_physics_steps_per_frame=16
+common/physics_interpolation=true
+3d/physics_engine="Jolt Physics"
+3d/default_gravity=9.80665
+jolt_physics_3d/simulation/velocity_steps=12
+jolt_physics_3d/simulation/position_steps=4
+jolt_physics_3d/simulation/penetration_slop=0.002
+jolt_physics_3d/simulation/speculative_contact_distance=0.01
+jolt_physics_3d/simulation/baumgarte_stabilization_factor=0.3
+
+[rendering]
+
+anti_aliasing/quality/msaa_3d=2
+anti_aliasing/quality/screen_space_aa=1
+lights_and_shadows/directional_shadow/size=4096
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
+lights_and_shadows/positional_shadow/soft_shadow_filter_quality=3
+environment/defaults/default_clear_color=Color(0.16, 0.17, 0.19, 1)
+textures/default_filters/anisotropic_filtering_level=4
+textures/vram_compression/import_etc2_astc=true

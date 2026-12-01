@@ -1,0 +1,141 @@
+{
+ "raggio_ruota": 0.048,
+ "ruote": [
+  {
+   "nome": "Ruota_S2",
+   "lato": 0,
+   "idx": 2,
+   "omni": false,
+   "motrice": true,
+   "centro": [
+    -0.201,
+    0.04794,
+    0.144
+   ]
+  },
+  {
+   "nome": "Ruota_S1",
+   "lato": 0,
+   "idx": 1,
+   "omni": false,
+   "motrice": true,
+   "centro": [
+    -0.201,
+    0.04806,
+    0.0
+   ]
+  },
+  {
+   "nome": "Ruota_D2",
+   "lato": 1,
+   "idx": 2,
+   "omni": false,
+   "motrice": true,
+   "centro": [
+    0.201,
+    0.04806,
+    0.144
+   ]
+  },
+  {
+   "nome": "Ruota_D1",
+   "lato": 1,
+   "idx": 1,
+   "omni": false,
+   "motrice": true,
+   "centro": [
+    0.201,
+    0.04806,
+    0.0
+   ]
+  },
+  {
+   "nome": "Ruota_D0",
+   "lato": 1,
+   "idx": 0,
+   "omni": true,
+   "motrice": false,
+   "centro": [
+    0.1985,
+    0.05,
+    -0.144
+   ]
+  },
+  {
+   "nome": "Ruota_S0",
+   "lato": 0,
+   "idx": 0,
+   "omni": true,
+   "motrice": false,
+   "centro": [
+    -0.1985,
+    0.05,
+    -0.144
+   ]
+  }
+ ],
+ "telaio_min": [
+  -0.213,
+  0.00029,
+  -0.25998
+ ],
+ "telaio_max": [
+  0.213,
+  0.30538,
+  0.192
+ ],
+ "luce_terra": 0.024,
+ "baricentro": [
+  -0.00347,
+  0.0902,
+  -0.00707
+ ],
+ "massa_cad": 6.49,
+ "omni_davanti": true,
+ "intake": {
+  "centro": [
+   0.0,
+   0.0355,
+   -0.212
+  ],
+  "larghezza": 0.22
+ },
+ "rulli": [
+  {
+   "nome": "Asse_Gecko",
+   "asse": [
+    1,
+    0,
+    0
+   ],
+   "verso": -1.0,
+   "rapporto": 1.0
+  },
+  {
+   "nome": "Asse_Rulli",
+   "asse": [
+    1,
+    0,
+    0
+   ],
+   "verso": -1.0,
+   "rapporto": 1.0
+  }
+ ],
+ "led": [
+  0.11,
+  0.2645,
+  0.065
+ ],
+ "gecko": [
+  {
+   "nome": "Gecko72_D",
+   "verso": 1.0
+  },
+  {
+   "nome": "Gecko72_S",
+   "verso": -1.0
+  }
+ ],
+ "nota": "massa_cad e baricentro dalla tassellazione fine (0,3 mm) dello STEP"
+}

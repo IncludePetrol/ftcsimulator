@@ -1,0 +1,6 @@
+# Godot: testo con fine riga LF, binari riconosciuti
+* text=auto eol=lf
+*.glb binary
+*.png binary
+*.jpg binary
+*.stl binary

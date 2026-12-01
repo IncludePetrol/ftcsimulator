@@ -1,0 +1,27 @@
+# Godot: cache dell'editor e file temporanei (si rigenerano all'apertura)
+.godot/
+*.tmp
+*.translation
+export_credentials.cfg
+
+# Eseguibili esportati (si pubblicano come release, non nel codice)
+/build/
+*.exe
+*.pck
+*_macOS.zip
+
+# File di lavoro della pipeline CAD (rigenerabili con tools/)
+*.blend
+*.blend1
+
+# Screenshot di prova (le foto del README stanno in docs/img)
+/screenshots/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.pyc
