@@ -9,7 +9,7 @@ signal tutorial
 signal opzioni
 signal esci
 
-const VERSIONE := "1.1"
+const VERSIONE := "1.2"
 const AUTORE := "Andrea Parolini"
 const ARANCIO := Color("#ffb020")
 const SFIDE := [
@@ -37,6 +37,7 @@ func _ready() -> void:
 func _costruisci() -> void:
 	_radice = Control.new()
 	_radice.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_radice.theme = Stile.tema()
 	add_child(_radice)
 	# sfumatura scura a sinistra per leggere bene sopra il campo
 	var sf := TextureRect.new()
@@ -65,14 +66,15 @@ func _costruisci() -> void:
 	_radice.add_child(sx)
 
 	var logo := TextureRect.new()
-	logo.texture = load("res://icon.svg")
+	logo.texture = load("res://icon.png")
 	logo.custom_minimum_size = Vector2(96, 96)
 	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	logo.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	logo.visible = false   # nel menu basta la scritta: il logo e' l'icona dell'app
 	sx.add_child(logo)
-	sx.add_child(ui._label("FTC SIMULATOR", 54, null, Color.WHITE))
-	sx.add_child(ui._label("BIOBUZZ  ·  2026-2027", 24, null, ARANCIO))
+	sx.add_child(ui._label("FTC SIMULATOR", 58, Stile.titolo, Color.WHITE))
+	sx.add_child(ui._label("BIOBUZZ  ·  2026-2027", 24, Stile.titolo, ARANCIO))
 	var sotto := ui._label("Allenati a guidare lo StarterBot goBILDA sul campo ufficiale,\ncon la stessa logica di guida del robot vero.", 16, null, Color(0.75, 0.78, 0.82))
 	sx.add_child(sotto)
 	var sp := Control.new()
@@ -141,18 +143,14 @@ func _tasto_conferma() -> String:
 
 func _bottone_grande(txt: String, cb: Callable) -> Button:
 	var b := Button.new()
-	b.text = txt
+	b.text = txt.to_upper()
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.custom_minimum_size = Vector2(380, 50)
+	b.custom_minimum_size = Vector2(380, 48)
 	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	b.add_theme_font_override("font", ui.sans)
-	b.add_theme_font_size_override("font_size", 21)
-	var n := StyleBoxFlat.new()
-	n.bg_color = Color(1, 1, 1, 0.06)
-	n.set_corner_radius_all(10)
-	n.content_margin_left = 18
-	var h := n.duplicate() as StyleBoxFlat
-	h.bg_color = Color(ARANCIO, 0.9)
+	b.add_theme_font_override("font", Stile.testo)
+	b.add_theme_font_size_override("font_size", 22)
+	var n := Stile.box(Color(1, 1, 1, 0.07), 4, Color(ARANCIO, 0.8), 18)
+	var h := Stile.box(ARANCIO, 4, ARANCIO, 18)
 	b.add_theme_stylebox_override("normal", n)
 	b.add_theme_stylebox_override("hover", h)
 	b.add_theme_stylebox_override("focus", h)
@@ -184,7 +182,7 @@ func _svuota() -> void:
 
 func _mostra_sfide() -> void:
 	_svuota()
-	_contenuto.add_child(ui._label("Scegli la sfida", 30, null, ARANCIO))
+	_contenuto.add_child(ui._label("SCEGLI LA SFIDA", 30, Stile.titolo, ARANCIO))
 	var al := HBoxContainer.new()
 	_contenuto.add_child(al)
 	al.add_child(ui._label("Alleanza:  ", 18))
@@ -209,7 +207,7 @@ func _mostra_sfide() -> void:
 
 func _mostra_classifica() -> void:
 	_svuota()
-	_contenuto.add_child(ui._label("Classifica online", 30, null, ARANCIO))
+	_contenuto.add_child(ui._label("CLASSIFICA ONLINE", 30, Stile.titolo, ARANCIO))
 	_contenuto.add_child(ui._label("I migliori piloti di tutti i computer (serve internet).", 15, null, Color(0.7, 0.74, 0.8)))
 	_lbl_online = ui._label("", 15, ui.mono)
 	_contenuto.add_child(_lbl_online)
@@ -219,7 +217,7 @@ func _mostra_classifica() -> void:
 	var b := ui._bottone("Aggiorna", func(): ClassificaOnline.scarica_tutte())
 	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_contenuto.add_child(b)
-	_contenuto.add_child(ui._label("Su questo computer", 22, null, ARANCIO))
+	_contenuto.add_child(ui._label("SU QUESTO COMPUTER", 22, Stile.titolo, ARANCIO))
 	var loc := PackedStringArray()
 	for id in Classifica.SFIDE:
 		loc.append(Classifica.SFIDE[id]["nome"] + ":")
@@ -242,7 +240,7 @@ func _su_aggiornata(_s: String) -> void:
 
 func _mostra_crediti() -> void:
 	_svuota()
-	_contenuto.add_child(ui._label("Crediti", 30, null, ARANCIO))
+	_contenuto.add_child(ui._label("CREDITI", 30, Stile.titolo, ARANCIO))
 	var testo := """Ideato, progettato e programmato da
 %s
 

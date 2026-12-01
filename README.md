@@ -1,203 +1,154 @@
-# 🐝 FTC Simulator · BIOBUZZ 2026-2027
+![FTC Simulator](docs/img/banner.png)
 
-**Un simulatore di guida gratuito per le squadre FIRST® Tech Challenge.**
-Allenati a pilotare lo **StarterBot goBILDA** sul campo ufficiale **BIOBUZZ** prima di toccare il robot vero:
-stessi comandi, stessa logica di guida del codice del robot, fisica realistica, punteggio di gara e classifica online.
+Simulatore di guida gratuito dello **StarterBot goBILDA** sul campo ufficiale **BIOBUZZ** (FIRST Tech Challenge
+2026-2027). Comandi e logica di guida sono quelli del codice del robot, la fisica viene dai CAD ufficiali del
+campo e del robot, il punteggio segue il Competition Manual.
 
 Creato da **Andrea Parolini**.
 
-![Il campo BIOBUZZ nel simulatore](docs/img/copertina.jpg)
-
----
-
-## ✨ Cosa c'è dentro
-
-| | |
-|---|---|
-| 🏟️ **Campo vero** | Ricavato dal modello 3D ufficiale AndyMark del campo BIOBUZZ: piastrelle, perimetro, HIVE, 4 FLOWER, nastri, POLLEN e NECTAR al posto giusto. |
-| 🤖 **Robot vero** | Lo StarterBot goBILDA dal suo CAD: ruote Hogback e omni, catena, intake con Gecko e rulli, lanciatore a volano. Massa e baricentro calcolati dal CAD. |
-| 🎮 **Guida identica al robot** | La logica è quella di `GuidaRobot.java`: modalità SLOW / NORMALE / FAST, deadzone, rampa di accelerazione, curva. |
-| ⚙️ **Fisica realistica** | Motori goBILDA 5203, gomme che slittano sul foam, urti che fanno girare il robot, catena che si rompe se acceleri troppo di colpo. |
-| 🍯 **HIVE che si ribaltano** | Celle in policarbonato trasparente: con ~8 POLLEN (o 3 NECTAR + 3 POLLEN) la HIVE si ribalta, proprio come sul campo vero. |
-| 🏆 **Classifica online** | Punteggio BIOBUZZ ufficiale e una classifica unica per tutti i piloti, da scuola e da casa (con il nickname, niente account). |
-| 🎓 **Tutorial** | 11 passi guidati: guida, curve, rotazione, SLOW/FAST, raccolta, Gecko, lancio e canestro nella HIVE. |
-| 🔊 **Suoni veri** | Fischio del riduttore planetario dei motori, catena, ruote sul foam, colpi delle palline su pavimento, pareti e FLOWER, sirene della partita. |
-
----
-
-## 🚀 Come si avvia
-
-👉 **[Scarica l'ultima versione dalla pagina Releases](https://github.com/IncludePetrol/ftcsimulator/releases/latest)**
-
-### Windows
-1. Scarica **`FTCSimulator_Windows.exe`**.
-2. Doppio clic. Se Windows mostra "PC protetto": *Ulteriori informazioni → Esegui comunque*.
-
-### Mac (Intel e Apple M1/M2/M3)
-1. Scarica **`FTCSimulator_macOS.zip`** e scompattalo: esce **FTC Simulator BIOBUZZ.app**.
-2. La prima volta: **tasto destro sull'app → Apri → Apri** (l'app non è firmata da Apple).
-   Se non basta: *Impostazioni di Sistema → Privacy e sicurezza → Apri comunque*.
-
-> 💡 Su computer lenti o Mac con grafica integrata (es. MacBook Air M1) il simulatore parte da solo
-> in grafica **Bassa**. Se va a scatti, nel menu scegli **Grafica: Minima**.
-
-### Controller
-Va bene **qualsiasi controller**: PlayStation (PS4/PS5), Xbox, Nintendo Switch (Pro Controller e Joy-Con
-in coppia), 8BitDo, Logitech, generici. Collegalo via USB o Bluetooth e premi un tasto.
-I tasti si riconoscono **per posizione** e a schermo compaiono le etichette del tuo controller.
-Se un controller strano non risponde bene: *Menu → Controller → Rimappa i tasti*.
-Senza controller si gioca anche con la tastiera.
-
-### Primo avvio
-Si apre il **menu principale**: scrivi il tuo **nickname**, poi scegli **Tutorial** (consigliato la prima volta)
-oppure **Gioca** e la sfida. Durante il gioco **Esc** (o il tasto menu del controller) apre il menu di pausa,
-da cui si torna al menu principale.
-
 ![Menu principale](docs/img/titolo.jpg)
 
----
+## Download
 
-## 🎮 Comandi
+[Ultima versione](https://github.com/IncludePetrol/ftcsimulator/releases/latest)
 
-![Vista dal posto del pilota](docs/img/vista_pilota.jpg)
+| Sistema | File | Primo avvio |
+|---|---|---|
+| Windows | `FTCSimulator_Windows.exe` | Doppio clic. Se compare "PC protetto": *Ulteriori informazioni*, poi *Esegui comunque*. |
+| macOS (Intel e Apple Silicon) | `FTCSimulator_macOS.zip` | Scompattare, poi tasto destro sull'app, *Apri*, *Apri*. In alternativa: *Impostazioni di Sistema*, *Privacy e sicurezza*, *Apri comunque*. |
 
-### Perché questa mappa
-- **Le dita restano sugli stick**: la guida usa i due stick e i grilletti, come nel codice del robot.
-- **Indici sui dorsali per le azioni che servono mentre guidi**: **L1** accende e spegne le ruote **Gecko**
-  laterali (servono quando una pallina arriva di lato), **R1** tira finché lo tieni.
-- **Guida uguale in SLOW, NORMALE e FAST**: lo stick SX va avanti/indietro e curva; se lo tieni al centro in
-  verticale e lo sposti di lato il robot ruota sul posto. Lo stick DX ruota sempre sul posto.
-- **Tasti frontali per gli interruttori**: pick up e volano si accendono/spengono con un tasto solo; espelli è
-  "tenuto" perché serve per poco.
-- **Croce direzionale e stick premuti** per le cose del simulatore (pannelli, viste, postazione).
+Su computer con grafica integrata il simulatore parte in grafica Bassa. Se va a scatti: *Opzioni*, *Grafica: Minima*.
 
-| Comando | PlayStation | Xbox | Nintendo | Tastiera |
-|---|---|---|---|---|
-| Avanti / indietro + curva | Stick SX | Stick SX | Stick SX | W A S D |
-| Rotazione sul posto | Stick DX ↔, oppure stick SX ↔ con Y al centro | Stick DX ↔ / SX ↔ | Stick DX ↔ / SX ↔ | ← →, oppure A D da fermo |
-| **SLOW** (tenuto, 30%) | L2 | LT | ZL | Shift |
-| **FAST** (tenuto, 100%) | R2 | RT | ZR | Spazio |
-| Pick up acceso / spento | ✕ | A | B | J |
-| Espelli (tenuto) | ◯ | B | A | K |
-| Ruote **Gecko** laterali (accese / spente) | L1 | LB | L | Q |
-| **Tira** (tenuto, volano acceso) | R1 | RB | R | E |
-| Volano acceso / spento | □ | X | Y | F |
-| Cambia vista | △ | Y | X | V |
-| Ricomincia | Options | Menu | + | R |
-| Menu / pausa | Share, PS, touchpad | View, Guide | −, Home | Esc |
-| Mostra / nascondi pannelli | croce ↑ | croce ↑ | croce ↑ | H (F1–F5 singoli) |
-| Linea di mira | croce ↓ | croce ↓ | croce ↓ | T |
-| Postazione del pilota | croce ← → | croce ← → | croce ← → | 1 2 3 |
-| Zoom / ricentra vista | L3 / R3 | LS / RS | stick premuti | Z / C |
-| Schermo intero | – | – | – | F11, Alt+Invio, Mac: Ctrl+Cmd+F |
+## Primo avvio
 
-I **pannelli** (Driver Hub, controller, HUD, punteggio) si **spostano trascinandoli col mouse**.
+1. Scrivere il nickname nel menu principale (serve per la classifica).
+2. Fare il **Tutorial**: 11 passi, dalla guida al canestro nella HIVE. Ogni passo si completa da solo quando
+   l'azione richiesta è fatta.
+3. *Gioca*: scegliere alleanza e sfida.
 
----
-
-## 🏁 Sfide
-
-| Sfida | Cosa fare |
-|---|---|
-| **Guida libera** | Gira per il campo e raccogli le POLLEN, senza tempo. |
-| **Raccolta 2:00** | Raccogli più POLLEN che puoi in 2 minuti. |
-| **Percorso** | Passa le 4 porte di coni in ordine e parcheggia nel riquadro giallo. Ogni cono toccato: +2 s. |
-| **Partita** | Come in gara, solo TeleOp: 2:00 con il punteggio BIOBUZZ vero. |
-
-![Percorso visto dall'alto](docs/img/vista_alto_percorso.jpg)
-
-### Come si segna nella HIVE
-La POLLEN raccolta passa sotto il volano ed **esce dal retro del robot**, quasi verticale (come nel video goBILDA).
-Accendi il volano, metti **il retro del robot verso il lato aperto della CELL in alto**, a circa **1 metro**, e tieni **R1**.
-La linea di mira (croce ↓ / T) mostra dove andrà la pallina.
-
-![Lancio nella CELL](docs/img/lancio.jpg)
-
-Le celle sono **trasparenti**: vedi sempre quante palline ci sono. Con abbastanza peso la HIVE **si ribalta** (+20 punti)
-e le palline cadono.
-
-![HIVE trasparente con le POLLEN](docs/img/hive_trasparente.jpg)
-
-### Punteggio BIOBUZZ (Competition Manual, tabella 10-2)
-
-| Azione | Punti |
-|---|---|
-| PARK (robot almeno in parte nella LOADING ZONE a fine partita) | 5 |
-| HIVE TIP | 20 |
-| POLLEN/NECTAR rimasti nella CELL in alto a fine partita | 2 ciascuno |
-| POLLEN/NECTAR in un FLOWER posseduto | 2 ciascuno |
-| Bonus NECTAR più in basso in un FLOWER | 5 |
-| POLLEN/NECTAR nel GARDEN | 1 ciascuno |
-
-A ogni TIP entra in campo uno dei NECTAR della tua alleanza; a 60 secondi dalla fine entrano tutti.
-
-![Partita con il punteggio](docs/img/partita.jpg)
-
-### 🏆 Classifica online
-Scrivi il tuo **nickname** nel menu principale e gioca: il tuo miglior risultato di Raccolta, Percorso e Partita
-va nella **classifica online**, unica per tutti (da scuola e da casa). Non serve nessun account: ogni computer ha
-un'identità anonima e conta solo il nickname. Se manca internet (o la rete della scuola blocca il servizio)
-il risultato viene inviato appena la connessione torna; nel frattempo vale la classifica di quel computer.
-
-![Menu con classifica e opzioni](docs/img/menu.jpg)
-
----
-
-## 🎓 Tutorial
+Durante il gioco Esc (o il tasto menu del controller) apre la pausa, da cui si torna al menu principale.
 
 ![Tutorial](docs/img/tutorial.jpg)
 
-Undici passi guidati: si va avanti da soli quando hai fatto la cosa richiesta (**Options / Menu / + / R** salta il passo).
+## Comandi
 
----
+Qualsiasi controller: PlayStation, Xbox, Nintendo Switch, 8BitDo, generici, via USB o Bluetooth. I tasti sono
+riconosciuti per posizione e le etichette a schermo seguono il controller collegato. Controller non standard:
+*Opzioni*, *Rimappa i tasti*. Senza controller si usa la tastiera.
 
-## 🔧 Il robot (e cosa ci insegna)
+| Azione | PlayStation | Xbox | Nintendo | Tastiera |
+|---|---|---|---|---|
+| Avanti, indietro, curva | Stick SX | Stick SX | Stick SX | W A S D |
+| Rotazione sul posto | Stick DX, o stick SX di lato con Y al centro | come PS | come PS | Frecce, o A D da fermo |
+| SLOW 30 % (tenuto) | L2 | LT | ZL | Shift |
+| FAST 100 % (tenuto) | R2 | RT | ZR | Spazio |
+| Pick up acceso / spento | Croce | A | B | J |
+| Espelli (tenuto) | Cerchio | B | A | K |
+| Ruote Gecko accese / spente | L1 | LB | L | Q |
+| Tira (tenuto, volano acceso) | R1 | RB | R | E |
+| Volano acceso / spento | Quadrato | X | Y | F |
+| Cambia vista | Triangolo | Y | X | V |
+| Ricomincia | Options | Menu | + | R |
+| Menu / pausa | Share, PS | View, Guide | -, Home | Esc |
+| Pannelli / linea di mira | Croce su / giù | come PS | come PS | H / T |
+| Postazione del pilota | Croce sx / dx | come PS | come PS | 1 2 3 |
+| Zoom / ricentra | L3 / R3 | LS / RS | Stick premuti | Z / C, rotella del mouse |
+| Schermo intero | | | | F11, Alt+Invio, Mac: Ctrl+Cmd+F |
 
-![Lo StarterBot goBILDA](docs/img/robot.jpg)
+Nei menu: croce o stick per spostarsi, Croce / A per confermare, Cerchio / B per tornare indietro.
+La guida è identica nelle tre modalità; cambia solo la velocità massima. I pannelli si spostano col mouse.
 
-- **Trazione**: per lato, motore goBILDA 5203 (19.2:1, 312 RPM) → ingranaggi 30T:30T → ruota posteriore →
-  catena 10T-10T → ruota centrale. Le **omni** davanti girano libere e sono 2 mm più alte (drop-center).
-- **La rampa serve!** Se nel menu abbassi `ACCEL_TIME` sotto 0,5 s, o togli la rampa, la **catena in plastica si rompe**:
-  la ruota centrale va in folle e il robot tira da una parte. Con la rampa del codice (2 s) non succede mai.
-- **Urti veri**: se prendi un ostacolo con un angolo il robot ruota; le gomme slittano sul foam.
-- **Intake**: rulli e Gecko tirano dentro solo le POLLEN (i NECTAR si possono solo spingere), fino a 4 nel robot.
+![Vista del pilota](docs/img/vista_pilota.jpg)
 
-### Parametri da tarare col robot vero (Menu → Parametri)
-`VMAX` (cronometro su 2 m), `MASSA` (pesatelo!), `DERIVA_RUOTE` (quanto gira facilmente),
-`LANCIO_VELOCITA` / `LANCIO_ANGOLO` (filmate un tiro). Il pulsante **"Valori del codice"** rimette tutto a posto.
+## Sfide
 
----
-
-## 🗂️ Struttura del progetto (per chi programma)
-
-| Cartella / file | Contenuto |
+| Sfida | Obiettivo |
 |---|---|
-| `scripts/drive_logic.gd` | Replica esatta di `GuidaRobot.java` (coperta da test). |
-| `scripts/robot.gd` | Fisica del robot: ruote a raycast, motori DC, gomme, catena. |
-| `scripts/robot_cad.gd` | Modello 3D, intake, Gecko, lanciatore, linea di mira. |
-| `scripts/field.gd`, `scripts/hive.gd` | Campo, collisioni, HIVE che si ribaltano. |
-| `scripts/sfide.gd`, `scripts/punteggio.gd` | Sfide e punteggio BIOBUZZ. |
-| `scripts/classifica.gd`, `scripts/classifica_online.gd` | Classifica locale e online (Firebase, piano gratuito). |
-| `scripts/tutorial.gd`, `scripts/ui/schermata_iniziale.gd`, `scripts/ui/intro.gd` | Tutorial, menu principale, animazione di avvio. |
-| `scripts/audio_robot.gd`, `scripts/audio_campo.gd` | Suoni sintetizzati: motori, catena, palline, campo. |
+| Guida libera | Campo con POLLEN sparse, senza tempo. |
+| Raccolta 2:00 | Più POLLEN possibili in due minuti. |
+| Percorso | Quattro porte di coni in ordine, poi fermarsi con il robot almeno in parte nel riquadro giallo. Ogni cono toccato: +2 s. |
+| Partita | Solo TeleOp, 2:00, punteggio BIOBUZZ ufficiale. Il tempo parte al primo movimento. |
+
+### Segnare nella HIVE
+
+La POLLEN passa sotto il volano ed esce dal retro del robot, quasi in verticale. Con il volano acceso, il retro
+rivolto al lato aperto della CELL in alto e circa 1 m di distanza, tenere R1. La linea di mira mostra la
+traiettoria. Con abbastanza peso (8 POLLEN, oppure 3 NECTAR e 3 POLLEN) la HIVE si ribalta.
+
+![Lancio nella CELL](docs/img/lancio.jpg)
+
+### Punteggio (Competition Manual, tabella 10-2)
+
+| Azione | Punti |
+|---|---|
+| PARK: robot almeno in parte nella LOADING ZONE a fine partita | 5 |
+| HIVE TIP | 20 |
+| POLLEN / NECTAR nella CELL in alto a fine partita | 2 ciascuno |
+| POLLEN / NECTAR in un FLOWER posseduto | 2 ciascuno |
+| Bonus NECTAR più in basso in un FLOWER | 5 |
+| POLLEN / NECTAR nel GARDEN | 1 ciascuno |
+
+A ogni TIP entra in campo un NECTAR della propria alleanza; a 60 secondi dalla fine entrano tutti.
+
+![Partita](docs/img/partita.jpg)
+
+## Classifica online
+
+Una sola classifica per tutti i piloti, per Raccolta, Percorso e Partita. Nessun account: ogni computer ha
+un'identità anonima e in classifica compare il nickname. Si tiene il risultato migliore di ogni computer.
+Senza connessione (o se la rete blocca il servizio) il risultato resta in coda e viene inviato appena possibile;
+nel frattempo vale la classifica locale.
+
+## Musica
+
+Il simulatore riproduce in ordine casuale i brani `.ogg` o `.mp3` presenti in:
+
+- `assets/musica/` nel progetto (inclusi nell'app; per ogni brano va indicata la licenza in
+  `assets/musica/LEGGIMI.txt`);
+- la cartella musica dell'utente, che si apre da *Opzioni*, *Apri cartella musica*.
+
+Il volume si regola a parte (*Opzioni*, *Musica*); a zero la musica è spenta.
+
+## Il robot nel simulatore
+
+![StarterBot goBILDA](docs/img/robot.jpg)
+
+- Trazione per lato: motore goBILDA 5203 (19.2:1), ingranaggi 30T:30T sulla ruota posteriore, catena 10T verso
+  quella centrale. Le omni anteriori sono libere e 2 mm più alte.
+- La rampa di accelerazione protegge la catena: con `ACCEL_TIME` sotto 0,5 s, o senza rampa, la catena si rompe
+  e il robot tira da un lato.
+- Urti, slittamento delle gomme sul foam e rotazioni dopo un contatto fuori asse sono simulati.
+- L'intake prende solo POLLEN (fino a 4); i NECTAR si possono solo spingere.
+- I parametri da tarare con il robot vero (`VMAX`, `MASSA`, `DERIVA_RUOTE`, `LANCIO_VELOCITA`, `LANCIO_ANGOLO`)
+  sono in *Opzioni*, *Parametri*; *Valori del codice* li ripristina.
+
+## Per chi sviluppa
+
+Godot 4.6: *Importa*, `project.godot`, F5. Documentazione tecnica completa in [LEGGIMI.md](LEGGIMI.md).
+
+| Percorso | Contenuto |
+|---|---|
+| `scripts/drive_logic.gd` | Replica di `GuidaRobot.java`, coperta da test. |
+| `scripts/robot.gd`, `scripts/robot_cad.gd` | Fisica del robot, modello, intake, lanciatore. |
+| `scripts/field.gd`, `scripts/hive.gd` | Campo, collisioni, HIVE. |
+| `scripts/sfide.gd`, `scripts/punteggio.gd` | Sfide e punteggio. |
+| `scripts/classifica.gd`, `scripts/classifica_online.gd` | Classifica locale e online (Firebase). |
+| `scripts/tutorial.gd`, `scripts/ui/` | Tutorial, menu, interfaccia, stile, logo. |
+| `scripts/audio_robot.gd`, `scripts/audio_campo.gd`, `scripts/musica.gd` | Suoni sintetizzati e colonna sonora. |
 | `firebase/` | Regole di sicurezza del database della classifica. |
-| `scripts/input_reader.gd` | Controller universale e rimappatura. |
-| `scripts/ui/` | Interfaccia (Driver Hub, HUD, menu). |
-| `tools/` | Pipeline che converte i CAD (STEP/SAT) nei modelli 3D. |
-| `tests/` | Test automatici (logica, fisica, collisioni delle palline, HIVE, lancio, classifica online, mouse, prestazioni). |
-| `LEGGIMI.md` | Documentazione tecnica dettagliata. |
+| `tools/` | Conversione dei CAD (STEP, SAT) in modelli 3D. |
+| `tests/` | Test automatici: logica, fisica, collisioni, tutorial, classifica online, interfaccia. |
 
-Per aprirlo: **Godot 4.6** → *Importa* → `project.godot` → F5.
-Test della logica: `godot --headless --path . -s res://tests/gut_lite/run_tests.gd`.
+Test della logica di guida: `godot --headless --path . -s res://tests/gut_lite/run_tests.gd`
 
----
+## Crediti e licenze
 
-## 🙏 Crediti
-- Ideato, progettato e programmato da **Andrea Parolini**.
-- Campo **BIOBUZZ™**: modello CAD ufficiale **AndyMark** am-5850 / *FIRST® Tech Challenge*.
-- Robot: **goBILDA® FTC StarterBot 2026-2027** (CAD 3200-2627-0003).
-- Regole e punteggio: *BIOBUZZ Competition Manual* (TU01) e *Event Field Setup Guide 2026-2027* di **FIRST®**.
-- Realizzato con **Godot Engine 4.6** (fisica Jolt).
+- Progetto e sviluppo: Andrea Parolini.
+- Campo BIOBUZZ: modello CAD AndyMark am-5850, FIRST Tech Challenge.
+- Robot: goBILDA FTC StarterBot 2026-2027, CAD 3200-2627-0003.
+- Regole e punteggio: BIOBUZZ Competition Manual e Event Field Setup Guide 2026-2027, FIRST.
+- Font: Chakra Petch, SIL Open Font License 1.1 (`assets/font/OFL.txt`).
+- Motore: Godot Engine 4.6, fisica Jolt.
 
-*FIRST®, FIRST® Tech Challenge e BIOBUZZ™ sono marchi di FIRST®. goBILDA® e AndyMark sono marchi dei rispettivi proprietari.
-Progetto non ufficiale e gratuito.*
+FIRST, FIRST Tech Challenge e BIOBUZZ sono marchi di FIRST. goBILDA e AndyMark sono marchi dei rispettivi
+proprietari. Progetto non ufficiale e gratuito.

@@ -24,6 +24,8 @@ const PORTE := [
 const PARCHEGGIO := Rect2(-1.42, 0.83, 0.62, 0.62)   # x, z, larghezza, profondita'
 
 var id := "libera"
+var _fermo_t := 0.0
+var _avviso_porte := false
 var campo: Campo
 var robot: Robot
 var logica: DriveLogic
@@ -57,6 +59,8 @@ func descrizione() -> String:
 			return "Hai 2 minuti, come il TeleOp: raccogli piu' POLLEN che puoi. Il tempo parte quando muovi il robot."
 		"percorso":
 			return "Passa nelle 4 porte in ordine (quella verde) e parcheggia nel riquadro giallo. Ogni cono toccato vale +2 s."
+		"tutorial":
+			return ""
 		"partita":
 			return "Come in gara, solo TeleOp: 2:00 a partire dal primo movimento. Accendi il volano (quadrato/X) e tira (R1): la POLLEN esce dal RETRO del robot. Metti il retro verso il lato aperto della CELL in alto della tua HIVE, a ~1 m: con abbastanza peso la HIVE si ribalta (+20)."
 	return "Gira per il campo senza tempo. Ci sono POLLEN da raccogliere con il pick up."
@@ -68,6 +72,8 @@ func _flip(p: Vector2) -> Vector2:
 
 func avvia(nuovo_id: String) -> void:
 	id = nuovo_id
+	_fermo_t = 0.0
+	_avviso_porte = false
 	tempo = 0.0
 	in_corso = false
 	finita = false
@@ -406,17 +412,20 @@ func _aggiorna_percorso(pos: Vector3) -> void:
 			testo.emit(pos, "porta %d ✓" % porta_succ, false)
 			vibra.emit(60, 0.3)
 			_aggiorna_porte()
-	# parcheggio: completamente dentro e fermo
+	# parcheggio: basta essere fermi con il robot almeno in parte nel riquadro giallo
+	var r := PARCHEGGIO
+	var c := _flip(r.get_center())
+	var rr := Rect2(c - r.size / 2.0, r.size)
+	var dentro := Punteggio.robot_in_zona(angoli_robot(), rr)
+	var fermo := robot.linear_velocity.length() < 0.06 and absf(robot.angular_velocity.y) < 0.15
+	_fermo_t = _fermo_t + get_physics_process_delta_time() if (dentro and fermo) else 0.0
+	if dentro and fermo and porta_succ < _porte_mondo.size() and not finita and not _avviso_porte:
+		_avviso_porte = true
+		testo.emit(robot.global_position, "mancano %d porte" % (_porte_mondo.size() - porta_succ), true)
+	if not dentro:
+		_avviso_porte = false
 	if porta_succ >= _porte_mondo.size() and not finita:
-		var r := PARCHEGGIO
-		var c := _flip(r.get_center())
-		var rr := Rect2(c - r.size / 2.0, r.size)
-		var dentro := true
-		for p in angoli_robot():
-			if not rr.has_point(p):
-				dentro = false
-				break
-		if dentro and robot.linear_velocity.length() < 0.03 and robot.angular_velocity.length() < 0.05:
+		if _fermo_t > 0.3:
 			finita = true
 			in_corso = false
 			var tot := tempo + penalita * 2.0
@@ -489,7 +498,7 @@ func fine_partita() -> void:
 
 func righe_hud() -> PackedStringArray:
 	var out := PackedStringArray()
-	var nomi := {"libera": "Guida libera", "raccolta": "Raccolta 2:00", "percorso": "Percorso", "partita": "Partita"}
+	var nomi := {"tutorial": "Tutorial", "libera": "Guida libera", "raccolta": "Raccolta 2:00", "percorso": "Percorso", "partita": "Partita"}
 	out.append("Sfida: " + nomi.get(id, id))
 	match id:
 		"raccolta":

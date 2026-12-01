@@ -26,7 +26,12 @@ var _aiuto: Label
 
 func _ready() -> void:
 	layer = 12
-	_pannello = ui._pannello(Color(0.05, 0.055, 0.065, 0.93), 14)
+	_pannello = ui._pannello(Color(0.05, 0.055, 0.065, 0.93))
+	_pannello.theme = Stile.tema()
+	var sb := _pannello.get_theme_stylebox("panel").duplicate() as StyleBoxFlat
+	sb.border_width_left = 4
+	sb.border_color = ARANCIO
+	_pannello.add_theme_stylebox_override("panel", sb)
 	_pannello.anchor_left = 0.5
 	_pannello.anchor_right = 0.5
 	_pannello.offset_left = -350
@@ -48,14 +53,12 @@ func _ready() -> void:
 	_barra.show_percentage = false
 	var fondo := StyleBoxFlat.new()
 	fondo.bg_color = Color(1, 1, 1, 0.1)
-	fondo.set_corner_radius_all(5)
 	var pieno := StyleBoxFlat.new()
 	pieno.bg_color = ARANCIO
-	pieno.set_corner_radius_all(5)
 	_barra.add_theme_stylebox_override("background", fondo)
 	_barra.add_theme_stylebox_override("fill", pieno)
 	h.add_child(_barra)
-	_tit = ui._label("", 26, null, ARANCIO)
+	_tit = ui._label("", 26, Stile.titolo, ARANCIO)
 	v.add_child(_tit)
 	_txt = ui._label("", 18)
 	_txt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -76,7 +79,7 @@ func _ready() -> void:
 		{"t": "Modalità FAST", "x": "Tieni premuto {r2}: FAST al 100 %. Più veloce, ma anche più difficile da fermare. Supera 1 m/s.", "ok": _ok_fast},
 		{"t": "Raccogli le POLLEN", "x": "Ti ho messo 3 POLLEN gialle davanti. Accendi il pick up con {pickup} e passaci sopra con la bocca del robot. Raccoglile tutte e 3.", "ok": _ok_raccolta, "prep": _prep_raccolta},
 		{"t": "Ruote Gecko laterali", "x": "Le due ruote Gecko agli angoli prendono le palline che arrivano di lato. Accendile e spegnile con {gecko}: accendile ora.", "ok": _ok_gecko},
-		{"t": "Il lanciatore", "x": "Accendi il volano con {volano}, aspetta un attimo che prenda i giri e tieni {tira}: la POLLEN esce dal RETRO del robot, quasi in verticale.", "ok": _ok_lancio, "prep": _prep_carica},
+		{"t": "Il lanciatore", "x": "Accendi il volano con {volano}: quando è pronto tieni {tira} e la POLLEN esce dal RETRO del robot, quasi in verticale.", "ok": _ok_lancio, "prep": _prep_carica},
 		{"t": "Segna nella HIVE", "x": "Ora fai canestro: metti il RETRO del robot verso il lato aperto della CELL in alto della tua HIVE, a circa 1 m, e tira. La linea di mira ({mirino}) ti aiuta. Con abbastanza peso la HIVE si ribalta (+20 punti).", "ok": _ok_hive, "prep": _prep_carica},
 		{"t": "Sei pronto!", "x": "Hai imparato tutto. Nel menu principale prova le sfide: Raccolta, Percorso e la Partita con il punteggio vero, e scala la classifica online.\n\nPremi {start} per tornare al menu.", "info": true},
 	]
@@ -231,7 +234,13 @@ func _prep_carica() -> void:
 
 
 func _ok_lancio(_dt: float) -> bool:
-	_stato.text = "volano: %d %%" % int(main.robot.volano * 100.0)
+	var r: Robot = main.robot
+	if not r.volano_on:
+		_stato.text = "volano spento: accendilo con %s" % _e("volano")
+	elif r.volano < 0.9:
+		_stato.text = "il volano prende i giri... %d %%" % roundi(r.volano * 100.0)
+	else:
+		_stato.text = "volano PRONTO: tieni %s per tirare" % _e("tira")
 	return main.lanci > _st["lanci"]
 
 

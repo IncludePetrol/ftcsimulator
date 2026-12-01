@@ -114,6 +114,13 @@ nome del pilota dal menu). Il pannello «Punteggio» mostra il punteggio provvis
 la valutazione finale si fa a elementi fermi, 2,5 s dopo la fine. A ogni TIP la tua alleanza mette in campo
 uno dei 5 NECTAR della ALLIANCE AREA (nella LOADING ZONE); a 60 s dalla fine entrano tutti i rimanenti.
 
+## Interfaccia
+- Stile squadrato e font Chakra Petch (SIL OFL 1.1, `assets/font/`): tema comune in `scripts/ui/stile.gd`.
+- Logo (monogramma): disegnato in `scripts/ui/loghi.gd`; `icon.png`, `icon.ico` e `assets/icone/` ne sono le
+  esportazioni.
+- Nei menu il tasto in basso del controller conferma e quello a destra torna indietro (`Parametri._tasti_menu_controller`).
+- Musica: `scripts/musica.gd` suona i brani di `assets/musica/` e della cartella musica dell'utente.
+
 ## Classifica online (Firebase, piano gratuito Spark)
 - Progetto Firebase `ftcsimulator-biobuzz` (Firestore a Milano, `europe-west8`), accesso **anonimo**.
 - Dati: `sfide/{raccolta|percorso|partita}/voci/{uid}` = `{nome, valore, data, versione}`: un documento per
@@ -141,6 +148,8 @@ uno dei 5 NECTAR della ALLIANCE AREA (nella LOADING ZONE); a 60 s dalla fine ent
   `... --headless --path . -s res://tests/collisioni_check.gd`
 - Classifica online contro il Firebase vero (scrive voci "TEST" da cancellare, vedi intestazione):
   `... --headless --path . -s res://tests/online_check.gd`
+- Tutorial completo con comandi simulati: `... --headless --path . -s res://tests/tutorial_check.gd`
+- Parcheggio parziale nel Percorso: `... --headless --path . -s res://tests/percorso_check.gd`
 - Nei test (`res://tests/...`) non partono intro, menu principale e invii alla classifica online.
 - ⚠ I test scrivono in `user://` (classifica, record): cancellare `classifica.cfg` dopo averli lanciati.
 - Screenshot delle viste: `Godot_v4.6.2-stable_win64.exe --path . -s res://tests/screenshots.gd`

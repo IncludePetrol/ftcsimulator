@@ -60,6 +60,12 @@ func posto_pilota() -> Vector3:
 
 func _unhandled_input(ev: InputEvent) -> void:
 	if vista != "libera":
+		# rotella del mouse = zoom in tutte le viste (nella vista libera avvicina l'orbita)
+		if ev is InputEventMouseButton and ev.pressed:
+			if ev.button_index == MOUSE_BUTTON_WHEEL_UP:
+				zoom = minf(zoom * 1.1, 3.0)
+			elif ev.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+				zoom = maxf(zoom / 1.1, 1.0)
 		return
 	if ev is InputEventMouseButton:
 		if ev.button_index == MOUSE_BUTTON_LEFT or ev.button_index == MOUSE_BUTTON_RIGHT:

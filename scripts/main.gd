@@ -12,6 +12,7 @@ var cam: Telecamere
 var ui: Interfaccia
 var audio: AudioRobot
 var audio_campo: AudioCampo
+var musica: Musica
 var titolo: SchermataIniziale
 var tutorial: Tutorial
 var lanci := 0             # POLLEN lanciate (serve al tutorial)
@@ -94,6 +95,9 @@ func _ready() -> void:
 	audio_campo.sfide = sfide
 	audio_campo.robot = robot
 	add_child(audio_campo)
+	musica = Musica.new()
+	add_child(musica)
+	ui.musica = musica
 	sfide.messaggio.connect(ui.mostra_messaggio)
 	sfide.testo.connect(func(p, t, c): _testo(p, t, c))
 	sfide.vibra.connect(func(ms, f): input_reader.vibra(ms, f))
@@ -152,6 +156,8 @@ func _apri_titolo() -> void:
 
 func torna_al_titolo() -> void:
 	get_tree().paused = false
+	if Parametri.sfida == "tutorial":
+		Parametri.sfida = "libera"
 	if ui.menu_aperto:
 		ui.menu.visible = false
 		ui.menu_aperto = false
@@ -182,7 +188,7 @@ func _on_gioca(id: String) -> void:
 
 
 func _avvia_tutorial() -> void:
-	Parametri.sfida = "libera"
+	Parametri.sfida = "tutorial"    # campo vuoto: le palline le mette il tutorial quando servono
 	_esci_dal_titolo()
 	ricomincia()
 	tutorial.avvia()
@@ -446,7 +452,8 @@ func ricomincia() -> void:
 	sfide.avvia(Parametri.sfida)
 	cam.lato = campo.lato_alleanza(Parametri.alleanza)
 	cam.posizione = Parametri.posizione
-	ui.mostra_avviso(sfide.descrizione(), 5.0)
+	if sfide.descrizione() != "":
+		ui.mostra_avviso(sfide.descrizione(), 5.0)
 	if probe:
 		probe.update_mode = ReflectionProbe.UPDATE_ONCE
 
@@ -583,6 +590,8 @@ func _process(dt: float) -> void:
 			ui.mostra_avviso(cam.zoom_successivo(), 1.0)
 		if tasti.get("ricentra"):
 			cam.ricentra()
+	if tutorial:
+		tutorial.visible = tutorial.attivo and not ui.menu_aperto
 	cam.aggiorna(dt)
 	robot_cad.anima(dt)
 	var pad_inp := _inp.duplicate()

@@ -18,7 +18,7 @@ signal risultato(sfida: String, posizione: int)
 
 const API_KEY := "AIzaSyDp1R3kEFn-ljqs00PpPQBmRLti37vlFEw"
 const PROGETTO := "ftcsimulator-biobuzz"
-const VERSIONE := "1.1"
+const VERSIONE := "1.2"
 const FILE := "user://online.cfg"
 const N_VOCI := 10
 const TIMEOUT := 8.0

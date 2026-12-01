@@ -49,13 +49,13 @@ func _ready() -> void:
 	v.add_theme_constant_override("separation", 6)
 	centro.add_child(v)
 	_logo = TextureRect.new()
-	_logo.texture = load("res://icon.svg")
-	_logo.custom_minimum_size = Vector2(190, 190)
+	_logo.texture = load("res://icon.png")
+	_logo.custom_minimum_size = Vector2(260, 260)
 	_logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_logo.pivot_offset = Vector2(95, 95)
+	_logo.pivot_offset = Vector2(130, 130)
 	v.add_child(_logo)
-	_titolo = _testo("FTC SIMULATOR", 64, Color.WHITE)
+	_titolo = _testo("", 8, Color.WHITE)   # il nome e' gia' nel logo
 	v.add_child(_titolo)
 	_sotto = _testo("BIOBUZZ  ·  2026-2027", 26, ARANCIO)
 	v.add_child(_sotto)
@@ -75,10 +75,7 @@ func _testo(t: String, size: int, col: Color) -> Label:
 	var l := Label.new()
 	l.text = t
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var f := SystemFont.new()
-	f.font_names = PackedStringArray(["Barlow", "Segoe UI", "Helvetica Neue", "Arial", "sans-serif"])
-	f.font_weight = 700
-	l.add_theme_font_override("font", f)
+	l.add_theme_font_override("font", Stile.titolo)
 	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_color_override("font_color", col)
 	return l

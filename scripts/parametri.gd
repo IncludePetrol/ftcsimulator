@@ -54,6 +54,7 @@ var valori: Dictionary = {}
 var alleanza := "rossa"        # "rossa" | "blu"
 var posizione := "centro"      # "sinistra" | "centro" | "destra"
 var volume := 0.8
+var volume_musica := 0.5
 var qualita := 2               # 0 minima, 1 bassa, 2 media, 3 alta
 var qualita_salvata := false   # false al primo avvio: main sceglie in base alla scheda video
 var sfida := "libera"
@@ -67,6 +68,17 @@ var posizioni_pannelli := {}   # nome pannello -> Vector2 (spostati col mouse)
 func _ready() -> void:
 	ripristina_codice()
 	carica()
+	_tasti_menu_controller()
+
+
+## Nei menu: tasto in basso (✕ / A / B Nintendo) conferma, tasto a destra (◯ / B / A) torna
+## indietro. Godot di suo non associa nessun tasto del controller a "conferma".
+func _tasti_menu_controller() -> void:
+	for coppia in [["ui_accept", JOY_BUTTON_A], ["ui_cancel", JOY_BUTTON_B]]:
+		var ev := InputEventJoypadButton.new()
+		ev.button_index = coppia[1]
+		ev.device = -1    # qualsiasi controller
+		InputMap.action_add_event(coppia[0], ev)
 
 
 func defaults() -> Dictionary:
@@ -113,6 +125,7 @@ func carica() -> void:
 	alleanza = cfg.get_value("opzioni", "alleanza", alleanza)
 	posizione = cfg.get_value("opzioni", "posizione", posizione)
 	volume = cfg.get_value("opzioni", "volume", volume)
+	volume_musica = cfg.get_value("opzioni", "volume_musica", volume_musica)
 	# dalla versione con 4 livelli la chiave e' "grafica" (prima "qualita" 0..2 = bassa..alta)
 	if cfg.has_section_key("opzioni", "grafica"):
 		qualita = cfg.get_value("opzioni", "grafica", qualita)
@@ -141,8 +154,9 @@ func salva() -> void:
 	cfg.set_value("opzioni", "alleanza", alleanza)
 	cfg.set_value("opzioni", "posizione", posizione)
 	cfg.set_value("opzioni", "volume", volume)
+	cfg.set_value("opzioni", "volume_musica", volume_musica)
 	cfg.set_value("opzioni", "grafica", qualita)
-	cfg.set_value("opzioni", "sfida", sfida)
+	cfg.set_value("opzioni", "sfida", "libera" if sfida == "tutorial" else sfida)
 	cfg.set_value("opzioni", "pannelli", pannelli)
 	cfg.set_value("opzioni", "mirino", mirino)
 	cfg.set_value("opzioni", "schermo_intero", schermo_intero)

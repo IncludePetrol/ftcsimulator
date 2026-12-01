@@ -1,0 +1,6 @@
+Brani della colonna sonora inclusi nell'app (.ogg o .mp3).
+Si possono mettere qui solo brani con una licenza che permette di ridistribuirli
+(CC0, CC-BY con il credito nel README, licenze "royalty free" che ammettono l'uso nei giochi).
+Per ogni brano scrivere qui sotto: titolo, autore, fonte (link) e licenza.
+
+Ognuno puo' anche aggiungere i propri brani in locale: Menu -> Musica -> "Apri cartella musica".

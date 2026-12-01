@@ -21,7 +21,8 @@ const SFIDE := {
 }
 
 var mono: SystemFont
-var sans: SystemFont
+var sans: Font
+var titolo_font: Font
 var barra_nome: Label
 var hud_modo: Label
 var hud_righe: Label
@@ -57,6 +58,7 @@ var _dh_aiuto: Label
 var _lbl_controller: Label
 var _lbl_classifica: Label
 var _lbl_online: Label
+var musica: Node
 var _remap_pannello: PanelContainer
 var _remap_testo: Label
 var _remap_coda: Array = []
@@ -72,19 +74,18 @@ func _ready() -> void:
 	layer = 10
 	mono = SystemFont.new()
 	mono.font_names = PackedStringArray(["JetBrains Mono", "Cascadia Mono", "Consolas", "Courier New", "monospace"])
-	sans = SystemFont.new()
-	sans.font_names = PackedStringArray(["Barlow", "Segoe UI", "Arial", "sans-serif"])
-	sans.font_weight = 600
+	sans = Stile.testo
+	titolo_font = Stile.titolo
 	_costruisci()
 
 
 # ------------------------------------------------------------------ costruzione
 
-func _pannello(col := Color(0.05, 0.055, 0.065, 0.82), radius := 10) -> PanelContainer:
+func _pannello(col := Color(0.05, 0.055, 0.065, 0.82), _radius := 0) -> PanelContainer:
 	var p := PanelContainer.new()
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = col
-	sb.set_corner_radius_all(radius)
+	sb.set_corner_radius_all(0)   # stile squadrato
 	sb.content_margin_left = 14
 	sb.content_margin_right = 14
 	sb.content_margin_top = 10
@@ -106,6 +107,7 @@ func _costruisci() -> void:
 	var root := Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.theme = Stile.tema()
 	add_child(root)
 
 	# --- barra in alto ---
@@ -156,7 +158,7 @@ func _costruisci() -> void:
 	dsb.bg_color = Color("#0b0d10")
 	dsb.border_color = Color("#23262b")
 	dsb.set_border_width_all(6)
-	dsb.set_corner_radius_all(14)
+	dsb.set_corner_radius_all(6)
 	dsb.content_margin_left = 16
 	dsb.content_margin_right = 16
 	dsb.content_margin_top = 12
@@ -355,6 +357,27 @@ func _costruisci_menu(root: Control) -> void:
 		if al == "rossa":
 			for _i in 2:
 				ga.add_child(Control.new())
+
+	var hm := HBoxContainer.new()
+	v.add_child(hm)
+	hm.add_child(_label("Musica  ", 18))
+	var mus := HSlider.new()
+	mus.min_value = 0
+	mus.max_value = 1
+	mus.step = 0.05
+	mus.value = Parametri.volume_musica
+	mus.custom_minimum_size = Vector2(220, 30)
+	mus.value_changed.connect(func(x):
+		Parametri.volume_musica = x
+		Parametri.salva()
+		if musica:
+			musica.aggiorna_volume())
+	hm.add_child(mus)
+	hm.add_child(_label("   ", 18))
+	hm.add_child(_bottone("Apri cartella musica", func(): OS.shell_open(Musica.cartella_utente())))
+	hm.add_child(_bottone("Ricarica brani", func():
+		if musica:
+			musica.ricarica()))
 
 	var hv := HBoxContainer.new()
 	v.add_child(hv)
