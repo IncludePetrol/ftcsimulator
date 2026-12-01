@@ -103,8 +103,8 @@ nel frattempo vale la classifica locale.
 
 Il simulatore riproduce in ordine casuale i brani `.ogg` o `.mp3` presenti in:
 
-- `assets/musica/` nel progetto (inclusi nell'app; per ogni brano va indicata la licenza in
-  `assets/musica/LEGGIMI.txt`);
+- `assets/musica/gioco/` (durante le sfide) e `assets/musica/menu/` (menu principale), inclusi nell'app;
+  crediti e licenze in `assets/musica/LEGGIMI.txt`;
 - la cartella musica dell'utente, che si apre da *Opzioni*, *Apri cartella musica*.
 
 Il volume si regola a parte (*Opzioni*, *Musica*); a zero la musica è spenta.
@@ -148,6 +148,10 @@ Test della logica di guida: `godot --headless --path . -s res://tests/gut_lite/r
 - Robot: goBILDA FTC StarterBot 2026-2027, CAD 3200-2627-0003.
 - Regole e punteggio: BIOBUZZ Competition Manual e Event Field Setup Guide 2026-2027, FIRST.
 - Font: Chakra Petch, SIL Open Font License 1.1 (`assets/font/OFL.txt`).
+- Musica di gioco: "Retroracing Nightlife / Into the night", mix di glitchart da "Into the Night" di cosmac
+  (CC-BY 3.0) e "Retroracing Nightlife" di Bogart VGM (CC-BY 4.0), licenza
+  [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/),
+  [OpenGameArt](https://opengameart.org/content/retroracing-nightlife-into-the-night-cosmac-bogart-vgm).
 - Motore: Godot Engine 4.6, fisica Jolt.
 
 FIRST, FIRST Tech Challenge e BIOBUZZ sono marchi di FIRST. goBILDA e AndyMark sono marchi dei rispettivi

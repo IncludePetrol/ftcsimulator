@@ -145,6 +145,7 @@ static func in_test() -> bool:
 
 func _apri_titolo() -> void:
 	tutorial.ferma()
+	musica.imposta_contesto("menu")
 	ui.visible = false
 	titolo.apri()
 	cam.vista = "libera"
@@ -174,6 +175,7 @@ func _on_menu_chiuso() -> void:
 
 func _esci_dal_titolo() -> void:
 	titolo.chiudi()
+	musica.imposta_contesto("gioco")
 	ui.visible = true
 	cam.vista = "pilota"
 	cam._inizializzata = false

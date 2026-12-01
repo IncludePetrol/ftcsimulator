@@ -1,17 +1,20 @@
 class_name Musica
 extends AudioStreamPlayer
-## Colonna sonora: suona in ordine casuale i brani .ogg / .mp3 di
-##   res://assets/musica/   (quelli inclusi nell'app; vedi assets/musica/LEGGIMI.txt per le licenze)
-##   user://musica/         (i brani che ognuno aggiunge: Menu -> "Apri cartella musica")
-## Volume a parte (Menu -> Musica). Con volume 0 non suona niente.
+## Colonna sonora, divisa per contesto:
+##   "gioco": res://assets/musica/gioco/   (durante le sfide)
+##   "menu":  res://assets/musica/menu/    (menu principale)
+## piu' i brani personali in user://musica/ (Opzioni -> "Apri cartella musica"), che suonano in
+## entrambi. Brani .ogg / .mp3 in ordine casuale; crediti e licenze in assets/musica/LEGGIMI.txt.
+## Volume a parte (Opzioni -> Musica); a zero non suona niente.
 
+var contesto := "menu"
 var _brani: Array[String] = []
 var _i := 0
+var _tw: Tween
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	bus = "Master"
 	finished.connect(_prossimo)
 	ricarica()
 
@@ -20,11 +23,19 @@ static func cartella_utente() -> String:
 	return ProjectSettings.globalize_path("user://musica")
 
 
+func imposta_contesto(c: String) -> void:
+	if c == contesto and playing:
+		return
+	contesto = c
+	ricarica()
+
+
 func ricarica() -> void:
 	_brani.clear()
-	for f in ResourceLoader.list_directory("res://assets/musica"):
+	var dir := "res://assets/musica/" + contesto
+	for f in ResourceLoader.list_directory(dir):
 		if f.get_extension().to_lower() in ["ogg", "mp3"]:
-			_brani.append("res://assets/musica/" + f)
+			_brani.append(dir + "/" + f)
 	DirAccess.make_dir_recursive_absolute(cartella_utente())
 	var d := DirAccess.open("user://musica")
 	if d:
@@ -37,8 +48,12 @@ func ricarica() -> void:
 	aggiorna_volume()
 
 
+func _db() -> float:
+	return linear_to_db(maxf(Parametri.volume_musica, 0.0001)) - 8.0
+
+
 func aggiorna_volume() -> void:
-	volume_db = linear_to_db(maxf(Parametri.volume_musica, 0.0001)) - 6.0
+	volume_db = _db()
 	if Parametri.volume_musica <= 0.001 or _brani.is_empty():
 		stop()
 	elif not playing:
@@ -62,4 +77,10 @@ func _prossimo() -> void:
 	if s is AudioStreamOggVorbis or s is AudioStreamMP3:
 		s.loop = _brani.size() == 1    # un solo brano: in loop
 	stream = s
+	# entrata morbida
+	volume_db = -40.0
 	play()
+	if _tw:
+		_tw.kill()
+	_tw = create_tween()
+	_tw.tween_property(self, "volume_db", _db(), 1.5)

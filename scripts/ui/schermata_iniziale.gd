@@ -9,7 +9,7 @@ signal tutorial
 signal opzioni
 signal esci
 
-const VERSIONE := "1.2"
+const VERSIONE := "1.2.1"
 const AUTORE := "Andrea Parolini"
 const ARANCIO := Color("#ffb020")
 const SFIDE := [
@@ -248,6 +248,9 @@ Campo BIOBUZZ: modello CAD ufficiale AndyMark (am-5850) / FIRST Tech Challenge.
 Robot: goBILDA FTC StarterBot 2026-2027 (CAD 3200-2627-0003).
 Regole e punteggio: BIOBUZZ Competition Manual e Event Field Setup Guide di FIRST.
 Motore di gioco: Godot Engine 4.6 con fisica Jolt.
+Font: Chakra Petch (SIL Open Font License 1.1).
+Musica di gioco: "Retroracing Nightlife / Into the night", mix di glitchart da
+"Into the Night" di cosmac e "Retroracing Nightlife" di Bogart VGM (CC-BY 4.0, OpenGameArt).
 
 FIRST, FIRST Tech Challenge e BIOBUZZ sono marchi di FIRST.
 goBILDA e AndyMark sono marchi dei rispettivi proprietari.

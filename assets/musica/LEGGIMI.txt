@@ -1,6 +1,12 @@
-Brani della colonna sonora inclusi nell'app (.ogg o .mp3).
-Si possono mettere qui solo brani con una licenza che permette di ridistribuirli
-(CC0, CC-BY con il credito nel README, licenze "royalty free" che ammettono l'uso nei giochi).
-Per ogni brano scrivere qui sotto: titolo, autore, fonte (link) e licenza.
+Colonna sonora inclusa nell'app.
+  gioco/  brani che suonano durante le sfide
+  menu/   brani che suonano nel menu principale
+Si possono mettere qui solo brani con una licenza che permette di ridistribuirli (CC0, CC-BY con il
+credito qui e nel README, licenze royalty free per videogiochi). Per ogni brano: titolo, autori, fonte,
+licenza. Ognuno puo' aggiungere i propri brani in locale: Opzioni -> "Apri cartella musica".
 
-Ognuno puo' anche aggiungere i propri brani in locale: Menu -> Musica -> "Apri cartella musica".
+gioco/Into the Night - Retroracing Nightlife mix.ogg
+  "Retroracing Nightlife / Into the night", mix di glitchart
+  da "Into the Night" di cosmac (CC-BY 3.0) e "Retroracing Nightlife" di Bogart VGM (CC-BY 4.0)
+  Fonte: https://opengameart.org/content/retroracing-nightlife-into-the-night-cosmac-bogart-vgm
+  Licenza: CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
