@@ -1,8 +1,10 @@
-# 🐝 Simulatore FTC · BIOBUZZ 2026-2027
+# 🐝 FTC Simulator · BIOBUZZ 2026-2027
 
-**Il simulatore di guida del robot del corso FTC dell'Istituto Bonsignori.**
+**Un simulatore di guida gratuito per le squadre FIRST® Tech Challenge.**
 Allenati a pilotare lo **StarterBot goBILDA** sul campo ufficiale **BIOBUZZ** prima di toccare il robot vero:
-stessi comandi, stessa logica di guida del codice del robot, fisica realistica, punteggio di gara e classifica.
+stessi comandi, stessa logica di guida del codice del robot, fisica realistica, punteggio di gara e classifica online.
+
+Creato da **Andrea Parolini**.
 
 ![Il campo BIOBUZZ nel simulatore](docs/img/copertina.jpg)
 
@@ -17,7 +19,9 @@ stessi comandi, stessa logica di guida del codice del robot, fisica realistica, 
 | 🎮 **Guida identica al robot** | La logica è quella di `GuidaRobot.java`: modalità SLOW / NORMALE / FAST, deadzone, rampa di accelerazione, curva. |
 | ⚙️ **Fisica realistica** | Motori goBILDA 5203, gomme che slittano sul foam, urti che fanno girare il robot, catena che si rompe se acceleri troppo di colpo. |
 | 🍯 **HIVE che si ribaltano** | Celle in policarbonato trasparente: con ~8 POLLEN (o 3 NECTAR + 3 POLLEN) la HIVE si ribalta, proprio come sul campo vero. |
-| 🏆 **Punteggio e classifica** | Punteggio BIOBUZZ ufficiale e classifica dei piloti per ogni sfida. |
+| 🏆 **Classifica online** | Punteggio BIOBUZZ ufficiale e una classifica unica per tutti i piloti, da scuola e da casa (con il nickname, niente account). |
+| 🎓 **Tutorial** | 11 passi guidati: guida, curve, rotazione, SLOW/FAST, raccolta, Gecko, lancio e canestro nella HIVE. |
+| 🔊 **Suoni veri** | Fischio del riduttore planetario dei motori, catena, ruote sul foam, colpi delle palline su pavimento, pareti e FLOWER, sirene della partita. |
 
 ---
 
@@ -26,11 +30,11 @@ stessi comandi, stessa logica di guida del codice del robot, fisica realistica, 
 👉 **[Scarica l'ultima versione dalla pagina Releases](https://github.com/IncludePetrol/ftcsimulator/releases/latest)**
 
 ### Windows
-1. Scarica **`SimulatoreFTC.exe`**.
+1. Scarica **`FTCSimulator_Windows.exe`**.
 2. Doppio clic. Se Windows mostra "PC protetto": *Ulteriori informazioni → Esegui comunque*.
 
 ### Mac (Intel e Apple M1/M2/M3)
-1. Scarica **`SimulatoreFTC_macOS.zip`** e scompattalo: esce **Simulatore FTC BIOBUZZ.app**.
+1. Scarica **`FTCSimulator_macOS.zip`** e scompattalo: esce **FTC Simulator BIOBUZZ.app**.
 2. La prima volta: **tasto destro sull'app → Apri → Apri** (l'app non è firmata da Apple).
    Se non basta: *Impostazioni di Sistema → Privacy e sicurezza → Apri comunque*.
 
@@ -44,6 +48,13 @@ I tasti si riconoscono **per posizione** e a schermo compaiono le etichette del 
 Se un controller strano non risponde bene: *Menu → Controller → Rimappa i tasti*.
 Senza controller si gioca anche con la tastiera.
 
+### Primo avvio
+Si apre il **menu principale**: scrivi il tuo **nickname**, poi scegli **Tutorial** (consigliato la prima volta)
+oppure **Gioca** e la sfida. Durante il gioco **Esc** (o il tasto menu del controller) apre il menu di pausa,
+da cui si torna al menu principale.
+
+![Menu principale](docs/img/titolo.jpg)
+
 ---
 
 ## 🎮 Comandi
@@ -52,8 +63,10 @@ Senza controller si gioca anche con la tastiera.
 
 ### Perché questa mappa
 - **Le dita restano sugli stick**: la guida usa i due stick e i grilletti, come nel codice del robot.
-- **Indici sui dorsali per le azioni che servono mentre guidi**: **L1** fa girare le ruote **Gecko** laterali
-  solo finché lo tieni (le attivi quando una pallina arriva di lato), **R1** tira finché lo tieni.
+- **Indici sui dorsali per le azioni che servono mentre guidi**: **L1** accende e spegne le ruote **Gecko**
+  laterali (servono quando una pallina arriva di lato), **R1** tira finché lo tieni.
+- **Guida uguale in SLOW, NORMALE e FAST**: lo stick SX va avanti/indietro e curva; se lo tieni al centro in
+  verticale e lo sposti di lato il robot ruota sul posto. Lo stick DX ruota sempre sul posto.
 - **Tasti frontali per gli interruttori**: pick up e volano si accendono/spengono con un tasto solo; espelli è
   "tenuto" perché serve per poco.
 - **Croce direzionale e stick premuti** per le cose del simulatore (pannelli, viste, postazione).
@@ -61,12 +74,12 @@ Senza controller si gioca anche con la tastiera.
 | Comando | PlayStation | Xbox | Nintendo | Tastiera |
 |---|---|---|---|---|
 | Avanti / indietro + curva | Stick SX | Stick SX | Stick SX | W A S D |
-| Rotazione sul posto | Stick DX ↔ | Stick DX ↔ | Stick DX ↔ | ← → |
+| Rotazione sul posto | Stick DX ↔, oppure stick SX ↔ con Y al centro | Stick DX ↔ / SX ↔ | Stick DX ↔ / SX ↔ | ← →, oppure A D da fermo |
 | **SLOW** (tenuto, 30%) | L2 | LT | ZL | Shift |
 | **FAST** (tenuto, 100%) | R2 | RT | ZR | Spazio |
 | Pick up acceso / spento | ✕ | A | B | J |
 | Espelli (tenuto) | ◯ | B | A | K |
-| Ruote **Gecko** laterali (tenuto) | L1 | LB | L | Q |
+| Ruote **Gecko** laterali (accese / spente) | L1 | LB | L | Q |
 | **Tira** (tenuto, volano acceso) | R1 | RB | R | E |
 | Volano acceso / spento | □ | X | Y | F |
 | Cambia vista | △ | Y | X | V |
@@ -120,10 +133,21 @@ A ogni TIP entra in campo uno dei NECTAR della tua alleanza; a 60 secondi dalla 
 
 ![Partita con il punteggio](docs/img/partita.jpg)
 
-### 🏆 Classifica
-Scrivi il tuo nome nel **Menu** e gioca: i migliori risultati di Raccolta, Percorso e Partita finiscono in classifica.
+### 🏆 Classifica online
+Scrivi il tuo **nickname** nel menu principale e gioca: il tuo miglior risultato di Raccolta, Percorso e Partita
+va nella **classifica online**, unica per tutti (da scuola e da casa). Non serve nessun account: ogni computer ha
+un'identità anonima e conta solo il nickname. Se manca internet (o la rete della scuola blocca il servizio)
+il risultato viene inviato appena la connessione torna; nel frattempo vale la classifica di quel computer.
 
 ![Menu con classifica e opzioni](docs/img/menu.jpg)
+
+---
+
+## 🎓 Tutorial
+
+![Tutorial](docs/img/tutorial.jpg)
+
+Undici passi guidati: si va avanti da soli quando hai fatto la cosa richiesta (**Options / Menu / + / R** salta il passo).
 
 ---
 
@@ -152,11 +176,15 @@ Scrivi il tuo nome nel **Menu** e gioca: i migliori risultati di Raccolta, Perco
 | `scripts/robot.gd` | Fisica del robot: ruote a raycast, motori DC, gomme, catena. |
 | `scripts/robot_cad.gd` | Modello 3D, intake, Gecko, lanciatore, linea di mira. |
 | `scripts/field.gd`, `scripts/hive.gd` | Campo, collisioni, HIVE che si ribaltano. |
-| `scripts/sfide.gd`, `scripts/punteggio.gd`, `scripts/classifica.gd` | Sfide, punteggio BIOBUZZ, classifica. |
+| `scripts/sfide.gd`, `scripts/punteggio.gd` | Sfide e punteggio BIOBUZZ. |
+| `scripts/classifica.gd`, `scripts/classifica_online.gd` | Classifica locale e online (Firebase, piano gratuito). |
+| `scripts/tutorial.gd`, `scripts/ui/schermata_iniziale.gd`, `scripts/ui/intro.gd` | Tutorial, menu principale, animazione di avvio. |
+| `scripts/audio_robot.gd`, `scripts/audio_campo.gd` | Suoni sintetizzati: motori, catena, palline, campo. |
+| `firebase/` | Regole di sicurezza del database della classifica. |
 | `scripts/input_reader.gd` | Controller universale e rimappatura. |
 | `scripts/ui/` | Interfaccia (Driver Hub, HUD, menu). |
 | `tools/` | Pipeline che converte i CAD (STEP/SAT) nei modelli 3D. |
-| `tests/` | Test automatici (logica, fisica, HIVE, lancio, mouse, prestazioni). |
+| `tests/` | Test automatici (logica, fisica, collisioni delle palline, HIVE, lancio, classifica online, mouse, prestazioni). |
 | `LEGGIMI.md` | Documentazione tecnica dettagliata. |
 
 Per aprirlo: **Godot 4.6** → *Importa* → `project.godot` → F5.
@@ -165,10 +193,11 @@ Test della logica: `godot --headless --path . -s res://tests/gut_lite/run_tests.
 ---
 
 ## 🙏 Crediti
+- Ideato, progettato e programmato da **Andrea Parolini**.
 - Campo **BIOBUZZ™**: modello CAD ufficiale **AndyMark** am-5850 / *FIRST® Tech Challenge*.
 - Robot: **goBILDA® FTC StarterBot 2026-2027** (CAD 3200-2627-0003).
 - Regole e punteggio: *BIOBUZZ Competition Manual* (TU01) e *Event Field Setup Guide 2026-2027* di **FIRST®**.
-- Simulatore realizzato con **Godot Engine 4.6** (fisica Jolt) per il corso FTC dell'Istituto Bonsignori.
+- Realizzato con **Godot Engine 4.6** (fisica Jolt).
 
 *FIRST®, FIRST® Tech Challenge e BIOBUZZ™ sono marchi di FIRST®. goBILDA® e AndyMark sono marchi dei rispettivi proprietari.
-Progetto didattico non ufficiale.*
+Progetto non ufficiale e gratuito.*

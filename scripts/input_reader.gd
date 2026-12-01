@@ -24,7 +24,7 @@ const AZIONI := {
 	"espelli": "Espelli (tenuto)",
 	"volano": "Volano acceso/spento",
 	"vista": "Cambia vista",
-	"gecko": "Ruote Gecko laterali (tenuto)",
+	"gecko": "Ruote Gecko laterali (accese/spente)",
 	"tira": "Tira (tenuto)",
 	"start": "Ricomincia",
 	"menu": "Menu",
@@ -77,6 +77,7 @@ var guid := ""
 var mappa: Dictionary = PREDEFINITA.duplicate(true)
 var _prev := {}
 var _prev_pickup := false
+var _prev_gecko := false
 
 
 func _init() -> void:
@@ -211,6 +212,13 @@ func _key(k: Key) -> float:
 	return 1.0 if Input.is_physical_key_pressed(k) else 0.0
 
 
+## Dopo aver chiuso un menu col controller: il tasto ancora premuto non deve contare come
+## pressione (es. il tasto in basso accenderebbe il pick up).
+func ignora_tasti_premuti() -> void:
+	_prev_pickup = true
+	_prev_gecko = true
+
+
 ## Ingressi di guida (ogni passo di fisica). pickup_on = stato attuale (per il comando a levetta).
 func leggi(pickup_on := false) -> Dictionary:
 	var inp := {
@@ -221,8 +229,8 @@ func leggi(pickup_on := false) -> Dictionary:
 		"rt": _key(KEY_SPACE),
 		"lancia": Input.is_physical_key_pressed(KEY_E),
 		"espelli": Input.is_physical_key_pressed(KEY_K),
-		"gecko": Input.is_physical_key_pressed(KEY_Q),
 	}
+	var gecko_btn := Input.is_physical_key_pressed(KEY_Q)
 	var pickup_btn := Input.is_physical_key_pressed(KEY_J)
 	if device >= 0:
 		inp["left_x"] = clampf(inp["left_x"] + _val("sx_x"), -1, 1)
@@ -232,10 +240,13 @@ func leggi(pickup_on := false) -> Dictionary:
 		inp["rt"] = maxf(inp["rt"], _val("r2"))
 		inp["lancia"] = inp["lancia"] or _btn("tira")
 		inp["espelli"] = inp["espelli"] or _btn("espelli")
-		inp["gecko"] = inp["gecko"] or _btn("gecko")
+		gecko_btn = gecko_btn or _btn("gecko")
 		pickup_btn = pickup_btn or _btn("pickup")
 	# pick up a levetta su UN tasto: alla pressione invia "a" (accendi) o "b" (spegni)
 	# alla logica Java, che resta identica
+	# Gecko a levetta: ogni pressione accende/spegne
+	inp["gecko_scatto"] = gecko_btn and not _prev_gecko
+	_prev_gecko = gecko_btn
 	var premuto := pickup_btn and not _prev_pickup
 	_prev_pickup = pickup_btn
 	inp["a"] = premuto and not pickup_on

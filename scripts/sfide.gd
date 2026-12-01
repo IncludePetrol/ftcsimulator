@@ -379,6 +379,7 @@ func _fine_raccolta() -> void:
 	tempo = TEMPO_TELEOP
 	robot.bloccato = true
 	var pos := Classifica.aggiungi("raccolta", Parametri.nome_pilota, punti_raccolta)
+	ClassificaOnline.invia("raccolta", Parametri.nome_pilota, punti_raccolta)
 	messaggio.emit("Tempo scaduto!", "%d POLLEN raccolte" % punti_raccolta + _testo_classifica(pos), "Options / Start / R per riprovare")
 	vibra.emit(400, 0.8)
 
@@ -420,6 +421,7 @@ func _aggiorna_percorso(pos: Vector3) -> void:
 			in_corso = false
 			var tot := tempo + penalita * 2.0
 			var posto := Classifica.aggiungi("percorso", Parametri.nome_pilota, tot)
+			ClassificaOnline.invia("percorso", Parametri.nome_pilota, tot)
 			messaggio.emit("Parcheggiato!", "tempo %s + %d s di penalita' = %s" % [Interfaccia.fmt_tempo(tempo), penalita * 2, Interfaccia.fmt_tempo(tot)]
 					+ _testo_classifica(posto), "Options / Start / R per riprovare")
 			vibra.emit(300, 0.6)
@@ -477,6 +479,7 @@ func fine_partita() -> void:
 	var d: Dictionary = ultimo_punteggio[alleanza]
 	var altra: Dictionary = ultimo_punteggio["blu" if alleanza == "rossa" else "rossa"]
 	var pos := Classifica.aggiungi("partita", Parametri.nome_pilota, d["totale"])
+	ClassificaOnline.invia("partita", Parametri.nome_pilota, d["totale"])
 	var esito := "VITTORIA" if d["totale"] > altra["totale"] else ("PAREGGIO" if d["totale"] == altra["totale"] else "SCONFITTA")
 	messaggio.emit("Fine partita: %s" % esito,
 			"%s %d - %d  ·  %d TIP  ·  %d RP" % [alleanza.to_upper(), d["totale"], altra["totale"], d["tip_n"], d["rp"]]

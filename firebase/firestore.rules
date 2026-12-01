@@ -1,0 +1,41 @@
+rules_version = '2';
+
+// Classifica online del Simulatore FTC BIOBUZZ.
+// Un documento per pilota (account anonimo) e per sfida: sfide/{sfida}/voci/{uid}
+//   { nome: string 1-20, valore: number, data: timestamp del server, versione: string }
+// Tutti possono leggere; si scrive solo il proprio documento, con valori plausibili,
+// e un risultato si puo' solo migliorare (o pareggiare). Nessuno puo' cancellare.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function limiteOk(sfida, v) {
+      return (sfida == 'raccolta' && v >= 0 && v <= 300)
+          || (sfida == 'percorso' && v >= 3 && v <= 3600)
+          || (sfida == 'partita' && v >= 0 && v <= 1000);
+    }
+
+    function valido(sfida, uid) {
+      let d = request.resource.data;
+      return request.auth != null
+          && request.auth.uid == uid
+          && d.keys().hasOnly(['nome', 'valore', 'data', 'versione'])
+          && d.keys().hasAll(['nome', 'valore', 'data'])
+          && d.nome is string && d.nome.size() >= 1 && d.nome.size() <= 20
+          && d.valore is number && limiteOk(sfida, d.valore)
+          && d.data == request.time
+          && (!('versione' in d) || (d.versione is string && d.versione.size() <= 16));
+    }
+
+    function nonPeggiore(sfida) {
+      return (sfida == 'percorso' && request.resource.data.valore <= resource.data.valore)
+          || (sfida != 'percorso' && request.resource.data.valore >= resource.data.valore);
+    }
+
+    match /sfide/{sfida}/voci/{uid} {
+      allow read: if true;
+      allow create: if valido(sfida, uid);
+      allow update: if valido(sfida, uid) && nonPeggiore(sfida);
+      allow delete: if false;
+    }
+  }
+}

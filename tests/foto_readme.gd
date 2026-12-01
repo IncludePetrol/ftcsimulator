@@ -24,6 +24,8 @@ func _initialize() -> void:
 		[_percorso, 1.5], [_foto.bind("vista_alto_percorso"), 0.2],
 		[_partita, 2.0], [_foto.bind("partita"), 0.2],
 		[_menu, 0.6], [_foto.bind("menu"), 0.2],
+		[_titolo, 1.5], [_foto.bind("titolo"), 0.2],
+		[_tutorial, 1.2], [_foto.bind("tutorial"), 0.2],
 	]
 
 
@@ -112,10 +114,27 @@ func _menu() -> void:
 	main.ui.apri_menu("partita")
 
 
+func _titolo() -> void:
+	main.ui.chiudi_menu()
+	main.get_tree().paused = false
+	par.sfida = "partita"
+	main.ricomincia()
+	main.ui.nascondi_messaggio()
+	main._apri_titolo()
+	main.cam._orbit_yaw = 0.9
+
+
+func _tutorial() -> void:
+	main._avvia_tutorial()
+	main.ui.nascondi_messaggio()
+	for k in 6:
+		main.tutorial.avanti()
+
+
 func _foto(nome: String) -> void:
 	var img := root.get_viewport().get_texture().get_image()
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://docs/img"))
-	img.save_png("res://docs/img/%s.png" % nome)
+	img.save_jpg("res://docs/img/%s.jpg" % nome, 0.86)
 	print("foto ", nome)
 
 
@@ -127,6 +146,7 @@ func _process(dt: float) -> bool:
 	if attesa > 0.0:
 		return false
 	if i >= passi.size():
+		main.tutorial.ferma()
 		_pannelli(true)
 		par.mirino = false
 		par.salva()

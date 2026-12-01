@@ -25,3 +25,7 @@ desktop.ini
 # Python
 __pycache__/
 *.pyc
+
+# Firebase (log locali)
+firebase-debug.log*
+firestore-debug.log*

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- FTC Simulator BIOBUZZ: esagono del nido d'ape con il robot visto dall'alto -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffc640"/>
+      <stop offset="1" stop-color="#f29100"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="#14171c"/>
+  <path d="M256 52 L432.7 154 L432.7 358 L256 460 L79.3 358 L79.3 154 Z" fill="url(#g)"/>
+  <path d="M256 88 L401.5 172 L401.5 340 L256 424 L110.5 340 L110.5 172 Z" fill="none" stroke="#14171c" stroke-opacity="0.18" stroke-width="10"/>
+  <!-- ruote (3 per lato) -->
+  <g fill="#14171c">
+    <rect x="150" y="160" width="40" height="58" rx="10"/>
+    <rect x="150" y="228" width="40" height="58" rx="10"/>
+    <rect x="150" y="296" width="40" height="58" rx="10"/>
+    <rect x="322" y="160" width="40" height="58" rx="10"/>
+    <rect x="322" y="228" width="40" height="58" rx="10"/>
+    <rect x="322" y="296" width="40" height="58" rx="10"/>
+  </g>
+  <!-- telaio -->
+  <rect x="196" y="146" width="120" height="222" rx="16" fill="#14171c"/>
+  <rect x="212" y="166" width="88" height="66" rx="8" fill="#ffb020"/>
+  <!-- POLLEN nel robot -->
+  <circle cx="256" cy="290" r="30" fill="#ffe15a" stroke="#ffb020" stroke-width="6"/>
+  <circle cx="246" cy="282" r="5" fill="#d9a400"/>
+  <circle cx="266" cy="284" r="5" fill="#d9a400"/>
+  <circle cx="256" cy="300" r="5" fill="#d9a400"/>
+  <!-- freccia di marcia -->
+  <path d="M256 112 L282 140 L230 140 Z" fill="#14171c"/>
+</svg>

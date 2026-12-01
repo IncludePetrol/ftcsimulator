@@ -33,7 +33,7 @@ const ETICHETTE := {
 	"CURVE_TIME": "Secondi per la curva",
 	"DEADZONE": "Deadzone stick",
 	"CURVE_DEADZONE": "Deadzone curva",
-	"SLOW_STOP_ZONE": "Zona \"fermo\" in SLOW",
+	"SLOW_STOP_ZONE": "Stick SX: zona Y in cui la X ruota sul posto",
 	"TRIGGER_THRESHOLD": "Soglia L2 / R2",
 	"PICKUP_POWER": "Potenza pick up",
 	"VMAX": "VMAX robot (m/s)",

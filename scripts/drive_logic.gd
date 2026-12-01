@@ -147,31 +147,25 @@ func step(inp: Dictionary, dt: float) -> void:
 		last_mode = mode
 
 	# ---------- LETTURA JOYSTICK ----------
-	if mode == Mode.SLOW:
-		# Un solo joystick: SX
-		var y := deadzone(-ly, p["DEADZONE"])
-		if absf(-ly) < p["SLOW_STOP_ZONE"]:
-			# Praticamente fermo: X = rotazione sul posto
-			forward_in = 0.0
-			curve_in = 0.0
-			spin_in = deadzone(lx, p["DEADZONE"])
-			stato = STATO_ROTAZIONE if spin_in != 0.0 else STATO_FERMO
-		else:
-			# In movimento: X = curva
-			forward_in = y
-			curve_in = deadzone(lx, p["CURVE_DEADZONE"])
-			spin_in = 0.0
-			stato = STATO_DRITTO if curve_in == 0.0 else STATO_CURVA
+	# Uguale in tutte le modalita'. Stick SX: Y quasi al centro -> la X ruota sul posto;
+	# altrimenti Y avanti/indietro e X curva. Stick DX: sempre rotazione sul posto.
+	var spin_sx := 0.0
+	if absf(-ly) < p["SLOW_STOP_ZONE"]:
+		forward_in = 0.0
+		curve_in = 0.0
+		spin_sx = deadzone(lx, p["DEADZONE"])
 	else:
 		forward_in = deadzone(-ly, p["DEADZONE"])      # su = positivo
 		curve_in = deadzone(lx, p["CURVE_DEADZONE"])
-		spin_in = deadzone(rx, p["DEADZONE"])
-		if forward_in != 0.0 and spin_in != 0.0:
-			# Avanti/indietro e rotazione insieme: non si puo', fermo
-			forward_in = 0.0
-			spin_in = 0.0
-			stato = STATO_CONFLITTO
-		elif spin_in != 0.0:
+	var spin_dx := deadzone(rx, p["DEADZONE"])
+	if forward_in != 0.0 and spin_dx != 0.0:
+		# Avanti/indietro e rotazione insieme: non si puo', fermo
+		forward_in = 0.0
+		spin_in = 0.0
+		stato = STATO_CONFLITTO
+	else:
+		spin_in = clip(spin_sx + spin_dx, -1.0, 1.0)
+		if spin_in != 0.0:
 			stato = STATO_ROTAZIONE
 		elif forward_in != 0.0:
 			stato = STATO_DRITTO if curve_in == 0.0 else STATO_CURVA

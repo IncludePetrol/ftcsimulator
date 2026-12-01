@@ -1,4 +1,6 @@
-# Simulatore di guida FTC · BIOBUZZ 2026-2027 · Istituto Bonsignori
+# FTC Simulator · BIOBUZZ 2026-2027 · documentazione tecnica
+
+Di Andrea Parolini.
 
 Programma Godot 4.6 per imparare a pilotare lo **StarterBot goBILDA** sul campo **BIOBUZZ**
 prima di usare il robot vero. Logica di guida identica a `GuidaRobot.java`.
@@ -13,9 +15,10 @@ Da riga di comando: `Godot_v4.6.2-stable_win64.exe --path "C:\Users\andre\Deskto
 ## Comandi
 
 La mappa completa (PlayStation, Xbox, Nintendo, tastiera) e il ragionamento dietro sono nel
-[README](README.md#-comandi). In breve: la guida resta quella di `GuidaRobot.java` (stick + L2/R2); il pick up
+[README](README.md#-comandi). In breve: la guida resta quella di `GuidaRobot.java` (stick + L2/R2), uguale nelle tre modalità:
+stick SX avanti/indietro e curva, con Y al centro la X ruota sul posto; stick DX sempre rotazione sul posto; il pick up
 è un interruttore su ✕/A (un solo tasto: alla pressione il simulatore manda "A" o "B" alla logica Java, che
-resta identica); ◯/B tenuto espelle; □/X volano; △/Y vista; **L1 tenuto = Gecko laterali**, **R1 tenuto = tira**.
+resta identica); ◯/B tenuto espelle; □/X volano; △/Y vista; **L1 = Gecko laterali accese/spente**, **R1 tenuto = tira**.
 Croce direzionale e stick premuti: pannelli, linea di mira, postazione, zoom, ricentra.
 
 ### Controller
@@ -47,6 +50,9 @@ Alta 63 fps; Intel UHD integrata Minima 94 · Bassa 59 · Media 15 fps.
 | `scripts/parametri.gd` | Costanti Java + taratura, salvate in `user://parametri.cfg`; record in `user://record.cfg`. |
 
 ### Fisica (riassunto)
+- Pareti di collisione sulla **faccia interna** del perimetro misurata sul CAD (±1,7913 m, non i 72 in nominali):
+  prima palline e robot entravano ~4 cm dentro le pareti visibili. Contatti anticipati di Jolt a 1 cm (con 2 cm
+  le palline lanciate rimbalzavano fuori dalla CELL).
 
 - **Dal CAD dello StarterBot** (`3200-2627-0003.step`): per lato motore → ingranaggi 30T:30T → ruota
   posteriore → catena 10T-10T → ruota centrale (Hogback). Le **omni sono davanti** e **non hanno
@@ -71,8 +77,8 @@ Alta 63 fps; Intel UHD integrata Minima 94 · Bassa 59 · Media 15 fps.
   → il robot ruota di 18° e si allinea al muro; FLOWER preso con un angolo → 16°; parete frontale → 0°.
   Rimbalzo ~0,05 m/s.
 - POLLEN: 2,8 in (71 mm) come da manuale; capacità **4** (scelta del team), si scaricano fermandosi nella
-  propria LOADING ZONE o col lanciatore. Le **Gecko 72 mm** agli angoli (servo goBILDA Speed) girano solo con L1
-  tenuto e convogliano verso la bocca le POLLEN che arrivano di lato (presa larga quanto il robot).
+  propria LOADING ZONE o col lanciatore. Le **Gecko 72 mm** agli angoli (servo goBILDA Speed) girano quando le
+  accendi con L1 e convogliano verso la bocca le POLLEN che arrivano di lato (presa larga quanto il robot).
 - Espulsione e lancio fanno nascere la pallina solo se c'è spazio libero (niente compenetrazioni contro i muri). Capacità 0 = infinita, dal menu Parametri. I **NECTAR non si
   possono raccogliere** (l'intake prende solo POLLEN), si possono solo spingere.
 - **Lanciatore**, meccanica dal CAD: l'intake davanti spinge la POLLEN sul fondo verso il centro; lì passa
@@ -108,11 +114,22 @@ nome del pilota dal menu). Il pannello «Punteggio» mostra il punteggio provvis
 la valutazione finale si fa a elementi fermi, 2,5 s dopo la fine. A ogni TIP la tua alleanza mette in campo
 uno dei 5 NECTAR della ALLIANCE AREA (nella LOADING ZONE); a 60 s dalla fine entrano tutti i rimanenti.
 
+## Classifica online (Firebase, piano gratuito Spark)
+- Progetto Firebase `ftcsimulator-biobuzz` (Firestore a Milano, `europe-west8`), accesso **anonimo**.
+- Dati: `sfide/{raccolta|percorso|partita}/voci/{uid}` = `{nome, valore, data, versione}`: un documento per
+  computer e per sfida. Regole in `firebase/firestore.rules`: lettura libera; scrive solo il proprietario,
+  valori plausibili (raccolta 0-300, percorso 3-3600 s, partita 0-1000), solo miglioramenti, niente cancellazioni.
+- Il client (`scripts/classifica_online.gd`, autoload `ClassificaOnline`) usa le API REST con `HTTPRequest`:
+  `accounts:signUp` la prima volta, poi il refresh token salvato in `user://online.cfg`; i risultati non inviati
+  restano in coda e si ritentano.
+- Pubblicare nuove regole: `npx firebase-tools deploy --only firestore --project ftcsimulator-biobuzz`
+  dalla cartella `firebase/`. Cancellare una voce: `npx firebase-tools firestore:delete sfide/<sfida>/voci/<uid>`.
+
 ## Test
 
 - Logica (stessi numeri del Java):
   `Godot_v4.6.2-stable_win64_console.exe --headless --path . -s res://tests/gut_lite/run_tests.gd`
-  → 14 test verdi. I test sono scritti per GUT: se installate l'addon GUT, cancellate `tests/gut_lite/`.
+  → 15 test verdi. I test sono scritti per GUT: se installate l'addon GUT, cancellate `tests/gut_lite/`.
 - Fisica sulla scena vera: `... --headless --path . -s res://tests/sim_check.gd`
 - Urti, catena, HIVE e lancio: `... --headless --path . -s res://tests/sim_check2.gd`
 - Partita completa (2:10 in tempo reale): `... --headless --path . -s res://tests/partita_check.gd`
@@ -120,6 +137,11 @@ uno dei 5 NECTAR della ALLIANCE AREA (nella LOADING ZONE); a 60 s dalla fine ent
 - Rotazione/slittamento: `... --headless --path . -s res://tests/rotazione_check.gd`
 - Mouse e pannelli trascinabili (con finestra): `Godot_v4.6.2-stable_win64.exe --path . -s res://tests/mouse_check.gd`
 - Prestazioni (con finestra): `... -s res://tests/fps_check.gd` · foto del README: `... -s res://tests/foto_readme.gd`
+- Collisioni delle palline (pavimento, pareti, FLOWER, robot che le schiaccia, tiri veloci):
+  `... --headless --path . -s res://tests/collisioni_check.gd`
+- Classifica online contro il Firebase vero (scrive voci "TEST" da cancellare, vedi intestazione):
+  `... --headless --path . -s res://tests/online_check.gd`
+- Nei test (`res://tests/...`) non partono intro, menu principale e invii alla classifica online.
 - ⚠ I test scrivono in `user://` (classifica, record): cancellare `classifica.cfg` dopo averli lanciati.
 - Screenshot delle viste: `Godot_v4.6.2-stable_win64.exe --path . -s res://tests/screenshots.gd`
 
@@ -131,10 +153,10 @@ uno dei 5 NECTAR della ALLIANCE AREA (nella LOADING ZONE); a 60 s dalla fine ent
 2. **Robot** (`3200-2627-0003.step`): `python step_to_glb.py <step> robot_raw.glb` (serve
    `pip install cadquery-ocp`), poi `blender -b -P build_robot_glb.py -- robot_raw.glb assets/models`.
 
-## Export per i PC della scuola
+## Export
 
 Serve installare i *template di esportazione* di Godot 4.6.2 (Editor → Gestisci template di esportazione).
-Poi Progetto → Esporta → «Windows (PC della scuola)»: esce un unico `SimulatoreFTC.exe`.
+Poi Progetto → Esporta → «Windows»: esce un unico `FTCSimulator_Windows.exe` (e «macOS» → `FTCSimulator_macOS.zip`).
 
 ## ⚠ DA VERIFICARE con il team
 

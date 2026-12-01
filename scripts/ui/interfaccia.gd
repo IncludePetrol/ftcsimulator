@@ -10,6 +10,7 @@ signal richiesta_alleanza(alleanza: String, posizione: String)
 signal menu_chiuso
 signal qualita_cambiata(q: int)
 signal esci
+signal menu_principale
 
 const ARANCIO := Color("#f57e25")
 const SFIDE := {
@@ -55,6 +56,7 @@ var input_reader: InputReader
 var _dh_aiuto: Label
 var _lbl_controller: Label
 var _lbl_classifica: Label
+var _lbl_online: Label
 var _remap_pannello: PanelContainer
 var _remap_testo: Label
 var _remap_coda: Array = []
@@ -114,7 +116,7 @@ func _costruisci() -> void:
 	root.add_child(top)
 	var hb := HBoxContainer.new()
 	top.add_child(hb)
-	var tit := _label("Simulatore guida FTC  ·  BIOBUZZ  ·  Bonsignori", 20)
+	var tit := _label("FTC Simulator  ·  BIOBUZZ", 20)
 	hb.add_child(tit)
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -289,6 +291,7 @@ func _costruisci_menu(root: Control) -> void:
 	testa.add_child(sp0)
 	testa.add_child(_bottone("  Riprendi  ", func(): chiudi_menu()))
 	testa.add_child(_bottone("Ricomincia la sfida", func(): richiesta_sfida.emit(Parametri.sfida); chiudi_menu()))
+	testa.add_child(_bottone("Menu principale", func(): menu_principale.emit()))
 	testa.add_child(_bottone("Esci", func(): esci.emit()))
 	var sc := ScrollContainer.new()
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -323,12 +326,20 @@ func _costruisci_menu(root: Control) -> void:
 	nome.text_changed.connect(func(t): Parametri.nome_pilota = t; Parametri.salva())
 	hn.add_child(nome)
 
-	v.add_child(_label("Classifica", 20))
+	v.add_child(_label("Classifica online (piloti di tutti i computer)", 20))
+	_lbl_online = _label("", 13, mono, Color(0.85, 0.87, 0.9))
+	v.add_child(_lbl_online)
+	var hon := HBoxContainer.new()
+	v.add_child(hon)
+	hon.add_child(_bottone("Aggiorna classifica online", func(): ClassificaOnline.scarica_tutte()))
+	ClassificaOnline.aggiornata.connect(func(_s): aggiorna_record())
+
+	v.add_child(_label("Classifica di questo computer", 20))
 	_lbl_classifica = _label("", 13, mono, Color(0.85, 0.87, 0.9))
 	v.add_child(_lbl_classifica)
 	var hcl := HBoxContainer.new()
 	v.add_child(hcl)
-	hcl.add_child(_bottone("Azzera classifica", func(): Classifica.azzera(); aggiorna_record()))
+	hcl.add_child(_bottone("Azzera classifica locale", func(): Classifica.azzera(); aggiorna_record()))
 
 	v.add_child(_label("Postazione del pilota", 20))
 	var ga := GridContainer.new()
@@ -512,6 +523,12 @@ func aggiorna_record() -> void:
 		t.append(Classifica.testo(id, 5))
 	if _lbl_classifica:
 		_lbl_classifica.text = "\n".join(t)
+	if _lbl_online:
+		var o := PackedStringArray()
+		for id in Classifica.SFIDE:
+			o.append(Classifica.SFIDE[id]["nome"] + ":")
+			o.append(ClassificaOnline.testo(id))
+		_lbl_online.text = "\n".join(o)
 	var r1 = Classifica.migliore("raccolta")
 	var r2 = Classifica.migliore("percorso")
 	var r3 = Classifica.migliore("partita")
@@ -535,8 +552,8 @@ func aggiorna_controller() -> void:
 
 func testo_comandi() -> String:
 	var e := func(a: String) -> String: return input_reader.etichetta(a) if input_reader else a
-	return ("GUIDA: stick SX avanti/indietro e curva (W/S, A/D) · stick DX rotazione sul posto (frecce) · %s tenuto SLOW (Shift) · %s tenuto FAST (Spazio)\n" % [e.call("l2"), e.call("r2")]
-		+ "RACCOLTA: %s pick up acceso/spento (J) · %s tenuto espelli (K) · %s tenuto ruote Gecko laterali (Q)\n" % [e.call("pickup"), e.call("espelli"), e.call("gecko")]
+	return ("GUIDA (uguale in SLOW, NORMALE e FAST): stick SX avanti/indietro e curva, a stick fermo in Y ruota sul posto (W/S, A/D) · stick DX rotazione sul posto (frecce) · %s tenuto SLOW (Shift) · %s tenuto FAST (Spazio)\n" % [e.call("l2"), e.call("r2")]
+		+ "RACCOLTA: %s pick up acceso/spento (J) · %s tenuto espelli (K) · %s ruote Gecko laterali accese/spente (Q)\n" % [e.call("pickup"), e.call("espelli"), e.call("gecko")]
 		+ "LANCIO: %s volano acceso/spento (F) · %s tenuto tira (E)\n" % [e.call("volano"), e.call("tira")]
 		+ "SIMULATORE: %s cambia vista (V) · %s ricomincia (R) · %s menu (Esc) · croce su pannelli (H) · croce giu linea di mira (T)\n" % [e.call("vista"), e.call("start"), e.call("menu")]
 		+ "croce sx/dx postazione del pilota (1 2 3) · %s zoom (Z) · %s ricentra (C) · F11 o Alt+Invio (Mac: Ctrl+Cmd+F) schermo intero" % [e.call("zoom"), e.call("ricentra")])
@@ -628,7 +645,10 @@ func _process(dt: float) -> void:
 # ------------------------------------------------------------------ pannelli trascinabili
 
 func _imposta_trascinamento() -> void:
-	# aspetta che i pannelli abbiano il testo e la loro altezza definitiva
+	# aspetta che i pannelli siano visibili (all'avvio c'e' il menu di apertura) e abbiano
+	# il testo e la loro altezza definitiva
+	while not visible:
+		await get_tree().process_frame
 	for _k in 3:
 		await get_tree().process_frame
 	# posizioni di partenza: Driver Hub e controller in colonna a destra

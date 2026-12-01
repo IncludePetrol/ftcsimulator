@@ -85,7 +85,7 @@ var wheel_compression := []
 var roller_speed := 0.0               # rad/s rulli intake
 var roller_reverse := false           # L1 tenuto: i rulli girano al contrario (espelle)
 var volano_on := false                # lanciatore acceso (quadrato / X)
-var gecko_on := false                 # Gecko 72 mm laterali (L1 tenuto)
+var gecko_on := false                 # Gecko 72 mm laterali (L1 accende/spegne)
 var volano := 0.0                     # velocita' del volano 0..1
 var roller_angle := 0.0
 var pollen_dentro := 0
@@ -171,6 +171,7 @@ func reset_stato() -> void:
 	roller_reverse = false
 	volano_on = false
 	volano = 0.0
+	gecko_on = false
 	bloccato = false
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO

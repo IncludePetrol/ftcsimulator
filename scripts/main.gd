@@ -11,6 +11,12 @@ var robot_cad: RobotCad
 var cam: Telecamere
 var ui: Interfaccia
 var audio: AudioRobot
+var audio_campo: AudioCampo
+var titolo: SchermataIniziale
+var tutorial: Tutorial
+var lanci := 0             # POLLEN lanciate (serve al tutorial)
+var _opzioni_da_titolo := false
+var _yaw_titolo := 0.0
 var sfide: Sfide
 var env: WorldEnvironment
 var sole: DirectionalLight3D
@@ -66,11 +72,15 @@ func _ready() -> void:
 	add_child(ui)
 	ui.richiesta_sfida.connect(func(id): Parametri.sfida = id; Parametri.salva(); ricomincia())
 	ui.richiesta_alleanza.connect(func(a, p): Parametri.alleanza = a; Parametri.posizione = p; Parametri.salva(); ricomincia())
-	ui.menu_chiuso.connect(func(): get_tree().paused = false)
+	ui.menu_chiuso.connect(_on_menu_chiuso)
 	ui.qualita_cambiata.connect(_qualita)
 	ui.esci.connect(func(): get_tree().quit())
 	ui.schermo_cambiato.connect(func(x): Parametri.schermo_intero = x; Parametri.salva(); applica_schermo())
 	ui.input_reader = input_reader
+	ui.menu_principale.connect(torna_al_titolo)
+	ClassificaOnline.risultato.connect(func(sf, pos):
+		if pos > 0:
+			ui.mostra_avviso("Classifica online %s: sei %d°!" % [Classifica.SFIDE[sf]["nome"], pos], 5.0))
 
 	sfide = Sfide.new()
 	sfide.process_mode = Node.PROCESS_MODE_PAUSABLE
@@ -78,6 +88,12 @@ func _ready() -> void:
 	sfide.robot = robot
 	sfide.logica = logica
 	add_child(sfide)
+
+	audio_campo = AudioCampo.new()
+	audio_campo.campo = campo
+	audio_campo.sfide = sfide
+	audio_campo.robot = robot
+	add_child(audio_campo)
 	sfide.messaggio.connect(ui.mostra_messaggio)
 	sfide.testo.connect(func(p, t, c): _testo(p, t, c))
 	sfide.vibra.connect(func(ms, f): input_reader.vibra(ms, f))
@@ -91,7 +107,85 @@ func _ready() -> void:
 		Parametri.qualita = 1 if integrata else 2
 	_qualita(Parametri.qualita)
 	applica_schermo()
+
+	titolo = SchermataIniziale.new()
+	titolo.ui = ui
+	titolo.visible = false
+	add_child(titolo)
+	titolo.gioca.connect(_on_gioca)
+	titolo.tutorial.connect(_avvia_tutorial)
+	titolo.opzioni.connect(func(): _opzioni_da_titolo = true; titolo.chiudi(); ui.visible = true; get_tree().paused = true; ui.apri_menu(Parametri.sfida))
+	titolo.esci.connect(func(): get_tree().quit())
+	tutorial = Tutorial.new()
+	tutorial.main = self
+	tutorial.ui = ui
+	add_child(tutorial)
+	tutorial.finito.connect(torna_al_titolo)
 	ricomincia()
+	if not in_test():
+		# animazione di avvio, poi il menu di apertura
+		var intro := Intro.new()
+		add_child(intro)
+		_apri_titolo()
+		intro.finita.connect(func(): titolo.apri())
+		titolo.visible = false
+
+
+## Test automatici (tests/*.gd): niente intro, menu di apertura ne' classifica online.
+static func in_test() -> bool:
+	for a in OS.get_cmdline_args():
+		if a.contains("res://tests/"):
+			return true
+	return false
+
+
+func _apri_titolo() -> void:
+	tutorial.ferma()
+	ui.visible = false
+	titolo.apri()
+	cam.vista = "libera"
+	cam._inizializzata = true
+	cam._orbit_target = Vector3(0, 0.35, 0)
+	cam._orbit_dist = 5.4
+	cam._orbit_pitch = 0.5
+
+
+func torna_al_titolo() -> void:
+	get_tree().paused = false
+	if ui.menu_aperto:
+		ui.menu.visible = false
+		ui.menu_aperto = false
+	ricomincia()
+	_apri_titolo()
+
+
+func _on_menu_chiuso() -> void:
+	get_tree().paused = false
+	if _opzioni_da_titolo:
+		_opzioni_da_titolo = false
+		_apri_titolo()
+
+
+func _esci_dal_titolo() -> void:
+	titolo.chiudi()
+	ui.visible = true
+	cam.vista = "pilota"
+	cam._inizializzata = false
+	input_reader.ignora_tasti_premuti()
+
+
+func _on_gioca(id: String) -> void:
+	Parametri.sfida = id
+	Parametri.salva()
+	_esci_dal_titolo()
+	ricomincia()
+
+
+func _avvia_tutorial() -> void:
+	Parametri.sfida = "libera"
+	_esci_dal_titolo()
+	ricomincia()
+	tutorial.avvia()
 
 
 func applica_schermo() -> void:
@@ -363,6 +457,8 @@ func _physics_process(dt: float) -> void:
 	if get_tree().paused:
 		return
 	_inp = input_override if not input_override.is_empty() else input_reader.leggi(logica.pickup_on)
+	if titolo and titolo.aperta and input_override.is_empty():
+		_inp = {}   # nel menu di apertura il robot sta fermo
 	# tasti di sistema (anche a menu aperto vengono letti in _process)
 	logica.step(_inp, dt)
 	if logica.rumble_ms > 0:
@@ -374,14 +470,21 @@ func _physics_process(dt: float) -> void:
 	robot.power_left = logica.left_power
 	robot.power_right = logica.right_power
 	robot.pickup_power = logica.pickup_power
-	robot.gecko_on = _inp.get("gecko", false)
+	if _inp.get("gecko_scatto", false):
+		robot.gecko_on = not robot.gecko_on
+		ui.mostra_avviso("Ruote Gecko " + ("accese" if robot.gecko_on else "spente"), 1.2)
+	elif _inp.has("gecko"):
+		robot.gecko_on = _inp["gecko"]   # comando diretto (test)
 	_controlla_catena()
 	robot_cad.intake(campo, sfide)
 	if robot_cad.lanciatore(dt, campo, _inp.get("lancia", false), _inp.get("espelli", false),
 			float(Parametri.get_v("LANCIO_VELOCITA")), float(Parametri.get_v("LANCIO_ANGOLO"))):
 		input_reader.vibra(60, 0.35)
 		audio.lancio()
+		lanci += 1
 	sfide.aggiorna(dt)
+	if tutorial:
+		tutorial.aggiorna(dt)
 	if sfide.id == "partita" and sfide.finita and _fine_t < 0.0:
 		_fine_t = 0.0
 	if _fine_t >= 0.0:
@@ -424,6 +527,10 @@ func _process(dt: float) -> void:
 	var tasti := input_reader.leggi_sistema()
 	if ui.rimappa_attiva():
 		tasti = {}
+	if titolo and titolo.aperta and not ui.menu_aperto:
+		# menu di apertura (o intro): la telecamera gira piano attorno al campo
+		cam._orbit_yaw += dt * 0.07
+		tasti = {"schermo": tasti.get("schermo", false)}
 	for k in sistema_override:
 		tasti[k] = sistema_override[k]
 	sistema_override = {}
@@ -437,7 +544,10 @@ func _process(dt: float) -> void:
 			ui.apri_menu(Parametri.sfida)
 	if not get_tree().paused:
 		if tasti.get("start"):
-			ricomincia()
+			if tutorial.attivo:
+				tutorial.avanti()
+			else:
+				ricomincia()
 		if tasti.get("vista"):
 			ui.mostra_avviso(cam.prossima(), 1.5)
 		if tasti.get("volano"):
@@ -478,6 +588,7 @@ func _process(dt: float) -> void:
 	var pad_inp := _inp.duplicate()
 	pad_inp["volano_on"] = robot.volano_on
 	pad_inp["pickup_on"] = logica.pickup_on
+	pad_inp["gecko"] = robot.gecko_on
 	ui.pad.etichette = input_reader
 	ui.aggiorna(logica, robot, sfide.righe_hud(), pad_inp, input_reader.nome_controller, sfide.tempo_hub())
 	var nota := "finale" if (sfide.id == "partita" and _fine_t >= 1000.0) else "provvisorio"

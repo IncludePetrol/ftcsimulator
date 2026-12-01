@@ -68,10 +68,22 @@ func test_slow_rotazione_con_stick_sinistro() -> void:
 	assert_eq(L.speed, 0.0)
 
 
-func test_slow_ignora_stick_destro() -> void:
-	_run(_inp(0.0, 0.0, 1.0, 1.0), 1.0)
-	assert_eq(L.spin, 0.0)
-	assert_eq(L.stato, DriveLogic.STATO_FERMO)
+func test_stick_destro_ruota_in_ogni_modalita() -> void:
+	# SLOW (L2), NORMALE, FAST (R2): lo stick DX ruota sempre sul posto
+	for m in [[1.0, 0.0, 0.30], [0.0, 0.0, 0.60], [0.0, 1.0, 1.00]]:
+		L.reset()
+		_run(_inp(0.0, 0.0, 1.0, m[0], m[1]), 3.0)
+		assert_eq(L.stato, DriveLogic.STATO_ROTAZIONE)
+		assert_almost_eq(L.spin, m[2], 1e-9)
+
+
+func test_normal_rotazione_con_stick_sinistro() -> void:
+	# Stick SX con Y quasi al centro: la X ruota sul posto anche in NORMALE
+	_run(_inp(1.0, 0.10, 0.0), 2.0)
+	assert_eq(L.mode, DriveLogic.Mode.NORMAL)
+	assert_eq(L.stato, DriveLogic.STATO_ROTAZIONE)
+	assert_almost_eq(L.spin, 0.60, 1e-9)
+	assert_eq(L.speed, 0.0)
 
 
 func test_curva_deadzone_25() -> void:

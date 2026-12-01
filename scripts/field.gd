@@ -9,7 +9,10 @@ extends Node3D
 ##  - telaio HIVE, HIVE e FLOWER: forme ricavate dalle mesh decimate (servono cavita'
 ##    vere: le POLLEN stanno DENTRO i FLOWER e le CELL).
 
-const FIELD_SIZE := 3.6576        # 144 in, misurato tra le facce interne delle pareti
+# Facce interne del perimetro misurate sul CAD AndyMark: +-1,7913 m (le piastrelle arrivano a
+# +-1,7929). Il valore nominale 144 in (3,6576 m) e' all'esterno delle pareti in policarbonato:
+# usarlo faceva entrare palline e robot ~4 cm DENTRO le pareti visibili.
+const FIELD_SIZE := 3.5826
 const HALF := FIELD_SIZE / 2.0
 const WALL_H := 0.3048            # 12 in (verificato col CAD in _ready)
 const POLLEN_D := 0.0711          # 2.8 in (Competition Manual 9.8)

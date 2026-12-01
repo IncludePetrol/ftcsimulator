@@ -18,6 +18,13 @@ var _follow_pos := Vector3.ZERO
 var _inizializzata := false
 var zoom := 1.0
 const ZOOM := [1.0, 1.35, 1.8]
+# Pilota: occhi a 1,70 m, in piedi 1,6 m dietro il perimetro (in fondo all'ALLIANCE AREA,
+# un paio di passi indietro). Campo visivo di una persona che guarda (50° in verticale) e la
+# testa che segue il robot da sola, con un po' di ritardo come farebbe lo sguardo.
+const PILOTA_DIST := 1.6
+const PILOTA_ALTEZZA := 1.70
+const PILOTA_FOV := 50.0
+const PILOTA_SGUARDO := 3.5      # rapidita' con cui la testa insegue il robot (1/s)
 
 
 func zoom_successivo() -> String:
@@ -40,7 +47,7 @@ func prossima() -> String:
 func posto_pilota() -> Vector3:
 	# ALLIANCE AREA: 97 in x 54 in fuori dal perimetro. Il pilota sta a meta' profondita',
 	# a sinistra / centro / destra rispetto a chi guarda il campo.
-	var dist := Campo.HALF + 0.75
+	var dist := Campo.HALF + PILOTA_DIST
 	var dx := lato.cross(Vector3.UP)    # "destra" del pilota che guarda il campo (-lato)
 	var off := 0.0
 	match posizione:
@@ -48,7 +55,7 @@ func posto_pilota() -> Vector3:
 			off = 0.8
 		"destra":
 			off = -0.8
-	return lato * dist + dx * off + Vector3(0, 1.65, 0)
+	return lato * dist + dx * off + Vector3(0, PILOTA_ALTEZZA, 0)
 
 
 func _unhandled_input(ev: InputEvent) -> void:
@@ -71,10 +78,16 @@ func aggiorna(dt: float) -> void:
 		return
 	match vista:
 		"pilota":
-			fov = 58.0 / zoom
+			fov = PILOTA_FOV / zoom
 			var p := posto_pilota()
 			global_position = p
-			look_at(Vector3(0, 0.0, 0) - lato * 0.2, Vector3.UP)
+			# sguardo sul robot, spostato un po' verso il centro del campo per vedere cosa c'e' davanti
+			var mira := robot.global_position.lerp(Vector3(0, 0.3, 0), 0.2) + Vector3(0, 0.12, 0)
+			if not _inizializzata:
+				_follow_pos = mira
+				_inizializzata = true
+			_follow_pos = _follow_pos.lerp(mira, clampf(dt * PILOTA_SGUARDO, 0.0, 1.0))
+			look_at(_follow_pos, Vector3.UP)
 		"dietro":
 			fov = 65.0 / zoom
 			var fwd := -robot.global_transform.basis.z
