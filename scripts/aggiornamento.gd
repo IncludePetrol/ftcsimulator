@@ -5,10 +5,14 @@ extends Node
 ##   GitHub accetta 60 richieste all'ora per indirizzo IP e in un laboratorio i PC escono tutti
 ##   dallo stesso indirizzo. Se GitHub non risponde (o rifiuta) non succede niente.
 ## - Se la release e' piu' nuova, il menu principale chiede se aggiornare (FinestraAggiornamento).
-## - Windows, gioco esportato, cartella scrivibile: scarica il nuovo .exe accanto a quello in
-##   uso (".new"), controlla dimensione e SHA-256 dati da GitHub, rinomina l'exe in uso in
-##   ".old" (Windows lo permette anche mentre gira), mette il nuovo al suo posto, lo avvia e
-##   chiude questo. Al primo avvio la nuova versione cancella il ".old".
+## - Windows, gioco esportato, cartella scrivibile. Ogni file scaricato si controlla con dimensione
+##   e SHA-256 dati da GitHub; l'exe in uso si rinomina in ".old" (Windows lo permette anche
+##   mentre gira) e al primo avvio la nuova versione lo cancella.
+##   - Gioco installato col setup (accanto all'exe c'e' unins000.exe): scarica FTCSimulator_Setup.exe,
+##     lo avvia in silenzio e si chiude; il setup scrive il nuovo exe, aggiorna la voce in "App
+##     installate" e riapre il gioco (installer/ftcsimulator.iss).
+##   - Exe portatile: scarica il nuovo exe accanto a quello in uso (".new"), lo mette al suo
+##     posto, lo avvia e chiude questo.
 ## - Negli altri casi (macOS, gioco avviato dall'editor, cartella protetta) apre la pagina della
 ##   release nel browser.
 ## La versione del gioco e' una sola: application/config/version in project.godot.
@@ -23,6 +27,7 @@ const REPO := "IncludePetrol/ftcsimulator"
 const API := "https://api.github.com/repos/%s/releases/latest" % REPO
 const PAGINA_VERSIONI := "https://github.com/%s/releases" % REPO
 const FILE_WINDOWS := "FTCSimulator_Windows.exe"
+const FILE_SETUP := "FTCSimulator_Setup.exe"
 const FILE := "user://aggiornamento.cfg"
 const SECONDI_TRA_CONTROLLI := 3600.0
 const TIMEOUT := 10.0
@@ -35,7 +40,8 @@ var errore := ""
 ## Ultimo controllo: "" = mai, "ultima" = hai gia' l'ultima versione, "nuova" = c'e' una
 ## release piu' nuova, "errore" = GitHub non ha risposto (il perche' e' in "errore")
 var esito := ""
-## release piu' nuova di questa: {tag, versione, note, pagina, url, dimensione, sha256}
+## release piu' nuova di questa: {tag, versione, note, pagina, file, url, dimensione, sha256, setup}
+## (url, dimensione e sha256 sono del file da scaricare: il setup se il gioco e' installato)
 var release := {}
 var controllo_automatico := true
 var versione_saltata := ""
@@ -130,8 +136,8 @@ func controlla(manuale := false) -> void:
 		return
 	var ora := Time.get_unix_time_from_system()
 	var dati: Dictionary = _cfg.get_value("cache", "release", {})
-	if _cfg.get_value("cache", "api", "") != _url_api():
-		dati = {}
+	if _cfg.get_value("cache", "api", "") != _url_api() or not dati.has("file"):
+		dati = {}   # altra fonte, o cache della 1.2.5 (senza l'elenco dei file)
 	if not manuale and not dati.is_empty() and ora - float(_cfg.get_value("cache", "quando", 0.0)) < SECONDI_TRA_CONTROLLI:
 		_usa(dati, false)
 		return
@@ -169,17 +175,15 @@ func controlla(manuale := false) -> void:
 ## Tiene solo quello che serve della risposta di GitHub (finisce in aggiornamento.cfg).
 func _riduci(p: Dictionary) -> Dictionary:
 	var r := {"tag": str(p.get("tag_name", "")), "note": str(p.get("body", "")),
-			"pagina": str(p.get("html_url", PAGINA_VERSIONI)), "url": "", "dimensione": 0, "sha256": ""}
+			"pagina": str(p.get("html_url", PAGINA_VERSIONI)), "file": {}}
 	if p.get("draft", false) or p.get("prerelease", false):
 		r["tag"] = ""
 	var assets = p.get("assets", [])
 	for a in (assets if assets is Array else []):
-		if a is Dictionary and a.get("name", "") == FILE_WINDOWS:
-			r["url"] = str(a.get("browser_download_url", ""))
-			r["dimensione"] = int(a.get("size", 0))
+		if a is Dictionary and a.get("name", "") in [FILE_WINDOWS, FILE_SETUP]:
 			var d := str(a.get("digest", ""))
-			if d.begins_with("sha256:"):
-				r["sha256"] = d.substr(7).to_lower()
+			r["file"][a["name"]] = {"url": str(a.get("browser_download_url", "")), "dimensione": int(a.get("size", 0)),
+					"sha256": d.substr(7).to_lower() if d.begins_with("sha256:") else ""}
 	return r
 
 
@@ -193,6 +197,14 @@ func _usa(dati: Dictionary, manuale: bool) -> void:
 	release = dati.duplicate()
 	release["versione"] = tag.trim_prefix("v").trim_prefix("V")
 	release["note"] = estrai_note(str(dati.get("note", "")))
+	# gioco installato: si aggiorna col setup (aggiorna anche "App installate"); senza setup
+	# nella release si sostituisce l'exe come per la versione portatile
+	var file: Dictionary = dati.get("file", {})
+	release["setup"] = installato() and file.has(FILE_SETUP)
+	var scelto: Dictionary = file.get(FILE_SETUP if release["setup"] else FILE_WINDOWS, {})
+	release["url"] = str(scelto.get("url", ""))
+	release["dimensione"] = int(scelto.get("dimensione", 0))
+	release["sha256"] = str(scelto.get("sha256", ""))
 	esito = "nuova"
 	_imposta(Stato.DISPONIBILE)
 	disponibile.emit(manuale)
@@ -242,6 +254,9 @@ func motivo_manuale() -> String:
 	if str(release.get("url", "")) == "":
 		return "Questa versione non ha il file per Windows: scaricalo dalla pagina della release."
 	if not _cartella_scrivibile():
+		if installato():
+			return "Il simulatore e' installato per tutti gli utenti: per aggiornarlo serve un amministratore, " \
+					+ "che scarica e avvia FTCSimulator_Setup.exe dalla pagina della release."
 		return "La cartella del gioco e' protetta: scarica il nuovo file dalla pagina della release."
 	return ""
 
@@ -262,7 +277,7 @@ func aggiorna() -> void:
 	if not _url_attendibile(release["url"]):
 		_errore("L'indirizzo del file non e' quello delle release del gioco: non lo scarico.")
 		return
-	var nuovo := _exe() + ".new"
+	var nuovo := _scaricato_in()
 	DirAccess.remove_absolute(nuovo)
 	fatti = 0
 	totale = int(release.get("dimensione", 0))
@@ -290,7 +305,7 @@ func chiudi_errore() -> void:
 func annulla() -> void:
 	if stato == Stato.SCARICAMENTO:
 		_ferma_download()
-		DirAccess.remove_absolute(_exe() + ".new")
+		DirAccess.remove_absolute(_scaricato_in())
 		_imposta(Stato.DISPONIBILE)
 	elif stato == Stato.VERIFICA:
 		_imposta(Stato.DISPONIBILE)   # la verifica se ne accorge e cancella il file
@@ -308,7 +323,7 @@ func _process(_delta: float) -> void:
 		avanzamento.emit(fatti, totale)
 	elif _ora() - _fermo_da > FERMO_MAX:
 		_ferma_download()
-		DirAccess.remove_absolute(_exe() + ".new")
+		DirAccess.remove_absolute(_scaricato_in())
 		_errore("Download fermo da %d secondi: la connessione si e' interrotta." % int(FERMO_MAX))
 
 
@@ -337,7 +352,10 @@ func _scaricato(risultato: int, codice: int, _intest: PackedStringArray, _corpo:
 		DirAccess.remove_absolute(nuovo)
 		_errore(esito_verifica)
 		return
-	await _installa(nuovo)
+	if release.get("setup", false):
+		await _installa_setup(nuovo)
+	else:
+		await _installa(nuovo)
 
 
 ## "" se il file e' quello della release, altrimenti il problema.
@@ -405,6 +423,32 @@ func _installa(nuovo: String) -> void:
 	get_tree().quit()
 
 
+## Gioco installato: l'exe in uso va da parte (".old"), il setup parte in silenzio e scrive il
+## nuovo exe nella stessa cartella, aggiorna "App installate" e riapre il gioco (/AVVIA=1).
+## Se il setup non va a buon fine rimette l'exe di prima (/CARTELLA=..., installer/ftcsimulator.iss).
+func _installa_setup(setup: String) -> void:
+	_imposta(Stato.INSTALLAZIONE)
+	var exe := _exe()
+	var vecchio := exe + ".old"
+	if FileAccess.file_exists(vecchio) and DirAccess.remove_absolute(vecchio) != OK:
+		vecchio = "%s.%d.old" % [exe, int(Time.get_unix_time_from_system())]
+	if await _rinomina(exe, vecchio) != OK:
+		DirAccess.remove_absolute(setup)
+		_errore("Non riesco a sostituire il gioco (l'antivirus lo blocca?). Scarica il setup dalla pagina della release.")
+		return
+	_cfg.set_value("installazione", "da", versione_locale())
+	_cfg.save(FILE)
+	var arg := PackedStringArray(["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/AVVIA=1",
+			"/CARTELLA=" + exe.get_base_dir().replace("/", "\\")])
+	if OS.create_process(setup, arg) <= 0:
+		DirAccess.rename_absolute(vecchio, exe)
+		_cfg.erase_section("installazione")
+		_cfg.save(FILE)
+		_errore("Non riesco ad avviare l'installazione: resta la versione di prima.")
+		return
+	get_tree().quit()
+
+
 ## Rinomina riprovando per qualche secondo (l'antivirus tiene aperti i file appena scritti).
 func _rinomina(da: String, a: String) -> Error:
 	var err := ERR_CANT_OPEN
@@ -423,7 +467,7 @@ func _pulisci() -> void:
 		return
 	var exe := _exe()
 	var cartella := exe.get_base_dir()
-	var da_togliere: Array[String] = []
+	var da_togliere: Array[String] = [_cartella_setup().path_join(FILE_SETUP)]
 	for f in DirAccess.get_files_at(cartella):
 		var p := cartella.path_join(f)
 		if p == exe + ".new" or (p.begins_with(exe + ".") and p.ends_with(".old")):
@@ -449,6 +493,23 @@ func _errore(msg: String) -> void:
 
 func _exe() -> String:
 	return OS.get_executable_path()
+
+
+## Installato col setup (Inno Setup mette il disinstallatore accanto all'exe).
+func installato() -> bool:
+	return OS.get_name() == "Windows" and not OS.has_feature("editor") \
+			and FileAccess.file_exists(_exe().get_base_dir().path_join("unins000.exe"))
+
+
+## Dove finisce il download: il setup nei dati dell'utente, l'exe portatile accanto a quello in uso.
+func _scaricato_in() -> String:
+	if release.get("setup", false):
+		return _cartella_setup().path_join(FILE_SETUP)
+	return _exe() + ".new"
+
+
+func _cartella_setup() -> String:
+	return OS.get_user_data_dir()
 
 
 func _ora() -> float:

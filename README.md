@@ -14,12 +14,13 @@ Creato da **Andrea Parolini**.
 
 | Sistema | File | Primo avvio |
 |---|---|---|
-| Windows | `FTCSimulator_Windows.exe` | Doppio clic. Se compare "PC protetto": *Ulteriori informazioni*, poi *Esegui comunque*. |
+| Windows (consigliato) | `FTCSimulator_Setup.exe` | Installa il simulatore come un programma normale. Con *Installa solo per l'utente attuale* (suggerito) non serve la password di amministratore e si aggiorna da solo; *per tutti gli utenti* lo mette in Programmi, ma poi gli aggiornamenti li installa un amministratore. Lo trovi nel menu Start, sul desktop e in *Impostazioni*, *App*, *App installate*, da dove si disinstalla. Se compare "PC protetto": *Ulteriori informazioni*, poi *Esegui comunque*. |
+| Windows (portatile) | `FTCSimulator_Windows.exe` | Senza installazione: doppio clic e parte. Stesso avviso "PC protetto". |
 | macOS (Intel e Apple Silicon) | `FTCSimulator_macOS.zip` | Scompattare, poi tasto destro sull'app, *Apri*, *Apri*. In alternativa: *Impostazioni di Sistema*, *Privacy e sicurezza*, *Apri comunque*. |
 
 Su computer con grafica integrata il simulatore parte in grafica Bassa. Se va a scatti: *Opzioni*, *Grafica e pannelli*, *Minima*.
 
-**Aggiornamenti** (dalla 1.2.5): all'avvio il simulatore controlla se su GitHub c'è una versione nuova e la propone nel principale con le novità. Su Windows basta *Aggiorna ora*: scarica, controlla il file e si riapre da solo; impostazioni, e classifica restano. Su Mac si apre la pagina da cui scaricarla. Si può spegnere da *Opzioni*, *Aggiornamenti*.
+**Aggiornamenti** (dalla 1.2.5): all'avvio il simulatore controlla se su GitHub c'è una versione nuova e la propone nel menu principale con le novità. Su Windows basta *Aggiorna ora*: scarica, controlla il file e si riapre da solo (se è installato, si aggiorna anche la versione in *App installate*); impostazioni, comandi e classifica restano. Su Mac si apre la pagina da cui scaricarla. Si può spegnere da *Opzioni*, *Aggiornamenti*.
 
 ## Primo avvio
 

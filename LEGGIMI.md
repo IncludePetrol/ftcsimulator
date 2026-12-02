@@ -140,13 +140,16 @@ uno dei 5 NECTAR della ALLIANCE AREA (nella LOADING ZONE); a 60 s dalla fine ent
   una volta all'ora per computer (GitHub accetta 60 richieste all'ora per indirizzo IP, e in un laboratorio i PC
   escono dallo stesso indirizzo). Se la release e' piu' nuova, il menu principale la propone con le novita'
   (`scripts/ui/finestra_aggiornamento.gd`): *Aggiorna ora*, *Piu' tardi*, *Salta questa versione*.
-- **Windows**: scarica il nuovo exe accanto a quello in uso (`.new`), controlla dimensione e SHA-256 dati da GitHub,
+- **Windows, gioco installato col setup** (accanto all'exe c'è `unins000.exe`): scarica `FTCSimulator_Setup.exe`, lo controlla,
+  rinomina l'exe in uso in `.old` e avvia il setup con `/VERYSILENT /AVVIA=1`: il setup scrive il nuovo exe, aggiorna la voce
+  in *App installate* e riapre il gioco; se fallisce rimette l'exe di prima.
+- **Windows, exe portatile**: scarica il nuovo exe accanto a quello in uso (`.new`), controlla dimensione e SHA-256 dati da GitHub,
   rinomina l'exe in uso in `.old` (Windows lo permette mentre gira), mette il nuovo al suo posto, lo avvia e si
   chiude; la nuova versione cancella il `.old`. Cartella protetta, Mac o gioco avviato dall'editor: si apre la
   pagina della release. Menu → *Aggiornamenti*: controllo all'avvio si'/no e *Controlla ora*.
 - **Per ogni release**: la versione si cambia solo in `project.godot` (`application/config/version`; l'exe e l'app
-  per Mac la prendono da li'), il tag e' `v` + versione, i file si chiamano sempre `FTCSimulator_Windows.exe` e
-  `FTCSimulator_macOS.zip`. Le note sotto `## Novita' della ...` sono quelle che si vedono nella finestra.
+  per Mac la prendono da li'), il tag e' `v` + versione, i file si chiamano sempre `FTCSimulator_Setup.exe`,
+  `FTCSimulator_Windows.exe` e `FTCSimulator_macOS.zip`. Le note sotto `## Novita' della ...` sono quelle che si vedono nella finestra.
 - Prova senza pubblicare: due export (versione vecchia e nuova), un `release.json` come quello di GitHub servito
   in locale (`python -m http.server 8765`), poi `FTCSimulator_Windows.exe -- --aggiornamento-da=http://127.0.0.1:8765/release.json`.
 
@@ -201,6 +204,15 @@ uno dei 5 NECTAR della ALLIANCE AREA (nella LOADING ZONE); a 60 s dalla fine ent
 
 Serve installare i *template di esportazione* di Godot 4.6.2 (Editor → Gestisci template di esportazione).
 Poi Progetto → Esporta → «Windows»: esce un unico `FTCSimulator_Windows.exe` (e «macOS» → `FTCSimulator_macOS.zip`).
+
+**Installer per Windows** (`installer/`, Inno Setup 6: `winget install JRSoftware.InnoSetup`): esportato l'exe in
+`..\build\v<versione>\`, `powershell -File installer\crea_setup.ps1` crea `FTCSimulator_Setup.exe` nella stessa cartella
+(versione presa da `project.godot`). All'inizio chiede *solo per l'utente attuale* (predefinito:
+`%LOCALAPPDATA%\Programs\FTC Simulator BIOBUZZ`, senza password di amministratore, si aggiorna da solo) o *per tutti
+gli utenti* (Program Files, serve un amministratore; il gioco non puo' scriverci, quindi per aggiornarlo apre la pagina
+della release). Menu Start, icona sul desktop, voce in *App installate* con disinstallazione; gli aggiornamenti tengono
+la scelta fatta la prima volta. L'`AppId` in `ftcsimulator.iss` non va mai cambiato, altrimenti Windows lo vede come
+un programma diverso.
 
 ## ⚠ DA VERIFICARE con il team
 

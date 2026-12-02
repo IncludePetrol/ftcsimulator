@@ -85,16 +85,21 @@ func _continua() -> void:
 	_verifica(note.ends_with("valori predefiniti."), "note: finisce prima di 'Istruzioni complete'")
 
 	# --- risposta di GitHub: si tiene solo il file per Windows
-	var r: Dictionary = A._riduci({"tag_name": "v1.2.5", "body": CORPO, "html_url": "https://github.com/IncludePetrol/ftcsimulator/releases/tag/v1.2.5",
+	var r: Dictionary = A._riduci({"tag_name": "v99.0.0", "body": CORPO, "html_url": "https://github.com/IncludePetrol/ftcsimulator/releases/tag/v99.0.0",
 			"assets": [{"name": "FTCSimulator_macOS.zip", "browser_download_url": "x", "size": 1},
 				{"name": "FTCSimulator_Windows.exe", "size": 141410064, "digest": "sha256:ABC123",
-				"browser_download_url": "https://github.com/IncludePetrol/ftcsimulator/releases/download/v1.2.5/FTCSimulator_Windows.exe"}]})
-	_verifica(r["url"].ends_with("/v1.2.5/FTCSimulator_Windows.exe") and r["dimensione"] == 141410064 and r["sha256"] == "abc123", "release: url, dimensione e sha256 del file Windows")
-	_verifica(A._url_attendibile(r["url"]) and not A._url_attendibile("https://example.com/FTCSimulator_Windows.exe"), "si scarica solo dalle release del repository")
+				"browser_download_url": "https://github.com/IncludePetrol/ftcsimulator/releases/download/v99.0.0/FTCSimulator_Windows.exe"},
+				{"name": "FTCSimulator_Setup.exe", "size": 62437199, "digest": "sha256:DEF456",
+				"browser_download_url": "https://github.com/IncludePetrol/ftcsimulator/releases/download/v99.0.0/FTCSimulator_Setup.exe"}]})
+	_verifica(r["file"].size() == 2 and r["file"]["FTCSimulator_Setup.exe"]["sha256"] == "def456", "release: tiene exe portatile e setup, non lo zip del Mac")
+	A._usa(r, false)
+	_verifica(not A.installato() and not A.release["setup"], "dall'editor non risulta installato: niente setup")
+	_verifica(A.release["url"].ends_with("/v99.0.0/FTCSimulator_Windows.exe") and A.release["dimensione"] == 141410064 and A.release["sha256"] == "abc123", "release: url, dimensione e sha256 del file Windows")
+	_verifica(A._url_attendibile(r["file"]["FTCSimulator_Setup.exe"]["url"]) and not A._url_attendibile("https://example.com/FTCSimulator_Windows.exe"), "si scarica solo dalle release del repository")
 	_verifica(A._riduci({"tag_name": "v9.9", "prerelease": true})["tag"] == "", "le pre-release si ignorano")
 
 	A._usa(r, false)
-	_verifica(A.stato == S.DISPONIBILE and A.release["versione"] == "1.2.5", "release piu' nuova: disponibile")
+	_verifica(A.stato == S.DISPONIBILE and A.release["versione"] == "99.0.0", "release piu' nuova: disponibile")
 	A._usa(A._riduci({"tag_name": "v" + A.versione_locale()}), false)
 	_verifica(A.stato == S.NIENTE and A.release.is_empty() and A.esito == "ultima", "stessa versione: niente da fare")
 	_verifica(A.motivo_manuale() != "", "dall'editor non si installa da solo (%s)" % A.motivo_manuale())
@@ -129,15 +134,15 @@ func _continua() -> void:
 	await _attendi(0.2)
 	var salta: Button = fin._pulsanti.get_children().filter(func(b): return b.text == "Salta questa versione")[0]
 	salta.pressed.emit()
-	_verifica(not fin.visible and A.versione_saltata == "1.2.5", "Salta questa versione: chiusa e ricordata")
+	_verifica(not fin.visible and A.versione_saltata == "99.0.0", "Salta questa versione: chiusa e ricordata")
 	var cfg := ConfigFile.new()
 	cfg.load(FILE)
-	_verifica(cfg.get_value("opzioni", "versione_saltata", "") == "1.2.5", "versione saltata salvata")
+	_verifica(cfg.get_value("opzioni", "versione_saltata", "") == "99.0.0", "versione saltata salvata")
 	A._proposta = false
 	_verifica(not A.da_proporre(), "la versione saltata non si propone piu'")
-	A._usa(A._riduci({"tag_name": "v1.2.6"}), false)
+	A._usa(A._riduci({"tag_name": "v99.0.1"}), false)
 	await _attendi(0.2)
-	_verifica(fin.visible and fin._versioni.text.begins_with("Versione 1.2.6"), "la versione dopo invece si' propone subito")
+	_verifica(fin.visible and fin._versioni.text.begins_with("Versione 99.0.1"), "la versione dopo invece si' propone subito")
 	fin.chiudi()
 
 	# --- menu di pausa
@@ -145,7 +150,7 @@ func _continua() -> void:
 	main.ui.apri_menu("libera")   # menu di pausa: ci sono tutte le voci
 	main.ui._scegli("aggiornamenti")
 	await _attendi(0.2)
-	_verifica(main.ui._lbl_aggiornamento.text.contains("1.2.6"), "menu: 'E' disponibile la versione 1.2.6'")
+	_verifica(main.ui._lbl_aggiornamento.text.contains("99.0.1"), "menu: 'E' disponibile la versione 99.0.1'")
 	var vs: Vector2 = root.get_visible_rect().size
 	var ultima: Control = main.ui._voci_menu["esci"]
 	_verifica(ultima.get_global_rect().end.y <= vs.y, "menu di pausa: tutte le voci stanno nello schermo (%d <= %d)" % [ultima.get_global_rect().end.y, vs.y])
