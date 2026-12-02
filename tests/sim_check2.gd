@@ -280,7 +280,7 @@ func _test_mouse(dt: float) -> bool:
 		# clic vero sul pulsante "Riprendi"
 		var b: Button = null
 		for c in main.ui.menu.find_children("*", "Button", true, false):
-			if (c as Button).text.strip_edges() == "Riprendi":
+			if (c as Button).text.strip_edges().to_lower() == "riprendi":
 				b = c
 		var centro: Vector2 = b.get_global_rect().get_center()
 		for premuto in [true, false]:

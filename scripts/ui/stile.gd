@@ -26,6 +26,49 @@ static func box(col: Color, bordo_sx := 0, col_bordo := ARANCIO, margine := 14) 
 	return s
 
 
+## Pulsante grande dei menu (menu principale e menu di pausa): filo arancio a sinistra,
+## arancio pieno quando e' selezionato.
+static func bottone_grande(txt: String, cb: Callable, larghezza := 380.0, altezza := 48.0, font := 22) -> Button:
+	var b := Button.new()
+	b.text = txt.to_upper()
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.custom_minimum_size = Vector2(larghezza, altezza)
+	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	b.add_theme_font_override("font", testo)
+	b.add_theme_font_size_override("font_size", font)
+	var n := box(Color(1, 1, 1, 0.07), 4, Color(ARANCIO, 0.8), 18)
+	var h := box(ARANCIO, 4, ARANCIO, 18)
+	b.add_theme_stylebox_override("normal", n)
+	b.add_theme_stylebox_override("hover", h)
+	b.add_theme_stylebox_override("focus", h)
+	b.add_theme_stylebox_override("pressed", h)
+	b.add_theme_stylebox_override("hover_pressed", h)
+	b.add_theme_color_override("font_hover_color", Color.BLACK)
+	b.add_theme_color_override("font_focus_color", Color.BLACK)
+	b.add_theme_color_override("font_pressed_color", Color.BLACK)
+	b.add_theme_color_override("font_hover_pressed_color", Color.BLACK)
+	b.pressed.connect(cb)
+	return b
+
+
+## Sfumatura scura da sinistra, per leggere i menu sopra il campo.
+static func sfumatura(opacita := 0.94) -> TextureRect:
+	var sf := TextureRect.new()
+	var g := Gradient.new()
+	g.set_color(0, Color(0.03, 0.035, 0.045, opacita))
+	g.set_color(1, Color(0.03, 0.035, 0.045, 0.0))
+	g.set_offset(0, 0.35)
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.width = 256
+	gt.height = 4
+	sf.texture = gt
+	sf.stretch_mode = TextureRect.STRETCH_SCALE
+	sf.set_anchors_preset(Control.PRESET_FULL_RECT)
+	sf.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return sf
+
+
 ## Tema comune a tutti i menu (pulsanti, caselle, campi di testo, barre).
 static func tema() -> Theme:
 	if _tema:
@@ -50,6 +93,12 @@ static func tema() -> Theme:
 		t.set_color("font_focus_color", cls, Color.BLACK)
 		t.set_color("font_pressed_color", cls, Color.BLACK)
 		t.set_color("font_hover_pressed_color", cls, Color.BLACK)
+	# caselle: spuntate restano col testo chiaro (il fondo e' trasparente); selezionate col
+	# controller hanno un fondo arancio leggero, non pieno, cosi' il testo si legge sempre
+	for cls in ["CheckBox", "CheckButton"]:
+		t.set_color("font_pressed_color", cls, TESTO)
+		t.set_color("font_focus_color", cls, TESTO)
+		t.set_stylebox("focus", cls, box(Color(ARANCIO, 0.22), 3, ARANCIO))
 	# un pulsante "acceso" (es. la sfida scelta) resta arancio scuro anche senza il mouse
 	t.set_stylebox("pressed", "Button", box(Color(ARANCIO, 0.35), 3, ARANCIO))
 	t.set_color("font_pressed_color", "Button", Color.WHITE)

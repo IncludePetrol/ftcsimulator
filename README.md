@@ -17,7 +17,7 @@ Creato da **Andrea Parolini**.
 | Windows | `FTCSimulator_Windows.exe` | Doppio clic. Se compare "PC protetto": *Ulteriori informazioni*, poi *Esegui comunque*. |
 | macOS (Intel e Apple Silicon) | `FTCSimulator_macOS.zip` | Scompattare, poi tasto destro sull'app, *Apri*, *Apri*. In alternativa: *Impostazioni di Sistema*, *Privacy e sicurezza*, *Apri comunque*. |
 
-Su computer con grafica integrata il simulatore parte in grafica Bassa. Se va a scatti: *Opzioni*, *Grafica: Minima*.
+Su computer con grafica integrata il simulatore parte in grafica Bassa. Se va a scatti: *Opzioni*, *Grafica e pannelli*, *Minima*.
 
 ## Primo avvio
 
@@ -26,15 +26,19 @@ Su computer con grafica integrata il simulatore parte in grafica Bassa. Se va a 
    l'azione richiesta è fatta.
 3. *Gioca*: scegliere alleanza e sfida.
 
-Durante il gioco Esc (o il tasto menu del controller) apre la pausa, da cui si torna al menu principale.
+Durante il gioco Esc (o il tasto menu del controller) apre il menu di pausa, a tutto schermo e diviso in sezioni:
+sfida e postazione, classifica, audio, grafica e pannelli, comandi, robot e taratura.
 
 ![Tutorial](docs/img/tutorial.jpg)
 
 ## Comandi
 
 Qualsiasi controller: PlayStation, Xbox, Nintendo Switch, 8BitDo, generici, via USB o Bluetooth. I tasti sono
-riconosciuti per posizione e le etichette a schermo seguono il controller collegato. Controller non standard:
-*Opzioni*, *Rimappa i tasti*. Senza controller si usa la tastiera.
+riconosciuti per posizione e le etichette a schermo seguono il controller collegato. Senza controller si usa
+la tastiera. Tutti i comandi si possono cambiare, sia sulla tastiera sia sul controller: *Opzioni* (o la pausa),
+*Comandi*, clic sul tasto e poi il tasto nuovo. Se il tasto era già usato, i due comandi si scambiano.
+Per i controller non standard c'è l'*Assistente controller*, che chiede i comandi uno dopo l'altro.
+La tabella qui sotto riporta i tasti predefiniti.
 
 | Azione | PlayStation | Xbox | Nintendo | Tastiera |
 |---|---|---|---|---|
@@ -108,7 +112,8 @@ Il simulatore riproduce in ordine casuale i brani `.ogg` o `.mp3` presenti in:
   crediti e licenze in `assets/musica/LEGGIMI.txt`;
 - la cartella musica dell'utente, che si apre da *Opzioni*, *Apri cartella musica*.
 
-Il volume si regola a parte (*Opzioni*, *Musica*); a zero la musica è spenta.
+I volumi sono in *Opzioni*, *Audio*: Generale, Musica, Suoni del campo e Robot (motori, pick up, lanciatore).
+Si sentono subito; a zero la musica è spenta.
 
 ## Il robot nel simulatore
 
@@ -121,7 +126,7 @@ Il volume si regola a parte (*Opzioni*, *Musica*); a zero la musica è spenta.
 - Urti, slittamento delle gomme sul foam e rotazioni dopo un contatto fuori asse sono simulati.
 - L'intake prende solo POLLEN (fino a 4); i NECTAR si possono solo spingere.
 - I parametri da tarare con il robot vero (`VMAX`, `MASSA`, `DERIVA_RUOTE`, `LANCIO_VELOCITA`, `LANCIO_ANGOLO`)
-  sono in *Opzioni*, *Parametri*; *Valori del codice* li ripristina.
+  sono in *Opzioni*, *Robot e taratura*; *Rimetti i valori del codice* li ripristina.
 
 ## Per chi sviluppa
 

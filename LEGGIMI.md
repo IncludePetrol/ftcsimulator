@@ -25,8 +25,10 @@ Croce direzionale e stick premuti: pannelli, linea di mira, postazione, zoom, ri
 - Database SDL di Godot: pulsanti per **posizione** (quello in basso è ✕ / A / B-Nintendo). Etichette a schermo
   secondo il controller riconosciuto. Grilletti digitali (ZL/ZR Switch) letti come 0/1.
 - Più controller collegati: comanda quello usato per ultimo; collegamento/scollegamento a caldo.
-- Menu → Controller → **Rimappa i tasti**: assistente che chiede ogni comando; la mappa si salva per modello
-  (GUID) in `user://controller.cfg`. Per aggiornare il database SDL basta mettere `gamecontrollerdb.txt` in
+- Menu → **Comandi**: ogni comando si cambia da solo (clic sul tasto, poi il tasto nuovo; se era già usato i due
+  si scambiano), oppure con l'**Assistente controller** che li chiede tutti. La mappa del controller si salva per
+  modello (GUID) in `user://controller.cfg`, i tasti della tastiera (fisici) in `user://comandi.cfg`.
+  Esc, F1-F5, F11 e 1 2 3 sono fissi. Per aggiornare il database SDL basta mettere `gamecontrollerdb.txt` in
   `user://` o accanto all'eseguibile.
 
 ### Grafica
@@ -47,6 +49,7 @@ Alta 63 fps; Intel UHD integrata Minima 94 · Bassa 59 · Media 15 fps.
 | `scripts/sfide.gd` | Guida libera, Raccolta 2:00, Percorso (porte di coni attorno alla HIVE), Partita (30 s AUTO + 2:00). |
 | `scripts/ui/` | Driver Hub, HUD, controller, menu e parametri (tutto in italiano). |
 | `scripts/audio_robot.gd` | Suoni sintetizzati: motori, rullo, urti, rottura catena. |
+| `Parametri.prepara_audio()` | Bus audio, uno per volume del menu: Master ← Musica, Master ← Effetti ← Palestra (riverbero) ← Motori. Slider 0..1, guadagno al quadrato. |
 | `scripts/parametri.gd` | Costanti Java + taratura, salvate in `user://parametri.cfg`; record in `user://record.cfg`. |
 
 ### Fisica (riassunto)
@@ -157,6 +160,8 @@ uno dei 5 NECTAR della ALLIANCE AREA (nella LOADING ZONE); a 60 s dalla fine ent
   `... --headless --path . -s res://tests/fiore_robot_check.gd` (`-- --debug` per il dettaglio)
 - Palline sul foam (strada e tempo di arresto, resistenza al rotolamento in field.gd):
   `... --headless --path . -s res://tests/rotolamento_check.gd`
+- Menu di pausa (sezioni, volumi sui bus audio, cambio dei tasti; rimette a posto le impostazioni):
+  `... --path . -s res://tests/menu_check.gd -- C:/cartella/foto`
 - Robot che spinge una pallina e si ferma (la pallina deve proseguire), palline incastrate sotto/dentro il robot:
   `... --headless --path . -s res://tests/spinta_check.gd`
 - Profilo del muso del robot dal CAD (da dove vengono LABBRO_H e MUSO_H in robot_cad.gd):

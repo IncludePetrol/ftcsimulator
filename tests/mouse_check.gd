@@ -28,6 +28,7 @@ func _process(dt: float) -> bool:
 		passo = 1
 		main.get_tree().paused = true
 		main.ui.apri_menu("libera")
+		main.ui._scegli("grafica")   # la casella della linea di mira e' in Grafica e pannelli
 	elif passo == 1 and t > 1.5:
 		passo = 2
 		chk = main.ui._chk_mirino
@@ -38,7 +39,7 @@ func _process(dt: float) -> bool:
 		print("casella linea di mira dopo il clic: ", chk.button_pressed)
 		_clic(chk)   # rimetti com'era
 		for c in main.ui.menu.find_children("*", "Button", true, false):
-			if (c as Button).text.strip_edges() == "Riprendi":
+			if (c as Button).text.strip_edges().to_lower() == "riprendi":
 				_clic(c)
 	elif passo == 3 and t > 2.2:
 		print("MOUSE: clic su Riprendi -> menu ", "CHIUSO (ok)" if not main.ui.menu_aperto else "ancora aperto")

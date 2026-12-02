@@ -5,9 +5,10 @@ extends AudioStreamPlayer
 ## rullo del pick up, volano, lancio, urti, rottura della catena.
 
 const RATE := 24000.0
+## Guadagno dei suoni del robot; il volume lo regola il bus "Motori" (Opzioni -> Audio).
+const GUADAGNO := 0.6
 
 var robot: Robot
-var volume := 0.8
 var _gen: AudioStreamGeneratorPlayback
 var _rng := RandomNumberGenerator.new()
 var _noise_lp := 0.0
@@ -29,10 +30,10 @@ func _ready() -> void:
 	_usa_palestra.call_deferred()
 
 
-## Il robot suona nella stessa "palestra" (riverbero) degli altri suoni del campo.
+## Bus "Motori": ha il suo volume e finisce nella "palestra" (riverbero) con gli altri suoni.
 func _usa_palestra() -> void:
-	if AudioServer.get_bus_index("Palestra") >= 0:
-		bus = "Palestra"
+	if AudioServer.get_bus_index("Motori") >= 0:
+		bus = "Motori"
 
 
 func urto(v: float) -> void:
@@ -68,7 +69,7 @@ func _process(_dt: float) -> void:
 		_trazione.v_ruota[s] = robot.omega_side[s] * robot.wheel_radius
 	_trazione.v_suolo = Vector2(robot.linear_velocity.x, robot.linear_velocity.z).length()
 	var roll_target := clampf(robot.roller_speed / 300.0, 0.0, 1.0)
-	var vol := volume * 0.42
+	var vol := GUADAGNO
 	var k := 1.0 / 1600.0
 	var dt := 1.0 / RATE
 	var trazione := _trazione.genera(n)

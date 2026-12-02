@@ -53,8 +53,11 @@ var valori: Dictionary = {}
 # Opzioni (non sono parametri del robot)
 var alleanza := "rossa"        # "rossa" | "blu"
 var posizione := "centro"      # "sinistra" | "centro" | "destra"
-var volume := 0.8
-var volume_musica := 0.5
+# Volumi (0..1, il guadagno e' il quadrato: 0,5 = -12 dB). Ognuno regola un bus audio.
+var volume := 0.9              # Generale (bus Master)
+var volume_musica := 0.7       # bus Musica
+var volume_effetti := 0.9      # bus Effetti: urti, palline, sirene, intro
+var volume_motori := 0.7       # bus Motori: trazione, pick up, lanciatore del robot
 var qualita := 2               # 0 minima, 1 bassa, 2 media, 3 alta
 var qualita_salvata := false   # false al primo avvio: main sceglie in base alla scheda video
 var sfida := "libera"
@@ -68,7 +71,40 @@ var posizioni_pannelli := {}   # nome pannello -> Vector2 (spostati col mouse)
 func _ready() -> void:
 	ripristina_codice()
 	carica()
+	prepara_audio()
 	_tasti_menu_controller()
+
+
+## Bus audio: Master <- Musica, Master <- Effetti <- Palestra (riverbero) <- Motori.
+## Ogni bus manda solo a uno precedente, come vuole l'AudioServer.
+func prepara_audio() -> void:
+	for b in [["Musica", "Master"], ["Effetti", "Master"], ["Palestra", "Effetti"], ["Motori", "Palestra"]]:
+		if AudioServer.get_bus_index(b[0]) < 0:
+			AudioServer.add_bus()
+			AudioServer.set_bus_name(AudioServer.bus_count - 1, b[0])
+		AudioServer.set_bus_send(AudioServer.get_bus_index(b[0]), b[1])
+	var i := AudioServer.get_bus_index("Palestra")
+	if AudioServer.get_bus_effect_count(i) == 0:
+		# il campo sta in una palestra: un po' di riverbero
+		var rv := AudioEffectReverb.new()
+		rv.room_size = 0.55
+		rv.damping = 0.6
+		rv.wet = 0.12
+		rv.dry = 1.0
+		rv.predelay_msec = 25.0
+		AudioServer.add_bus_effect(i, rv)
+	applica_audio()
+
+
+## Applica subito i volumi ai bus (anche a gioco in pausa).
+func applica_audio() -> void:
+	for c in [["Master", volume], ["Musica", volume_musica], ["Effetti", volume_effetti], ["Motori", volume_motori]]:
+		var i := AudioServer.get_bus_index(c[0])
+		if i < 0:
+			continue
+		var x := clampf(float(c[1]), 0.0, 1.0)
+		AudioServer.set_bus_volume_db(i, linear_to_db(maxf(x * x, 0.00001)))
+		AudioServer.set_bus_mute(i, x <= 0.001)
 
 
 ## Nei menu: tasto in basso (✕ / A / B Nintendo) conferma, tasto a destra (◯ / B / A) torna
@@ -124,8 +160,11 @@ func carica() -> void:
 				valori[k] = v
 	alleanza = cfg.get_value("opzioni", "alleanza", alleanza)
 	posizione = cfg.get_value("opzioni", "posizione", posizione)
-	volume = cfg.get_value("opzioni", "volume", volume)
-	volume_musica = cfg.get_value("opzioni", "volume_musica", volume_musica)
+	# sezione "audio" dalla 1.2.4 (prima un volume solo per tutto, con un'altra scala)
+	volume = cfg.get_value("audio", "generale", volume)
+	volume_musica = cfg.get_value("audio", "musica", volume_musica)
+	volume_effetti = cfg.get_value("audio", "effetti", volume_effetti)
+	volume_motori = cfg.get_value("audio", "motori", volume_motori)
 	# dalla versione con 4 livelli la chiave e' "grafica" (prima "qualita" 0..2 = bassa..alta)
 	if cfg.has_section_key("opzioni", "grafica"):
 		qualita = cfg.get_value("opzioni", "grafica", qualita)
@@ -153,8 +192,10 @@ func salva() -> void:
 	cfg.set_value("opzioni", "versione_parametri", VERSIONE_PARAMETRI)
 	cfg.set_value("opzioni", "alleanza", alleanza)
 	cfg.set_value("opzioni", "posizione", posizione)
-	cfg.set_value("opzioni", "volume", volume)
-	cfg.set_value("opzioni", "volume_musica", volume_musica)
+	cfg.set_value("audio", "generale", volume)
+	cfg.set_value("audio", "musica", volume_musica)
+	cfg.set_value("audio", "effetti", volume_effetti)
+	cfg.set_value("audio", "motori", volume_motori)
 	cfg.set_value("opzioni", "grafica", qualita)
 	cfg.set_value("opzioni", "sfida", "libera" if sfida == "tutorial" else sfida)
 	cfg.set_value("opzioni", "pannelli", pannelli)

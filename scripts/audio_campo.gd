@@ -27,7 +27,6 @@ var _rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
-	_crea_bus()
 	_suoni["pavimento"] = _colpo(0.10, [[150.0, 45.0, 0.7], [310.0, 70.0, 0.25]], 0.5, 1800.0, 60.0)
 	_suoni["muro"] = _colpo(0.28, [[320.0, 16.0, 0.55], [780.0, 28.0, 0.35], [1460.0, 45.0, 0.22]], 0.6, 6000.0, 300.0)
 	_suoni["fiore"] = _colpo(0.32, [[560.0, 13.0, 0.5], [1290.0, 22.0, 0.35], [2210.0, 34.0, 0.2]], 0.45, 7000.0, 350.0)
@@ -48,22 +47,6 @@ func _ready() -> void:
 	_sirena = AudioStreamPlayer.new()
 	_sirena.bus = "Palestra"
 	add_child(_sirena)
-
-
-func _crea_bus() -> void:
-	if AudioServer.get_bus_index("Palestra") >= 0:
-		return
-	AudioServer.add_bus()
-	var i := AudioServer.bus_count - 1
-	AudioServer.set_bus_name(i, "Palestra")
-	AudioServer.set_bus_send(i, "Master")
-	var rv := AudioEffectReverb.new()
-	rv.room_size = 0.55
-	rv.damping = 0.6
-	rv.wet = 0.12
-	rv.dry = 1.0
-	rv.predelay_msec = 25.0
-	AudioServer.add_bus_effect(i, rv)
 
 
 # ------------------------------------------------------------------ sintesi
@@ -177,13 +160,13 @@ func suona(nome: String, pos: Vector3, forza: float) -> void:
 	p.stream = _suoni[nome]
 	p.global_position = pos
 	p.pitch_scale = _rng.randf_range(0.92, 1.08)
-	p.volume_db = linear_to_db(clampf(forza, 0.05, 1.0) * Parametri.volume) + 2.0
+	p.volume_db = linear_to_db(clampf(forza, 0.05, 1.0)) + 2.0
 	p.play()
 
 
 func suona_2d(nome: String) -> void:
 	_sirena.stream = _suoni[nome]
-	_sirena.volume_db = linear_to_db(maxf(Parametri.volume, 0.001)) - 2.0
+	_sirena.volume_db = -2.0
 	_sirena.play()
 
 

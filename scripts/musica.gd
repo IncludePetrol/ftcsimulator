@@ -5,7 +5,7 @@ extends AudioStreamPlayer
 ##   "menu":  res://assets/musica/menu/    (menu principale)
 ## piu' i brani personali in user://musica/ (Opzioni -> "Apri cartella musica"), che suonano in
 ## entrambi. Brani .ogg / .mp3 in ordine casuale; crediti e licenze in assets/musica/LEGGIMI.txt.
-## Volume a parte (Opzioni -> Musica); a zero non suona niente.
+## Volume sul bus "Musica" (Opzioni -> Audio); a zero non suona niente.
 
 var contesto := "menu"
 var _brani: Array[String] = []
@@ -15,6 +15,7 @@ var _tw: Tween
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	bus = "Musica"
 	finished.connect(_prossimo)
 	ricarica()
 
@@ -48,8 +49,9 @@ func ricarica() -> void:
 	aggiorna_volume()
 
 
+## Livello fisso del lettore: il volume scelto e' sul bus (cosi' cambia subito, anche in pausa).
 func _db() -> float:
-	return linear_to_db(maxf(Parametri.volume_musica, 0.0001)) - 8.0
+	return 0.0
 
 
 func aggiorna_volume() -> void:

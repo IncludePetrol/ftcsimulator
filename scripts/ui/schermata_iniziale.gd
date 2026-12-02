@@ -9,7 +9,7 @@ signal tutorial
 signal opzioni
 signal esci
 
-const VERSIONE := "1.2.3"
+const VERSIONE := "1.2.4"
 const AUTORE := "Andrea Parolini"
 const ARANCIO := Color("#ffb020")
 const SFIDE := [
@@ -39,20 +39,7 @@ func _costruisci() -> void:
 	_radice.theme = Stile.tema()
 	add_child(_radice)
 	# sfumatura scura a sinistra per leggere bene sopra il campo
-	var sf := TextureRect.new()
-	var g := Gradient.new()
-	g.set_color(0, Color(0.03, 0.035, 0.045, 0.94))
-	g.set_color(1, Color(0.03, 0.035, 0.045, 0.0))
-	g.set_offset(0, 0.35)
-	var gt := GradientTexture2D.new()
-	gt.gradient = g
-	gt.width = 256
-	gt.height = 4
-	sf.texture = gt
-	sf.stretch_mode = TextureRect.STRETCH_SCALE
-	sf.set_anchors_preset(Control.PRESET_FULL_RECT)
-	sf.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_radice.add_child(sf)
+	_radice.add_child(Stile.sfumatura())
 
 	var sx := VBoxContainer.new()
 	sx.anchor_top = 0.0
@@ -141,24 +128,7 @@ func _tasto_conferma() -> String:
 
 
 func _bottone_grande(txt: String, cb: Callable) -> Button:
-	var b := Button.new()
-	b.text = txt.to_upper()
-	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.custom_minimum_size = Vector2(380, 48)
-	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	b.add_theme_font_override("font", Stile.testo)
-	b.add_theme_font_size_override("font_size", 22)
-	var n := Stile.box(Color(1, 1, 1, 0.07), 4, Color(ARANCIO, 0.8), 18)
-	var h := Stile.box(ARANCIO, 4, ARANCIO, 18)
-	b.add_theme_stylebox_override("normal", n)
-	b.add_theme_stylebox_override("hover", h)
-	b.add_theme_stylebox_override("focus", h)
-	b.add_theme_stylebox_override("pressed", h)
-	b.add_theme_color_override("font_hover_color", Color.BLACK)
-	b.add_theme_color_override("font_focus_color", Color.BLACK)
-	b.add_theme_color_override("font_pressed_color", Color.BLACK)
-	b.pressed.connect(cb)
-	return b
+	return Stile.bottone_grande(txt, cb)
 
 
 func apri() -> void:

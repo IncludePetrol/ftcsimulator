@@ -66,7 +66,8 @@ func _ready() -> void:
 
 	_audio = AudioStreamPlayer.new()
 	_audio.stream = _suono()
-	_audio.volume_db = linear_to_db(maxf(Parametri.volume, 0.001)) - 4.0
+	_audio.volume_db = -4.0
+	_audio.bus = "Effetti"
 	add_child(_audio)
 	_audio.play()
 

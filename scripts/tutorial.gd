@@ -132,13 +132,16 @@ func _e(a: String) -> String:
 
 
 func _sostituisci(s: String) -> String:
-	var tast: bool = ui.input_reader == null or ui.input_reader.device < 0
+	var ir: InputReader = ui.input_reader
+	var tast: bool = ir == null or ir.device < 0
+	var t := func(a: String, d: String) -> String: return ir.etichetta_tasto(a) if ir else d
 	var m := {
 		"{start}": _e("start"), "{pickup}": _e("pickup"), "{gecko}": _e("gecko"), "{volano}": _e("volano"),
 		"{tira}": _e("tira"), "{l2}": _e("l2"), "{r2}": _e("r2"),
-		"{w}": "W" if tast else "stick SX ↑", "{ad}": "A / D" if tast else "stick SX ↔",
-		"{frecce}": "frecce ← →" if tast else "stick DX ↔",
-		"{mirino}": "T" if tast else "croce ↓",
+		"{w}": t.call("avanti", "W") if tast else "stick SX ↑",
+		"{ad}": t.call("sx_x", "A / D") if tast else "stick SX ↔",
+		"{frecce}": t.call("dx_x", "← / →") if tast else "stick DX ↔",
+		"{mirino}": _e("mirino"),
 	}
 	for k in m:
 		s = s.replace(k, m[k])

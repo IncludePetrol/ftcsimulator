@@ -118,7 +118,7 @@ func _ready() -> void:
 	add_child(titolo)
 	titolo.gioca.connect(_on_gioca)
 	titolo.tutorial.connect(_avvia_tutorial)
-	titolo.opzioni.connect(func(): _opzioni_da_titolo = true; titolo.chiudi(); ui.visible = true; get_tree().paused = true; ui.apri_menu(Parametri.sfida))
+	titolo.opzioni.connect(func(): _opzioni_da_titolo = true; titolo.chiudi(); ui.visible = true; get_tree().paused = true; ui.apri_menu(Parametri.sfida, true))
 	titolo.esci.connect(func(): get_tree().quit())
 	tutorial = Tutorial.new()
 	tutorial.main = self
@@ -431,7 +431,6 @@ func _applica_parametri() -> void:
 	robot.tempo_min_catena = maxf(0.01, float(Parametri.get_v("TEMPO_MIN_CATENA")))
 	robot.rottura_catena = Parametri.get_v("ROTTURA_CATENA")
 	robot.capacita_pollen = int(Parametri.get_v("CAPACITA_POLLEN"))
-	audio.volume = Parametri.volume
 
 
 func ricomincia() -> void:
@@ -525,8 +524,10 @@ func _controlla_catena() -> void:
 
 func _input(ev: InputEvent) -> void:
 	# assistente di rimappatura del controller: cattura il prossimo tasto/asse
+	# cambio dei comandi: il prossimo tasto/asse va all'assistente, non al menu ne' al robot
 	if ui and ui.rimappa_attiva():
-		if ui.cattura_rimappa(ev):
+		ui.cattura_rimappa(ev)
+		if ev is InputEventKey or ev is InputEventJoypadButton or ev is InputEventJoypadMotion:
 			get_viewport().set_input_as_handled()
 		return
 	input_reader.evento(ev)
