@@ -18,9 +18,10 @@ signal risultato(sfida: String, posizione: int)
 
 const API_KEY := "AIzaSyDp1R3kEFn-ljqs00PpPQBmRLti37vlFEw"
 const PROGETTO := "ftcsimulator-biobuzz"
-const VERSIONE := "1.2"
+const VERSIONE := "1.2.2"
 const FILE := "user://online.cfg"
 const N_VOCI := 10
+const N_SCARICA := 30   # ne scarico di piu' per togliere i doppioni dello stesso pilota
 const TIMEOUT := 8.0
 const DOCS := "https://firestore.googleapis.com/v1/projects/%s/databases/(default)/documents" % PROGETTO
 
@@ -127,13 +128,14 @@ func _scrivi(sfida: String, nome: String, valore: float) -> int:
 	return r[0]
 
 
-## Scarica le prime N voci di una sfida.
+## Scarica le prime N voci di una sfida: una per pilota (stesso nickname da piu' computer o
+## dopo una reinstallazione = stessa persona, resta il risultato migliore).
 func scarica(sfida: String) -> void:
 	var basso: bool = Classifica.SFIDE[sfida]["basso_vince"]
 	var q := {"structuredQuery": {
 		"from": [{"collectionId": "voci"}],
 		"orderBy": [{"field": {"fieldPath": "valore"}, "direction": "ASCENDING" if basso else "DESCENDING"}],
-		"limit": N_VOCI}}
+		"limit": N_SCARICA}}
 	var r := await _http(DOCS + "/sfide/%s:runQuery" % sfida, HTTPClient.METHOD_POST, q, false)
 	if r[0] != 200 or not (r[1] is Array):
 		stato = "offline"
@@ -148,6 +150,9 @@ func scarica(sfida: String) -> void:
 		var num := float(val.get("doubleValue", val.get("integerValue", 0)))
 		l.append({"nome": str(f.get("nome", {}).get("stringValue", "?")), "valore": num,
 				"uid": str(riga["document"]["name"]).get_file()})
+	l = Classifica.migliori_per_pilota(l, basso)
+	if l.size() > N_VOCI:
+		l.resize(N_VOCI)
 	voci[sfida] = l
 	stato = "ok"
 	_cfg.set_value("cache", sfida, l)

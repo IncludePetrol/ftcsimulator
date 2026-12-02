@@ -448,7 +448,7 @@ func ricomincia() -> void:
 	_prev_speed = 0.0
 	_prev_spin = 0.0
 	sfide.alleanza = Parametri.alleanza
-	var t := sfide.posizione_partenza()
+	var t := sfide.posizione_partenza(Parametri.sfida)
 	robot.global_transform = t
 	robot.reset_physics_interpolation()
 	sfide.avvia(Parametri.sfida)

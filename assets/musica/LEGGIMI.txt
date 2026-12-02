@@ -10,3 +10,8 @@ gioco/Into the Night - Retroracing Nightlife mix.ogg
   da "Into the Night" di cosmac (CC-BY 3.0) e "Retroracing Nightlife" di Bogart VGM (CC-BY 4.0)
   Fonte: https://opengameart.org/content/retroracing-nightlife-into-the-night-cosmac-bogart-vgm
   Licenza: CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+
+menu/06-06-19 Synthwave - Spring.ogg
+  "06-06-19 Synthwave" di Spring
+  Fonte: https://opengameart.org/content/06-06-19-synthwave
+  Licenza: CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/)

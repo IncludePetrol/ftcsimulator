@@ -150,6 +150,11 @@ uno dei 5 NECTAR della ALLIANCE AREA (nella LOADING ZONE); a 60 s dalla fine ent
   `... --headless --path . -s res://tests/online_check.gd`
 - Tutorial completo con comandi simulati: `... --headless --path . -s res://tests/tutorial_check.gd`
 - Parcheggio parziale nel Percorso: `... --headless --path . -s res://tests/percorso_check.gd`
+  (rimette a posto da solo la classifica locale)
+- Classifiche (un risultato per pilota, prime 10) e partenza nella LOADING ZONE:
+  `... --path . -s res://tests/classifica_check.gd -- C:/cartella/foto`
+- Suono della trazione in un WAV, per ascoltarlo fuori dal gioco:
+  `... --headless --path . -s res://tests/audio_trazione.gd -- C:/cartella/trazione.wav`
 - Nei test (`res://tests/...`) non partono intro, menu principale e invii alla classifica online.
 - ⚠ I test scrivono in `user://` (classifica, record): cancellare `classifica.cfg` dopo averli lanciati.
 - Screenshot delle viste: `Godot_v4.6.2-stable_win64.exe --path . -s res://tests/screenshots.gd`

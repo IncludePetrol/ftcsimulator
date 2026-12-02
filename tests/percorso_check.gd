@@ -4,7 +4,9 @@ extends SceneTree
 var main: Node
 var t := 0.0
 var msg := ""
+var _salvata := ""   # classifica locale vera: la rimetto a posto alla fine
 func _initialize() -> void:
+	_salvata = FileAccess.get_file_as_string("user://classifica.cfg")
 	main = load("res://scenes/main.tscn").instantiate()
 	root.add_child(main)
 func _physics_process(dt: float) -> bool:
@@ -25,6 +27,8 @@ func _physics_process(dt: float) -> bool:
 	main.input_override = {"left_x": 0.0, "left_y": 0.0, "right_x": 0.0, "lt": 0.0, "rt": 0.0, "a": false, "b": false, "lancia": false, "espelli": false}
 	if t > 3.0:
 		print("PERCORSO parcheggio parziale e fermo -> ", "OK: " + msg if s.finita else "NON riconosciuto")
-		print("(ha scritto un tempo finto nella classifica locale: Menu -> Azzera classifica locale)")
+		var f := FileAccess.open("user://classifica.cfg", FileAccess.WRITE)
+		f.store_string(_salvata)
+		f.close()
 		quit(0)
 	return false

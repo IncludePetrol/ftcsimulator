@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bsf6fn5bu5acp"
+path="res://.godot/imported/06-06-19 Synthwave - Spring.ogg-cee9e833d0b10ce40eec48a630bfcfe3.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/musica/menu/06-06-19 Synthwave - Spring.ogg"
+dest_files=["res://.godot/imported/06-06-19 Synthwave - Spring.ogg-cee9e833d0b10ce40eec48a630bfcfe3.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

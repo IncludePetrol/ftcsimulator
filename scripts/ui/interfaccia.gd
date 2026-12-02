@@ -56,8 +56,7 @@ var _lbl_comandi: Label
 var input_reader: InputReader
 var _dh_aiuto: Label
 var _lbl_controller: Label
-var _lbl_classifica: Label
-var _lbl_online: Label
+var _tabella: TabellaClassifica
 var musica: Node
 var _remap_pannello: PanelContainer
 var _remap_testo: Label
@@ -328,17 +327,10 @@ func _costruisci_menu(root: Control) -> void:
 	nome.text_changed.connect(func(t): Parametri.nome_pilota = t; Parametri.salva())
 	hn.add_child(nome)
 
-	v.add_child(_label("Classifica online (piloti di tutti i computer)", 20))
-	_lbl_online = _label("", 13, mono, Color(0.85, 0.87, 0.9))
-	v.add_child(_lbl_online)
-	var hon := HBoxContainer.new()
-	v.add_child(hon)
-	hon.add_child(_bottone("Aggiorna classifica online", func(): ClassificaOnline.scarica_tutte()))
-	ClassificaOnline.aggiornata.connect(func(_s): aggiorna_record())
-
-	v.add_child(_label("Classifica di questo computer", 20))
-	_lbl_classifica = _label("", 13, mono, Color(0.85, 0.87, 0.9))
-	v.add_child(_lbl_classifica)
+	v.add_child(_label("Classifica", 20))
+	_tabella = TabellaClassifica.new()
+	_tabella.sfida = Parametri.sfida
+	v.add_child(_tabella)
 	var hcl := HBoxContainer.new()
 	v.add_child(hcl)
 	hcl.add_child(_bottone("Azzera classifica locale", func(): Classifica.azzera(); aggiorna_record()))
@@ -540,18 +532,11 @@ func aggiorna_param() -> void:
 
 
 func aggiorna_record() -> void:
-	var t := PackedStringArray()
-	for id in Classifica.SFIDE:
-		t.append(Classifica.SFIDE[id]["nome"] + ":")
-		t.append(Classifica.testo(id, 5))
-	if _lbl_classifica:
-		_lbl_classifica.text = "\n".join(t)
-	if _lbl_online:
-		var o := PackedStringArray()
-		for id in Classifica.SFIDE:
-			o.append(Classifica.SFIDE[id]["nome"] + ":")
-			o.append(ClassificaOnline.testo(id))
-		_lbl_online.text = "\n".join(o)
+	if _tabella:
+		if Classifica.SFIDE.has(Parametri.sfida):
+			_tabella.mostra(Parametri.sfida)
+		else:
+			_tabella.aggiorna()
 	var r1 = Classifica.migliore("raccolta")
 	var r2 = Classifica.migliore("percorso")
 	var r3 = Classifica.migliore("partita")

@@ -9,7 +9,7 @@ signal tutorial
 signal opzioni
 signal esci
 
-const VERSIONE := "1.2.1"
+const VERSIONE := "1.2.2"
 const AUTORE := "Andrea Parolini"
 const ARANCIO := Color("#ffb020")
 const SFIDE := [
@@ -26,7 +26,6 @@ var _destra: PanelContainer
 var _contenuto: VBoxContainer
 var _primo: Button
 var _bottoni: Array[Button] = []
-var _lbl_online: Label
 
 
 func _ready() -> void:
@@ -207,35 +206,13 @@ func _mostra_sfide() -> void:
 
 func _mostra_classifica() -> void:
 	_svuota()
-	_contenuto.add_child(ui._label("CLASSIFICA ONLINE", 30, Stile.titolo, ARANCIO))
-	_contenuto.add_child(ui._label("I migliori piloti di tutti i computer (serve internet).", 15, null, Color(0.7, 0.74, 0.8)))
-	_lbl_online = ui._label("", 15, ui.mono)
-	_contenuto.add_child(_lbl_online)
-	_su_aggiornata("")
-	if not ClassificaOnline.aggiornata.is_connected(_su_aggiornata):
-		ClassificaOnline.aggiornata.connect(_su_aggiornata)
-	var b := ui._bottone("Aggiorna", func(): ClassificaOnline.scarica_tutte())
-	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	_contenuto.add_child(b)
-	_contenuto.add_child(ui._label("SU QUESTO COMPUTER", 22, Stile.titolo, ARANCIO))
-	var loc := PackedStringArray()
-	for id in Classifica.SFIDE:
-		loc.append(Classifica.SFIDE[id]["nome"] + ":")
-		loc.append(Classifica.testo(id, 5))
-	_contenuto.add_child(ui._label("\n".join(loc), 15, ui.mono))
-	b.grab_focus.call_deferred()
+	_contenuto.add_child(ui._label("CLASSIFICA", 30, Stile.titolo, ARANCIO))
+	_contenuto.add_child(ui._label("Le prime 10 di ogni sfida: online (piloti di tutti i computer, serve internet) e su questo computer.", 15, null, Color(0.7, 0.74, 0.8)))
+	var t := TabellaClassifica.new()
+	t.sfida = Parametri.sfida
+	_contenuto.add_child(t)
+	t.primo.grab_focus.call_deferred()
 	ClassificaOnline.scarica_tutte()
-
-
-func _su_aggiornata(_s: String) -> void:
-	if not is_instance_valid(_lbl_online):
-		return
-	var righe := PackedStringArray()
-	for id in Classifica.SFIDE:
-		righe.append(Classifica.SFIDE[id]["nome"] + ":")
-		righe.append(ClassificaOnline.testo(id))
-		righe.append("")
-	_lbl_online.text = "\n".join(righe)
 
 
 func _mostra_crediti() -> void:
@@ -251,6 +228,7 @@ Motore di gioco: Godot Engine 4.6 con fisica Jolt.
 Font: Chakra Petch (SIL Open Font License 1.1).
 Musica di gioco: "Retroracing Nightlife / Into the night", mix di glitchart da
 "Into the Night" di cosmac e "Retroracing Nightlife" di Bogart VGM (CC-BY 4.0, OpenGameArt).
+Musica del menu: "06-06-19 Synthwave" di Spring (CC-BY 4.0, OpenGameArt).
 
 FIRST, FIRST Tech Challenge e BIOBUZZ sono marchi di FIRST.
 goBILDA e AndyMark sono marchi dei rispettivi proprietari.

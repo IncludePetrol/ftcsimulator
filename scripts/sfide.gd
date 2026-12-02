@@ -129,11 +129,17 @@ func avvia(nuovo_id: String) -> void:
 	_prev_pos = start.origin
 
 
-## Zona di partenza: al centro della parete della propria alleanza, rivolto verso il centro.
-func posizione_partenza() -> Transform3D:
+## Zona di partenza: contro la parete della propria alleanza, rivolto verso il centro.
+## Di norma al centro della parete; nel tutorial e nel percorso dentro la LOADING ZONE
+## (la "home" dell'alleanza, il riquadro di nastro vicino alla parete).
+func posizione_partenza(sfida: String = id) -> Transform3D:
 	var d := campo.lato_alleanza(alleanza)
 	# a contatto con la parete (serve per LEAVE): il retro del robot e' a +0,2175 m dal centro
 	var pos := d * (Campo.HALF - 0.2175 - 0.003)
+	if sfida in ["tutorial", "percorso"]:
+		var c := zona_scarico().get_center()
+		var lungo_parete := Vector3(absf(d.z), 0, absf(d.x))   # direzione parallela alla parete
+		pos += lungo_parete * lungo_parete.dot(Vector3(c.x, 0, c.y))
 	pos.y = campo.tile_top + 0.002
 	var guarda := -d   # avanti del robot (-Z locale) verso il centro
 	var b := Basis.looking_at(guarda, Vector3.UP)

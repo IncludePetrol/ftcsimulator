@@ -66,7 +66,7 @@ La guida è identica nelle tre modalità; cambia solo la velocità massima. I pa
 |---|---|
 | Guida libera | Campo con POLLEN sparse, senza tempo. |
 | Raccolta 2:00 | Più POLLEN possibili in due minuti. |
-| Percorso | Quattro porte di coni in ordine, poi fermarsi con il robot almeno in parte nel riquadro giallo. Ogni cono toccato: +2 s. |
+| Percorso | Partenza dalla LOADING ZONE. Quattro porte di coni in ordine, poi fermarsi con il robot almeno in parte nel riquadro giallo. Ogni cono toccato: +2 s. |
 | Partita | Solo TeleOp, 2:00, punteggio BIOBUZZ ufficiale. Il tempo parte al primo movimento. |
 
 ### Segnare nella HIVE
@@ -94,8 +94,9 @@ A ogni TIP entra in campo un NECTAR della propria alleanza; a 60 secondi dalla f
 
 ## Classifica online
 
-Una sola classifica per tutti i piloti, per Raccolta, Percorso e Partita. Nessun account: ogni computer ha
-un'identità anonima e in classifica compare il nickname. Si tiene il risultato migliore di ogni computer.
+Una sola classifica per tutti i piloti, per Raccolta, Percorso e Partita: le prime 10 di ogni sfida, online e
+su questo computer. Nessun account: ogni computer ha un'identità anonima e in classifica compare il nickname.
+Per ogni pilota conta solo il risultato migliore, anche se ha giocato da più computer con lo stesso nickname.
 Senza connessione (o se la rete blocca il servizio) il risultato resta in coda e viene inviato appena possibile;
 nel frattempo vale la classifica locale.
 
@@ -152,6 +153,9 @@ Test della logica di guida: `godot --headless --path . -s res://tests/gut_lite/r
   (CC-BY 3.0) e "Retroracing Nightlife" di Bogart VGM (CC-BY 4.0), licenza
   [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/),
   [OpenGameArt](https://opengameart.org/content/retroracing-nightlife-into-the-night-cosmac-bogart-vgm).
+- Musica del menu: "06-06-19 Synthwave" di Spring, licenza
+  [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/),
+  [OpenGameArt](https://opengameart.org/content/06-06-19-synthwave).
 - Motore: Godot Engine 4.6, fisica Jolt.
 
 FIRST, FIRST Tech Challenge e BIOBUZZ sono marchi di FIRST. goBILDA e AndyMark sono marchi dei rispettivi
