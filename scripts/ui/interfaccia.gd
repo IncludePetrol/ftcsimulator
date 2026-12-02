@@ -25,6 +25,7 @@ const VOCI_MENU := [
 	["grafica", "Grafica e pannelli"],
 	["comandi", "Comandi"],
 	["robot", "Robot e taratura"],
+	["aggiornamenti", "Aggiornamenti"],
 	["principale", "Menu principale"],
 	["esci", "Esci dal gioco"],
 ]
@@ -120,6 +121,7 @@ var _remap_dopo := 0.0
 var _drag: Control
 var _drag_off := Vector2.ZERO
 var _pos_default := {}
+var _lbl_aggiornamento: Label
 
 
 func _ready() -> void:
@@ -645,6 +647,42 @@ func _sez_robot(v: VBoxContainer) -> void:
 	var b := _bottone("Rimetti i valori del codice", func(): Parametri.ripristina_codice(); Parametri.salva(); aggiorna_param())
 	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	v.add_child(b)
+
+
+func _sez_aggiornamenti(v: VBoxContainer) -> void:
+	_lbl_aggiornamento = _label("", 17)
+	_lbl_aggiornamento.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(_lbl_aggiornamento)
+	var cb := CheckBox.new()
+	cb.text = "Controlla gli aggiornamenti all'avvio"
+	cb.button_pressed = Aggiornamento.controllo_automatico
+	cb.toggled.connect(Aggiornamento.imposta_controllo_automatico)
+	v.add_child(cb)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 12)
+	v.add_child(h)
+	h.add_child(_bottone("Controlla ora", func(): Aggiornamento.controlla(true)))
+	h.add_child(_bottone("Tutte le versioni (GitHub)", func(): OS.shell_open(Aggiornamento.PAGINA_VERSIONI)))
+	var nota := _label("Le versioni nuove arrivano dalle release su GitHub. Su Windows il gioco si aggiorna da solo, "
+			+ "dopo averti chiesto il permesso; su Mac si apre la pagina da cui scaricarla. Impostazioni, comandi e classifica restano.", 14, null, GRIGIO)
+	nota.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(nota)
+	Aggiornamento.stato_cambiato.connect(_aggiorna_testo_aggiornamento)
+	_aggiorna_testo_aggiornamento()
+
+
+func _aggiorna_testo_aggiornamento() -> void:
+	var A := Aggiornamento
+	var t := "Versione installata: %s\n" % A.versione_locale()
+	if A.stato == FinestraAggiornamento.S.CONTROLLO:
+		t += "Controllo su GitHub…"
+	elif not A.release.is_empty():
+		t += "E' disponibile la versione %s." % A.release["versione"]
+	elif A.esito == "ultima":
+		t += "Hai gia' l'ultima versione."
+	elif A.esito == "errore":
+		t += A.errore
+	_lbl_aggiornamento.text = t
 
 
 # ------------------------------------------------------------------ navigazione del menu

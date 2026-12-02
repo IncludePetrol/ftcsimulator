@@ -9,7 +9,6 @@ signal tutorial
 signal opzioni
 signal esci
 
-const VERSIONE := "1.2.4"
 const AUTORE := "Andrea Parolini"
 const ARANCIO := Color("#ffb020")
 const SFIDE := [
@@ -20,6 +19,7 @@ const SFIDE := [
 ]
 
 var ui: Interfaccia
+var finestra_aggiornamento: FinestraAggiornamento
 var aperta := false
 var _radice: Control
 var _destra: PanelContainer
@@ -31,6 +31,7 @@ var _bottoni: Array[Button] = []
 func _ready() -> void:
 	layer = 20
 	_costruisci()
+	Aggiornamento.disponibile.connect(func(_manuale): _proponi_aggiornamento())
 
 
 func _costruisci() -> void:
@@ -98,7 +99,9 @@ func _costruisci() -> void:
 	var spf := Control.new()
 	spf.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sx.add_child(spf)
-	sx.add_child(ui._label("Creato da %s   ·   versione %s" % [AUTORE, VERSIONE], 15, null, Color(0.6, 0.64, 0.7)))
+	if Aggiornamento.aggiornato_da != "":
+		sx.add_child(ui._label("✓ Aggiornato dalla versione %s alla %s" % [Aggiornamento.aggiornato_da, Aggiornamento.versione_locale()], 15, null, ARANCIO))
+	sx.add_child(ui._label("Creato da %s   ·   versione %s" % [AUTORE, Aggiornamento.versione_locale()], 15, null, Color(0.6, 0.64, 0.7)))
 	sx.add_child(ui._label("Croce / stick per scegliere, %s per confermare" % _tasto_conferma(), 13, null, Color(0.5, 0.54, 0.6)))
 
 	_destra = ui._pannello(Color(0.05, 0.055, 0.065, 0.9), 14)
@@ -136,6 +139,15 @@ func apri() -> void:
 	visible = true
 	_destra.visible = false
 	_primo.grab_focus.call_deferred()
+	_proponi_aggiornamento.call_deferred()
+
+
+## Una release nuova si propone una volta per avvio, quando il menu e' davvero a schermo
+## (non durante l'animazione iniziale).
+func _proponi_aggiornamento() -> void:
+	if aperta and visible and finestra_aggiornamento and Aggiornamento.da_proporre():
+		Aggiornamento.proposta_fatta()
+		finestra_aggiornamento.apri()
 
 
 func chiudi() -> void:

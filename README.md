@@ -19,6 +19,8 @@ Creato da **Andrea Parolini**.
 
 Su computer con grafica integrata il simulatore parte in grafica Bassa. Se va a scatti: *Opzioni*, *Grafica e pannelli*, *Minima*.
 
+**Aggiornamenti** (dalla 1.2.5): all'avvio il simulatore controlla se su GitHub c'è una versione nuova e la propone nel principale con le novità. Su Windows basta *Aggiorna ora*: scarica, controlla il file e si riapre da solo; impostazioni, e classifica restano. Su Mac si apre la pagina da cui scaricarla. Si può spegnere da *Opzioni*, *Aggiornamenti*.
+
 ## Primo avvio
 
 1. Scrivere il nickname nel menu principale (serve per la classifica).
@@ -27,7 +29,7 @@ Su computer con grafica integrata il simulatore parte in grafica Bassa. Se va a 
 3. *Gioca*: scegliere alleanza e sfida.
 
 Durante il gioco Esc (o il tasto menu del controller) apre il menu di pausa, a tutto schermo e diviso in sezioni:
-sfida e postazione, classifica, audio, grafica e pannelli, comandi, robot e taratura.
+sfida e postazione, classifica, audio, grafica e pannelli, comandi, robot e taratura, aggiornamenti.
 
 ![Tutorial](docs/img/tutorial.jpg)
 

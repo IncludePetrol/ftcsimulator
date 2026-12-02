@@ -18,7 +18,8 @@ signal risultato(sfida: String, posizione: int)
 
 const API_KEY := "AIzaSyDp1R3kEFn-ljqs00PpPQBmRLti37vlFEw"
 const PROGETTO := "ftcsimulator-biobuzz"
-const VERSIONE := "1.2.4"
+## versione del gioco: si cambia solo in project.godot (application/config/version)
+var VERSIONE: String = ProjectSettings.get_setting("application/config/version", "")
 const FILE := "user://online.cfg"
 const N_VOCI := 10
 const N_SCARICA := 30   # ne scarico di piu' per togliere i doppioni dello stesso pilota

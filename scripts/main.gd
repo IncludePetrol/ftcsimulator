@@ -14,6 +14,7 @@ var audio: AudioRobot
 var audio_campo: AudioCampo
 var musica: Musica
 var titolo: SchermataIniziale
+var finestra_aggiornamento: FinestraAggiornamento
 var tutorial: Tutorial
 var lanci := 0             # POLLEN lanciate (serve al tutorial)
 var _opzioni_da_titolo := false
@@ -120,6 +121,9 @@ func _ready() -> void:
 	titolo.tutorial.connect(_avvia_tutorial)
 	titolo.opzioni.connect(func(): _opzioni_da_titolo = true; titolo.chiudi(); ui.visible = true; get_tree().paused = true; ui.apri_menu(Parametri.sfida, true))
 	titolo.esci.connect(func(): get_tree().quit())
+	finestra_aggiornamento = FinestraAggiornamento.new()
+	add_child(finestra_aggiornamento)
+	titolo.finestra_aggiornamento = finestra_aggiornamento
 	tutorial = Tutorial.new()
 	tutorial.main = self
 	tutorial.ui = ui

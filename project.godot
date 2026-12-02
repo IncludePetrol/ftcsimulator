@@ -6,6 +6,7 @@ config_version=5
 [application]
 
 config/name="FTC Simulator BIOBUZZ"
+config/version="1.2.5"
 config/description="Simulatore di guida del robot FTC (StarterBot goBILDA) sul campo BIOBUZZ 2026-2027."
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.6", "Forward Plus")
@@ -23,6 +24,7 @@ run/max_fps=0
 
 Parametri="*res://scripts/parametri.gd"
 ClassificaOnline="*res://scripts/classifica_online.gd"
+Aggiornamento="*res://scripts/aggiornamento.gd"
 
 [display]
 

@@ -135,6 +135,21 @@ uno dei 5 NECTAR della ALLIANCE AREA (nella LOADING ZONE); a 60 s dalla fine ent
 - Pubblicare nuove regole: `npx firebase-tools deploy --only firestore --project ftcsimulator-biobuzz`
   dalla cartella `firebase/`. Cancellare una voce: `npx firebase-tools firestore:delete sfide/<sfida>/voci/<uid>`.
 
+## Aggiornamento automatico (release di GitHub)
+- `scripts/aggiornamento.gd` (autoload `Aggiornamento`) all'avvio chiede a GitHub l'ultima release, al massimo
+  una volta all'ora per computer (GitHub accetta 60 richieste all'ora per indirizzo IP, e in un laboratorio i PC
+  escono dallo stesso indirizzo). Se la release e' piu' nuova, il menu principale la propone con le novita'
+  (`scripts/ui/finestra_aggiornamento.gd`): *Aggiorna ora*, *Piu' tardi*, *Salta questa versione*.
+- **Windows**: scarica il nuovo exe accanto a quello in uso (`.new`), controlla dimensione e SHA-256 dati da GitHub,
+  rinomina l'exe in uso in `.old` (Windows lo permette mentre gira), mette il nuovo al suo posto, lo avvia e si
+  chiude; la nuova versione cancella il `.old`. Cartella protetta, Mac o gioco avviato dall'editor: si apre la
+  pagina della release. Menu → *Aggiornamenti*: controllo all'avvio si'/no e *Controlla ora*.
+- **Per ogni release**: la versione si cambia solo in `project.godot` (`application/config/version`; l'exe e l'app
+  per Mac la prendono da li'), il tag e' `v` + versione, i file si chiamano sempre `FTCSimulator_Windows.exe` e
+  `FTCSimulator_macOS.zip`. Le note sotto `## Novita' della ...` sono quelle che si vedono nella finestra.
+- Prova senza pubblicare: due export (versione vecchia e nuova), un `release.json` come quello di GitHub servito
+  in locale (`python -m http.server 8765`), poi `FTCSimulator_Windows.exe -- --aggiornamento-da=http://127.0.0.1:8765/release.json`.
+
 ## Test
 
 - Logica (stessi numeri del Java):
@@ -160,6 +175,8 @@ uno dei 5 NECTAR della ALLIANCE AREA (nella LOADING ZONE); a 60 s dalla fine ent
   `... --headless --path . -s res://tests/fiore_robot_check.gd` (`-- --debug` per il dettaglio)
 - Palline sul foam (strada e tempo di arresto, resistenza al rotolamento in field.gd):
   `... --headless --path . -s res://tests/rotolamento_check.gd`
+- Aggiornamento automatico (versioni, note della release, finestra nel menu principale; non va in rete):
+  `... --path . -s res://tests/aggiornamento_check.gd -- C:/cartella/foto`
 - Menu di pausa (sezioni, volumi sui bus audio, cambio dei tasti; rimette a posto le impostazioni):
   `... --path . -s res://tests/menu_check.gd -- C:/cartella/foto`
 - Robot che spinge una pallina e si ferma (la pallina deve proseguire), palline incastrate sotto/dentro il robot:
