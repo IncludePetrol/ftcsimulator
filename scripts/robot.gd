@@ -110,7 +110,11 @@ func _ready() -> void:
 	center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
 	physics_material_override = PhysicsMaterial.new()
 	physics_material_override.friction = 0.35   # alluminio/policarbonato contro le pareti
-	physics_material_override.bounce = 0.05
+	# "assorbente": il rimbalzo si sottrae a quello dell'altro corpo (Godot/Jolt sommano i due).
+	# Robot-parete ~0,13, robot-palla ~0,23: la palla colpita parte in avanti, il robot quasi
+	# non rimbalza dai muri.
+	physics_material_override.bounce = 0.12
+	physics_material_override.absorbent = true
 	_build_wheels()
 	_exclude = [get_rid()]
 

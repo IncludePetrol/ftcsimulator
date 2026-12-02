@@ -153,6 +153,14 @@ uno dei 5 NECTAR della ALLIANCE AREA (nella LOADING ZONE); a 60 s dalla fine ent
   (rimette a posto da solo la classifica locale)
 - Classifiche (un risultato per pilota, prime 10) e partenza nella LOADING ZONE:
   `... --path . -s res://tests/classifica_check.gd -- C:/cartella/foto`
+- Robot contro un FLOWER (muso sotto il bordo del fiore, Gecko che tirano fuori le POLLEN):
+  `... --headless --path . -s res://tests/fiore_robot_check.gd` (`-- --debug` per il dettaglio)
+- Palline sul foam (strada e tempo di arresto, resistenza al rotolamento in field.gd):
+  `... --headless --path . -s res://tests/rotolamento_check.gd`
+- Robot che spinge una pallina e si ferma (la pallina deve proseguire), palline incastrate sotto/dentro il robot:
+  `... --headless --path . -s res://tests/spinta_check.gd`
+- Profilo del muso del robot dal CAD (da dove vengono LABBRO_H e MUSO_H in robot_cad.gd):
+  `... --headless --path . -s res://tests/robot_profilo.gd`
 - Suono della trazione in un WAV, per ascoltarlo fuori dal gioco:
   `... --headless --path . -s res://tests/audio_trazione.gd -- C:/cartella/trazione.wav`
 - Nei test (`res://tests/...`) non partono intro, menu principale e invii alla classifica online.

@@ -265,6 +265,50 @@ func _crea_palla(pos: Vector3, r: float, m: float, scena: PackedScene, col: Colo
 	return rb
 
 
+## Resistenza al rotolamento delle palline sul foam. Il motore fisico non la simula (una sfera che
+## rotola non perde energia) e il suo smorzamento sotto ~0,12 m/s smette di agire: senza questo
+## le palline scivolavano per il campo come sul ghiaccio. Solo a contatto col pavimento (in
+## volo i tiri restano quelli tarati). Decelerazione = costante (foam che si schiaccia davanti
+## alla palla) + proporzionale alla velocita'; sotto V_FERMA la palla si ferma nell'incavo del
+## foam e il motore la mette a dormire. Le palline che rulli e Gecko stanno tirando sono escluse.
+## Con questi valori: a 1 m/s fa ~1 m e si ferma in ~2,7 s; a 2 m/s ~2,3 m (tests/rotolamento_check.gd).
+const ROT_COSTANTE := 0.10   # m/s^2
+const ROT_VISCOSO := 0.15    # 1/s
+const V_FERMA := 0.03        # m/s
+
+
+func _physics_process(dt: float) -> void:
+	for b in elementi:
+		if not is_instance_valid(b) or b.freeze or b.sleeping:
+			continue
+		if Engine.get_physics_frames() - int(b.get_meta("spinta", -1000)) < 20:
+			continue   # la stanno tirando i rulli o le Gecko (robot_cad.gd): niente freno
+		var r: float = (b.get_child(0) as CollisionShape3D).shape.radius
+		var p := b.global_position
+		var suolo := tile_top if (absf(p.x) < HALF and absf(p.z) < HALF) else 0.0
+		if p.y - r > suolo + 0.004:
+			continue   # in volo, su un'altra palla, in una CELL o in un FLOWER
+		var v := b.linear_velocity
+		if absf(v.y) > 0.3:
+			continue   # sta rimbalzando
+		var vo := Vector2(v.x, v.z)
+		var s := vo.length()
+		var w := b.angular_velocity
+		if s < V_FERMA:
+			# la fermo una volta; i micro-movimenti del contatto li lascio al motore, che
+			# cosi' puo' metterla a dormire (riscrivere la velocita' a ogni passo la terrebbe sveglia)
+			if s > 0.008 or w.length() > 0.4:
+				b.linear_velocity = Vector3(0, minf(v.y, 0.0), 0)
+				b.angular_velocity = Vector3.ZERO
+			continue
+		var s2 := maxf(0.0, s - (ROT_COSTANTE + ROT_VISCOSO * s) * dt)
+		vo *= s2 / s
+		b.linear_velocity = Vector3(vo.x, v.y, vo.y)
+		# rotolamento puro alla nuova velocita' (la rotazione non deve rilanciare la palla);
+		# la trottola attorno alla verticale si smorza anche lei
+		b.angular_velocity = Vector3(vo.y / r, w.y * (1.0 - 3.0 * dt), -vo.x / r)
+
+
 func pulisci_elementi() -> void:
 	for e in elementi:
 		if is_instance_valid(e):

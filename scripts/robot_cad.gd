@@ -25,6 +25,13 @@ var bocca_centro := Vector3(0, 0.05, -0.24)
 var bocca_larghezza := 0.30
 var bocca_profondita := 0.07
 var fondo_intake := -0.11      # z locale dove finisce l'intake (dietro i rulli REX)
+# profilo del muso misurato sul CAD (altezze sopra l'origine del robot = piano delle piastrelle)
+const LABBRO_Z := -0.22        # fin qui (dalla punta) il muso e' basso
+const LABBRO_H := 0.092        # altezza del labbro davanti (CAD: 0,069-0,091)
+const MUSO_H := 0.182          # altezza del frontale dietro il labbro (CAD: fino a 0,180)
+# rulli dell'intake FERMI (pick up spento o robot pieno): fanno da paratia sulla linea dei rulli,
+# la palla viene spinta invece di finire 10 cm dentro la bocca, sotto la traversa
+var _paratia: CollisionShape3D
 
 
 func costruisci(r: Robot) -> void:
@@ -100,25 +107,35 @@ func _collisioni() -> void:
 	var front := fondo_intake    # il telaio "pieno" inizia dietro i rulli dell'intake
 	# corpo principale
 	_box(Vector3(mx.x - mn.x, mx.y - luce, mx.z - front), Vector3((mn.x + mx.x) / 2, (luce + mx.y) / 2, (front + mx.z) / 2))
-	# guance ai lati della bocca
+	# Muso a gradini, come nel CAD (tests/robot_profilo.gd): i primi ~4 cm sono bassi
+	# (LABBRO_H) e poi il frontale sale a MUSO_H. Cosi' il muso passa sotto il bordo dei FLOWER
+	# (a ~10 cm da terra) e sta sopra la loro base, come col robot vero: da li' le Gecko
+	# tirano fuori le palline.
+	var labbro_z := maxf(LABBRO_Z, mn.z + 0.01)
+	# guance ai lati della bocca: labbro basso davanti, piu' alte dietro
 	var gw := ((mx.x - mn.x) - bocca_larghezza) / 2.0
 	if gw > 0.01:
-		var zlen := front - mn.z
 		for s in [-1.0, 1.0]:
-			_box(Vector3(gw, 0.12, zlen), Vector3(s * (bocca_larghezza / 2.0 + gw / 2.0), luce + 0.06, mn.z + zlen / 2.0))
-	# traversa alta sopra la bocca (le POLLEN passano sotto)
+			var cx: float = s * (bocca_larghezza / 2.0 + gw / 2.0)
+			_box(Vector3(gw, LABBRO_H - luce, labbro_z - mn.z), Vector3(cx, (luce + LABBRO_H) / 2.0, (mn.z + labbro_z) / 2.0))
+			_box(Vector3(gw, MUSO_H - luce, front - labbro_z), Vector3(cx, (luce + MUSO_H) / 2.0, (labbro_z + front) / 2.0))
+	# traversa sopra la bocca (le POLLEN passano sotto), dal labbro in poi
 	var top := bocca_centro.y + Campo.POLLEN_D * 0.75
-	if mx.y > top + 0.02:
-		_box(Vector3(mx.x - mn.x, mx.y - top, front - mn.z), Vector3((mn.x + mx.x) / 2, (top + mx.y) / 2, mn.z + (front - mn.z) / 2))
+	if MUSO_H > top + 0.02:
+		_box(Vector3(mx.x - mn.x, MUSO_H - top, front - labbro_z), Vector3((mn.x + mx.x) / 2, (top + MUSO_H) / 2, (labbro_z + front) / 2))
+	# paratia dei rulli fermi: dalla linea dei rulli fino al telaio, larga quanto la bocca
+	var zr := bocca_centro.z
+	_paratia = _box(Vector3(bocca_larghezza, top - luce, front - zr), Vector3(0, (luce + top) / 2.0, (zr + front) / 2.0))
 
 
-func _box(size: Vector3, pos: Vector3) -> void:
+func _box(size: Vector3, pos: Vector3) -> CollisionShape3D:
 	var cs := CollisionShape3D.new()
 	var b := BoxShape3D.new()
 	b.size = size
 	cs.shape = b
 	cs.position = pos
 	robot.add_child(cs)
+	return cs
 
 
 func _led() -> void:
@@ -209,6 +226,12 @@ func intake(campo: Campo, sfide: Sfide) -> void:
 	var giri := robot.roller_speed
 	var attivo := giri > 25.0 and not robot.pieno()
 	var dt := 1.0 / Engine.physics_ticks_per_second
+	# rulli fermi (o robot pieno che non prende piu'): la bocca e' chiusa dai rulli; quando
+	# girano in avanti la palla passa e viene presa, all'indietro esce (espelli)
+	if _paratia:
+		var chiusa := not attivo and not robot.roller_reverse
+		if _paratia.disabled == chiusa:
+			_paratia.set_deferred("disabled", not chiusa)
 	# Gecko 72 mm sui servo: accelerano in ~0,15 s; convogliano verso la bocca le POLLEN che
 	# arrivano di lato (presa larga ~ tutta la larghezza del robot invece dei 22 cm della bocca)
 	var gecko_target := 9.4 if (robot.gecko_on and not robot.bloccato) else 0.0
@@ -224,7 +247,9 @@ func intake(campo: Campo, sfide: Sfide) -> void:
 			if absf(d.x) < meta_larg and absf(d.x) > bocca_larghezza * 0.3 and d.z > -0.11 and d.z < 0.03 and lp.y < 0.09:
 				# le Gecko girano verso l'interno: spingono la palla verso il centro e dentro
 				var verso := Vector3(-signf(d.x), 0, 0.35).normalized()
+				e.sleeping = false   # una palla ferma "dorme" e ignorerebbe la forza
 				e.apply_central_force(xf.basis * verso * 0.9 * gecko_vel / 9.4)
+				e.set_meta("spinta", Engine.get_physics_frames())   # la resistenza del foam la lascia stare
 	if attivo:
 		for e in campo.elementi:
 			if not is_instance_valid(e) or not e.is_in_group("pollen") or e.has_meta("presa"):
@@ -234,7 +259,9 @@ func intake(campo: Campo, sfide: Sfide) -> void:
 			if absf(d.x) < bocca_larghezza / 2.0 and d.z > -bocca_profondita and d.z < bocca_profondita and lp.y < bocca_centro.y + 0.08:
 				# i rulli afferrano la palla: forza verso l'interno e contro il pavimento
 				var verso_dentro := xf.basis * Vector3(0, -0.4, 1).normalized()
+				e.sleeping = false   # una palla ferma "dorme" e ignorerebbe la forza
 				e.apply_central_force(verso_dentro * 3.0 * giri / 300.0)
+				e.set_meta("spinta", Engine.get_physics_frames())
 				if d.z > 0.0:   # sotto le Gecko: presa
 					e.set_meta("presa", true)
 					e.freeze = true

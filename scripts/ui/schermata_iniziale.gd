@@ -9,7 +9,7 @@ signal tutorial
 signal opzioni
 signal esci
 
-const VERSIONE := "1.2.2"
+const VERSIONE := "1.2.3"
 const AUTORE := "Andrea Parolini"
 const ARANCIO := Color("#ffb020")
 const SFIDE := [
