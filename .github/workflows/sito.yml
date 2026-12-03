@@ -1,6 +1,6 @@
 # Pubblica il sito (cartella sito/) su GitHub Pages.
 # A ogni push su main che cambia sito/, copia la cartella nel ramo gh-pages;
-# GitHub Pages poi pubblica il ramo gh-pages su https://includepetrol.github.io/ftcsimulator/
+# GitHub Pages poi pubblica il ramo gh-pages su https://paroliniandrea.it/ftcsimulator/
 # Impostazione una tantum: Settings, Pages, Source "Deploy from a branch", ramo gh-pages, cartella / (root).
 
 name: Sito

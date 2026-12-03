@@ -11,7 +11,7 @@ Creato da **Andrea Parolini**.
 ## Download
 
 [Ultima versione](https://github.com/IncludePetrol/ftcsimulator/releases/latest) · Guida al download e
-all'installazione passo per passo: [includepetrol.github.io/ftcsimulator](https://includepetrol.github.io/ftcsimulator/)
+all'installazione passo per passo: [paroliniandrea.it/ftcsimulator](https://paroliniandrea.it/ftcsimulator/)
 
 | Sistema | File | Primo avvio |
 |---|---|---|
