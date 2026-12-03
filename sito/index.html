@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FTC Simulator · BIOBUZZ 2026-2027</title>
+<meta name="description" content="Simulatore di guida gratuito dello StarterBot goBILDA sul campo ufficiale BIOBUZZ (FIRST Tech Challenge 2026-2027). Per Windows e Mac.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FTC Simulator · BIOBUZZ 2026-2027">
+<meta property="og:description" content="Allenati a guidare lo StarterBot goBILDA sul campo ufficiale BIOBUZZ. Gratis, per Windows e Mac.">
+<meta property="og:image" content="https://includepetrol.github.io/ftcsimulator/img/banner.png">
+<meta name="theme-color" content="#0e1014">
+<link rel="icon" type="image/png" href="img/icona.png">
+<link rel="preload" href="font/ChakraPetch-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="font/ChakraPetch-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+
+<header class="barra">
+  <a class="marchio" href="#" aria-label="FTC Simulator, inizio pagina">
+    <svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
+      <polygon points="16,0 84,0 100,16 100,84 84,100 16,100 0,84 0,16" fill="#14171c"/>
+      <polygon points="84,0 100,0 100,16" fill="#ffb020"/>
+      <text x="50" y="50" text-anchor="middle" font-size="36" font-weight="700" fill="#fff">FTC</text>
+      <text x="50" y="67" text-anchor="middle" font-size="15" font-weight="700" fill="#ffb020">SIMULATOR</text>
+      <rect x="14" y="72" width="72" height="3.5" fill="#ffb020"/>
+    </svg>
+    <span>FTC SIMULATOR</span>
+  </a>
+  <nav class="menu" aria-label="Sezioni">
+    <a href="#scarica">Scarica</a>
+    <a href="#installa">Installazione</a>
+    <a href="#gioco">Il gioco</a>
+    <a href="#comandi">Comandi</a>
+    <a href="#domande">Domande</a>
+  </nav>
+  <a class="btn btn-piccolo" href="https://github.com/IncludePetrol/ftcsimulator" target="_blank" rel="noopener">GitHub</a>
+</header>
+
+<main>
+
+<section class="eroe">
+  <div class="eroe-testo">
+    <p class="occhiello">BIOBUZZ <span>·</span> 2026-2027</p>
+    <h1>FTC SIMULATOR</h1>
+    <p class="sottotitolo">Allenati a guidare lo <strong>StarterBot goBILDA</strong> sul campo ufficiale BIOBUZZ, con la stessa logica di guida del robot vero. Gratis, senza account, per Windows e Mac.</p>
+
+    <div class="azioni">
+      <a id="scarica-principale" class="btn btn-grande btn-primario" href="https://github.com/IncludePetrol/ftcsimulator/releases/latest/download/FTCSimulator_Setup.exe">
+        <span class="freccia">▶</span>
+        <span>
+          <span id="scarica-principale-testo">Scarica per Windows</span>
+          <small id="scarica-principale-nota">Installazione guidata<span data-peso="FTCSimulator_Setup.exe"></span></small>
+        </span>
+      </a>
+      <a class="btn btn-grande" href="#scarica">
+        <span>Altri sistemi
+          <small>Mac e versione portatile</small>
+        </span>
+      </a>
+    </div>
+    <p id="avviso-telefono" class="avviso" hidden>Il simulatore funziona su computer Windows e Mac: apri questa pagina dal computer per scaricarlo.</p>
+
+    <p class="autore">Creato da <a href="https://parolinandrea.it" target="_blank" rel="noopener">Andrea Parolini</a></p>
+    <p class="meta"><span data-versione>Ultima versione</span><span data-data></span></p>
+  </div>
+</section>
+
+<!-- 01 · SCARICA -->
+<section id="scarica" class="sezione">
+  <div class="titolo-sezione"><span class="num">01</span><h2>Scarica</h2></div>
+  <p class="intro">Scegli il file per il tuo computer: il download parte subito, non serve un account GitHub.</p>
+
+  <div class="griglia-3">
+    <article class="scheda" data-sistema="windows">
+      <p class="etichetta">Consigliato</p>
+      <h3>Windows</h3>
+      <p class="sotto">Installazione guidata</p>
+      <ul class="punti">
+        <li>Si installa come un normale programma.</li>
+        <li>Non serve la password di amministratore.</li>
+        <li>Si aggiorna da solo.</li>
+      </ul>
+      <p class="file">FTCSimulator_Setup.exe<span data-peso="FTCSimulator_Setup.exe"></span></p>
+      <a class="btn btn-pieno" href="https://github.com/IncludePetrol/ftcsimulator/releases/latest/download/FTCSimulator_Setup.exe">Scarica</a>
+    </article>
+
+    <article class="scheda" data-sistema="portatile">
+      <p class="etichetta etichetta-spenta">Senza installazione</p>
+      <h3>Windows</h3>
+      <p class="sotto">Versione portatile</p>
+      <ul class="punti">
+        <li>Un solo file: doppio clic e parte.</li>
+        <li>Comoda su una chiavetta USB o sui PC del laboratorio.</li>
+        <li>Si aggiorna da solo, se la cartella non è protetta.</li>
+      </ul>
+      <p class="file">FTCSimulator_Windows.exe<span data-peso="FTCSimulator_Windows.exe"></span></p>
+      <a class="btn btn-pieno" href="https://github.com/IncludePetrol/ftcsimulator/releases/latest/download/FTCSimulator_Windows.exe">Scarica</a>
+    </article>
+
+    <article class="scheda" data-sistema="mac">
+      <p class="etichetta etichetta-spenta">Intel e Apple Silicon</p>
+      <h3>macOS</h3>
+      <p class="sotto">App per Mac</p>
+      <ul class="punti">
+        <li>Un file .zip con dentro l'app.</li>
+        <li>Niente installazione: si scompatta e si gioca.</li>
+        <li>Avvisa quando esce una versione nuova.</li>
+      </ul>
+      <p class="file">FTCSimulator_macOS.zip<span data-peso="FTCSimulator_macOS.zip"></span></p>
+      <a class="btn btn-pieno" href="https://github.com/IncludePetrol/ftcsimulator/releases/latest/download/FTCSimulator_macOS.zip">Scarica</a>
+    </article>
+  </div>
+
+  <div class="requisiti">
+    <div><h4>Sistema</h4><p>Windows 10 o 11 (64 bit), oppure macOS su Mac Intel o Apple Silicon.</p></div>
+    <div><h4>Controller</h4><p>Facoltativo: PlayStation, Xbox, Switch, 8BitDo o generico. Senza, si gioca con la tastiera.</p></div>
+    <div><h4>Grafica</h4><p>Va anche sui portatili con grafica integrata: parte da solo in qualità Bassa.</p></div>
+    <div><h4>Internet</h4><p>Serve solo per la classifica online e gli aggiornamenti. Senza rete si gioca lo stesso.</p></div>
+  </div>
+
+  <p class="nota">Versioni precedenti e novità di ogni aggiornamento: <a href="https://github.com/IncludePetrol/ftcsimulator/releases" target="_blank" rel="noopener">pagina delle release su GitHub</a>.</p>
+</section>
+
+<!-- 02 · INSTALLAZIONE -->
+<section id="installa" class="sezione">
+  <div class="titolo-sezione"><span class="num">02</span><h2>Installazione</h2></div>
+  <p class="intro">Il simulatore non ha una firma digitale a pagamento, quindi la prima volta Windows e macOS chiedono una conferma in più. È normale: ecco cosa cliccare.</p>
+
+  <div class="schede-sistema" role="tablist" aria-label="Sistema operativo">
+    <button class="linguetta" role="tab" aria-selected="true" aria-controls="passi-windows" id="tab-windows">Windows</button>
+    <button class="linguetta" role="tab" aria-selected="false" aria-controls="passi-mac" id="tab-mac">macOS</button>
+  </div>
+
+  <div id="passi-windows" class="pannello-passi" role="tabpanel" aria-labelledby="tab-windows">
+    <ol class="passi">
+      <li>
+        <h3>Scarica il file</h3>
+        <p>Clicca <a href="#scarica">Scarica</a> sulla versione Windows. <code>FTCSimulator_Setup.exe</code> finisce nella cartella <em>Download</em>. Se il browser avvisa che il file non viene scaricato spesso, scegli <em>Mantieni</em>.</p>
+      </li>
+      <li>
+        <h3>Aprilo e conferma</h3>
+        <p>Fai doppio clic sul file. Se compare la finestra blu <em>«PC protetto da Windows»</em>, clicca <strong>Ulteriori informazioni</strong> e poi <strong>Esegui comunque</strong>.</p>
+        <div class="finto-avviso" aria-hidden="true">
+          <p class="fa-titolo">PC protetto da Windows</p>
+          <p class="fa-testo">Microsoft Defender SmartScreen ha impedito l'avvio di un'app non riconosciuta…</p>
+          <p class="fa-link"><span class="evidenzia-1">Ulteriori informazioni</span></p>
+          <div class="fa-bottoni"><span class="evidenzia-2">Esegui comunque</span><span>Non eseguire</span></div>
+        </div>
+      </li>
+      <li>
+        <h3>Installa</h3>
+        <p>Lascia <strong>Installa solo per l'utente attuale</strong> (suggerito): non serve la password di amministratore e il simulatore si aggiornerà da solo. Poi <em>Avanti</em> fino a <em>Fine</em>.</p>
+      </li>
+      <li>
+        <h3>Gioca</h3>
+        <p>Lo trovi nel menu Start e sul desktop come <em>FTC Simulator</em>. Per toglierlo: <em>Impostazioni</em>, <em>App</em>, <em>App installate</em>, <em>Disinstalla</em>.</p>
+      </li>
+    </ol>
+    <p class="nota">Versione portatile: niente installazione, basta il doppio clic su <code>FTCSimulator_Windows.exe</code> (con lo stesso avviso blu la prima volta).</p>
+  </div>
+
+  <div id="passi-mac" class="pannello-passi" role="tabpanel" aria-labelledby="tab-mac" hidden>
+    <ol class="passi">
+      <li>
+        <h3>Scarica e scompatta</h3>
+        <p>Clicca <a href="#scarica">Scarica</a> sulla versione macOS e apri <code>FTCSimulator_macOS.zip</code>: compare l'app. Se vuoi, trascinala nella cartella <em>Applicazioni</em>.</p>
+      </li>
+      <li>
+        <h3>Prima apertura</h3>
+        <p>Tasto destro (o Ctrl + clic) sull'app, <strong>Apri</strong>, poi di nuovo <strong>Apri</strong>.</p>
+      </li>
+      <li>
+        <h3>Se macOS la blocca</h3>
+        <p>Sulle versioni più recenti di macOS: <em>Impostazioni di Sistema</em>, <em>Privacy e sicurezza</em>, scorri in basso e clicca <strong>Apri comunque</strong>.</p>
+      </li>
+      <li>
+        <h3>Gioca</h3>
+        <p>Dalla volta successiva si apre con un doppio clic, come ogni altra app.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 03 · PRIMO AVVIO -->
+<section id="primo-avvio" class="sezione">
+  <div class="titolo-sezione"><span class="num">03</span><h2>Primo avvio</h2></div>
+  <div class="due-colonne">
+    <ol class="passi passi-compatti">
+      <li>
+        <h3>Scegli il nickname</h3>
+        <p>Scrivilo nel menu principale: è il nome che compare nella classifica online.</p>
+      </li>
+      <li>
+        <h3>Fai il tutorial</h3>
+        <p>11 passi, dalla guida al canestro nella HIVE. Ogni passo si completa da solo quando fai l'azione richiesta.</p>
+      </li>
+      <li>
+        <h3>Gioca</h3>
+        <p>Scegli alleanza e sfida. Esc (o il tasto menu del controller) apre il menu di pausa con audio, grafica e comandi.</p>
+      </li>
+    </ol>
+    <figure class="foto"><img src="img/tutorial.jpg" alt="Il tutorial del simulatore" loading="lazy" width="1920" height="1080"></figure>
+  </div>
+</section>
+
+<!-- 04 · IL GIOCO -->
+<section id="gioco" class="sezione">
+  <div class="titolo-sezione"><span class="num">04</span><h2>Il gioco</h2></div>
+
+  <div class="galleria">
+    <figure class="foto">
+      <img src="img/vista_pilota.jpg" alt="Vista dalla postazione del pilota" loading="lazy" width="1920" height="1080">
+      <figcaption><strong>Guida come il robot vero.</strong> Comandi e logica di guida sono quelli del codice del robot: rampe, modalità SLOW e FAST, tre postazioni del pilota.</figcaption>
+    </figure>
+    <figure class="foto">
+      <img src="img/robot.jpg" alt="Lo StarterBot goBILDA nel simulatore" loading="lazy" width="1920" height="1080">
+      <figcaption><strong>Campo e robot dai CAD ufficiali.</strong> Motori, catena, slittamento delle gomme e urti sono simulati.</figcaption>
+    </figure>
+    <figure class="foto">
+      <img src="img/lancio.jpg" alt="Lancio delle POLLEN nella HIVE" loading="lazy" width="1920" height="1080">
+      <figcaption><strong>Segna nella HIVE.</strong> La linea di mira mostra la traiettoria; con abbastanza peso la HIVE si ribalta.</figcaption>
+    </figure>
+    <figure class="foto">
+      <img src="img/partita.jpg" alt="Una partita con il punteggio BIOBUZZ" loading="lazy" width="1920" height="1080">
+      <figcaption><strong>Punteggio ufficiale.</strong> La Partita segue il Competition Manual BIOBUZZ, con PARK, HIVE TIP, FLOWER e GARDEN.</figcaption>
+    </figure>
+  </div>
+
+  <h3 class="titoletto">Sfide</h3>
+  <div class="griglia-4">
+    <div class="sfida"><h4>Guida libera</h4><p>Campo con POLLEN sparse, senza tempo. Per prendere la mano.</p></div>
+    <div class="sfida"><h4>Raccolta 2:00</h4><p>Più POLLEN possibili in due minuti.</p></div>
+    <div class="sfida"><h4>Percorso</h4><p>Quattro porte di coni in ordine e parcheggio nel riquadro giallo. Ogni cono toccato: +2 s.</p></div>
+    <div class="sfida"><h4>Partita</h4><p>TeleOp da 2:00 con il punteggio BIOBUZZ. Il tempo parte al primo movimento.</p></div>
+  </div>
+
+  <div class="griglia-3 extra">
+    <div class="tessera"><h4>Classifica online</h4><p>Le prime 10 di Raccolta, Percorso e Partita, per tutti i piloti. Nessun account: basta il nickname.</p></div>
+    <div class="tessera"><h4>Aggiornamenti automatici</h4><p>All'avvio controlla se c'è una versione nuova. Su Windows basta <em>Aggiorna ora</em>; impostazioni e classifica restano.</p></div>
+    <div class="tessera"><h4>Qualsiasi controller</h4><p>USB o Bluetooth. Le etichette a schermo seguono il controller collegato e ogni tasto si può cambiare.</p></div>
+  </div>
+</section>
+
+<!-- 05 · COMANDI -->
+<section id="comandi" class="sezione">
+  <div class="titolo-sezione"><span class="num">05</span><h2>Comandi</h2></div>
+  <p class="intro">I tasti predefiniti. Tutti si cambiano da <em>Opzioni</em>, <em>Comandi</em>; per i controller non standard c'è l'<em>Assistente controller</em>.</p>
+  <div class="tabella-scorre">
+    <table class="tabella">
+      <thead><tr><th>Azione</th><th>PlayStation</th><th>Xbox</th><th>Tastiera</th></tr></thead>
+      <tbody>
+        <tr><td>Avanti, indietro, curva</td><td>Stick SX</td><td>Stick SX</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td></tr>
+        <tr><td>Rotazione sul posto</td><td>Stick DX</td><td>Stick DX</td><td><kbd>←</kbd> <kbd>→</kbd></td></tr>
+        <tr><td>SLOW 30 % (tenuto)</td><td>L2</td><td>LT</td><td><kbd>Shift</kbd></td></tr>
+        <tr><td>FAST 100 % (tenuto)</td><td>R2</td><td>RT</td><td><kbd>Spazio</kbd></td></tr>
+        <tr><td>Pick up acceso / spento</td><td>Croce</td><td>A</td><td><kbd>J</kbd></td></tr>
+        <tr><td>Espelli (tenuto)</td><td>Cerchio</td><td>B</td><td><kbd>K</kbd></td></tr>
+        <tr><td>Volano acceso / spento</td><td>Quadrato</td><td>X</td><td><kbd>F</kbd></td></tr>
+        <tr><td>Tira (tenuto, volano acceso)</td><td>R1</td><td>RB</td><td><kbd>E</kbd></td></tr>
+        <tr><td>Ruote Gecko</td><td>L1</td><td>LB</td><td><kbd>Q</kbd></td></tr>
+        <tr><td>Cambia vista</td><td>Triangolo</td><td>Y</td><td><kbd>V</kbd></td></tr>
+        <tr><td>Ricomincia</td><td>Options</td><td>Menu</td><td><kbd>R</kbd></td></tr>
+        <tr><td>Menu / pausa</td><td>Share, PS</td><td>View, Guide</td><td><kbd>Esc</kbd></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="nota">Nintendo Switch e gli altri controller funzionano allo stesso modo: i tasti sono riconosciuti per posizione. La tabella completa è nel <a href="https://github.com/IncludePetrol/ftcsimulator#comandi" target="_blank" rel="noopener">README</a>.</p>
+</section>
+
+<!-- 06 · DOMANDE -->
+<section id="domande" class="sezione">
+  <div class="titolo-sezione"><span class="num">06</span><h2>Domande</h2></div>
+  <div class="domande">
+    <details>
+      <summary>È gratis?</summary>
+      <p>Sì, completamente: niente account, niente pubblicità, niente acquisti. È un progetto non ufficiale e gratuito.</p>
+    </details>
+    <details>
+      <summary>Windows dice «PC protetto». È un virus?</summary>
+      <p>No. Windows mostra quell'avviso per tutti i programmi che non hanno una firma digitale a pagamento. Il codice del simulatore è pubblico su <a href="https://github.com/IncludePetrol/ftcsimulator" target="_blank" rel="noopener">GitHub</a> e chiunque può controllarlo. Clicca <em>Ulteriori informazioni</em>, poi <em>Esegui comunque</em>.</p>
+    </details>
+    <details>
+      <summary>Mi serve un account GitHub?</summary>
+      <p>No. GitHub è solo il posto dove sono salvati i file: i pulsanti di questa pagina li scaricano direttamente.</p>
+    </details>
+    <details>
+      <summary>Come si aggiorna?</summary>
+      <p>Da solo. All'avvio il simulatore controlla se c'è una versione nuova e la propone nel menu principale con le novità. Su Windows basta <em>Aggiorna ora</em>: scarica, controlla il file e si riapre. Su Mac si apre la pagina da cui scaricarla. Impostazioni, comandi e classifica restano.</p>
+    </details>
+    <details>
+      <summary>Va a scatti, cosa faccio?</summary>
+      <p>Nel menu: <em>Opzioni</em>, <em>Grafica e pannelli</em>, <em>Minima</em>. Su un portatile, collegalo alla corrente.</p>
+    </details>
+    <details>
+      <summary>Il mio controller non risponde bene.</summary>
+      <p>Prova l'<em>Assistente controller</em> in <em>Opzioni</em>, <em>Comandi</em>: chiede i tasti uno alla volta e si ricorda del tuo controller.</p>
+    </details>
+    <details>
+      <summary>Posso installarlo sui PC del laboratorio?</summary>
+      <p>Sì. Con l'installazione scegli <em>per tutti gli utenti</em> (serve un amministratore, che poi installerà anche gli aggiornamenti), oppure usa la versione portatile, che non installa nulla.</p>
+    </details>
+    <details>
+      <summary>Come lo disinstallo?</summary>
+      <p>Windows: <em>Impostazioni</em>, <em>App</em>, <em>App installate</em>, <em>FTC Simulator</em>, <em>Disinstalla</em>. Versione portatile: cancella il file. Mac: trascina l'app nel Cestino.</p>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer class="piede">
+  <div class="piede-alto">
+    <div class="piede-autore">
+      <p class="piede-nome">FTC SIMULATOR</p>
+      <p class="piede-creato">Creato da <a href="https://parolinandrea.it" target="_blank" rel="noopener">Andrea Parolini</a></p>
+      <p>Progettato e sviluppato da solo, per chi vuole imparare a pilotare un robot FTC.</p>
+    </div>
+    <div class="piede-link">
+      <a href="https://github.com/IncludePetrol/ftcsimulator" target="_blank" rel="noopener">Codice su GitHub</a>
+      <a href="https://github.com/IncludePetrol/ftcsimulator/releases" target="_blank" rel="noopener">Tutte le versioni</a>
+      <a href="https://github.com/IncludePetrol/ftcsimulator/issues" target="_blank" rel="noopener">Segnala un problema</a>
+    </div>
+  </div>
+  <p class="piede-legale">FIRST, FIRST Tech Challenge e BIOBUZZ sono marchi di FIRST. goBILDA e AndyMark sono marchi dei rispettivi proprietari. Progetto non ufficiale e gratuito. Font Chakra Petch, SIL Open Font License 1.1.</p>
+</footer>
+
+<script src="sito.js"></script>
+</body>
+</html>

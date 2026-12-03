@@ -10,7 +10,8 @@ Creato da **Andrea Parolini**.
 
 ## Download
 
-[Ultima versione](https://github.com/IncludePetrol/ftcsimulator/releases/latest)
+[Ultima versione](https://github.com/IncludePetrol/ftcsimulator/releases/latest) · Guida al download e
+all'installazione passo per passo: [includepetrol.github.io/ftcsimulator](https://includepetrol.github.io/ftcsimulator/)
 
 | Sistema | File | Primo avvio |
 |---|---|---|
@@ -145,6 +146,7 @@ Godot 4.6: *Importa*, `project.godot`, F5. Documentazione tecnica completa in [L
 | `scripts/tutorial.gd`, `scripts/ui/` | Tutorial, menu, interfaccia, stile, logo. |
 | `scripts/audio_robot.gd`, `scripts/audio_campo.gd`, `scripts/musica.gd` | Suoni sintetizzati e colonna sonora. |
 | `firebase/` | Regole di sicurezza del database della classifica. |
+| `sito/` | Sito su GitHub Pages: a ogni push su `main` il workflow `.github/workflows/sito.yml` lo copia nel ramo `gh-pages`. |
 | `tools/` | Conversione dei CAD (STEP, SAT) in modelli 3D. |
 | `tests/` | Test automatici: logica, fisica, collisioni, tutorial, classifica online, interfaccia. |
 

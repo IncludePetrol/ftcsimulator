@@ -1,0 +1,47 @@
+# Pubblica il sito (cartella sito/) su GitHub Pages.
+# A ogni push su main che cambia sito/, copia la cartella nel ramo gh-pages;
+# GitHub Pages poi pubblica il ramo gh-pages su https://includepetrol.github.io/ftcsimulator/
+# Impostazione una tantum: Settings, Pages, Source "Deploy from a branch", ramo gh-pages, cartella / (root).
+
+name: Sito
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "sito/**"
+      - ".github/workflows/sito.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sito
+  cancel-in-progress: true
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica il repository
+        uses: actions/checkout@v5
+
+      - name: Prepara la cartella gh-pages
+        run: |
+          mkdir gh-pages
+          cp -r sito/. gh-pages/
+          rm -f gh-pages/.gdignore
+          touch gh-pages/.nojekyll
+
+      - name: Pubblica sul ramo gh-pages
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd gh-pages
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Sito da ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
